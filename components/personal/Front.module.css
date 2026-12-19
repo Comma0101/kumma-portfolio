@@ -1553,3 +1553,76 @@
     transition: none;
   }
 }
+
+/* ---------- The brush: the eight chapter characters ---------- */
+
+/* Shares .ink's reveal masks; its own colours and box. The gap is longer
+   than the stroke, so an unwritten stroke leaves no round cap behind. */
+.ink.brush [data-reveal] {
+  stroke-dasharray: 1 2;
+}
+
+:global(html[data-front="motion"]) .front .ink.brush:not([data-still]) [data-reveal] {
+  display: none;
+}
+/* Shares .ink's reveal masks; its own colours and box. */
+.ink.brush {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ink);
+  --brush-ground: var(--paper);
+}
+
+.ink.brush[data-tone="red"] {
+  color: var(--red);
+}
+
+.ink.brush[data-tone="paper"] {
+  color: var(--night-text, #ebe5d9);
+  --brush-ground: var(--night, #161412);
+}
+
+.ink.brush > g .brushBody {
+  fill: currentColor;
+  fill-opacity: 1;
+  transition: fill 600ms ease;
+}
+
+/* 洇: the ink spreads a little into the paper, under the body. */
+.ink.brush > g .brushBleed {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linejoin: round;
+  stroke-opacity: 0.12;
+}
+
+/* 飞白: thin streaks of paper where the brush runs dry, along each stroke. */
+.ink.brush > g .brushDry {
+  fill: none;
+  stroke: var(--brush-ground);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.75;
+}
+
+/* The red line that leads the brush: only while a character is being written. */
+.ink.brush > g.brushLead path {
+  fill: none;
+  stroke: var(--lead, var(--red));
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  display: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.ink.brush[data-writing] > g.brushLead path {
+  opacity: 1;
+}

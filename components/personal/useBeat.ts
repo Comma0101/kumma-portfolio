@@ -23,7 +23,7 @@ export const ease = {
 // Shared by every beat on the page; released when the last one unmounts.
 let watchers = 0;
 let stopWatching = () => {};
-function keepMeasured() {
+export function keepMeasured() {
   if (typeof ResizeObserver === "undefined") return () => {};
   if (watchers++ === 0) {
     let timer = 0;
@@ -48,6 +48,7 @@ function keepMeasured() {
 export function settleInk(root: HTMLElement) {
   root.querySelectorAll<SVGElement>("[data-reveal], [data-circle-reveal]").forEach((path) => {
     path.style.removeProperty("stroke-dashoffset");
+    path.style.removeProperty("display");
   });
 }
 
