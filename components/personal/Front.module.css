@@ -2,10 +2,19 @@
    runs down the margin and becomes every mark. */
 
 .front {
+  /* 墨分五色: ink in five tones, from burnt to clear. --grey is the heavy
+     tone (secondary copy); the name stays so every rule follows it. */
   --paper: #f2efe8;
-  --ink: #141414;
-  --grey: #6b6760;
+  --ink: #141312;
+  --ink-thick: #2a2825;
+  --grey: #5a564f;
+  --ink-light: rgb(20 19 18 / 0.11);
+  --ink-clear: #d9d3c8;
   --red: #a3121b;
+  /* The ink interval at 觉: paper-coloured text on ink, a brighter red. */
+  --night: #161412;
+  --night-text: #ebe5d9;
+  --red-night: #d6452f;
   --gutter: max(16px, 4vw);
   /* Matches threadX() in anchors.ts: where the red line runs. */
   --thread: calc(var(--gutter) + 30px);
@@ -23,12 +32,19 @@
 :global(html):has(.front),
 :global(body):has(.front) {
   background: #f2efe8;
-  color: #141414;
+  color: #141312;
   color-scheme: light;
 }
 
 :global(html):has(.front) {
   scroll-behavior: auto;
+}
+
+/* Running copy in thick ink; display type and the characters stay burnt.
+   :where keeps this weaker than any class that sets its own colour. */
+:where(.front) p,
+:where(.front) li {
+  color: var(--ink-thick);
 }
 
 .front h1[id],
@@ -1150,7 +1166,7 @@
   width: min(calc(100% - 2 * var(--gutter)), 76rem);
   margin-inline: auto;
   padding: 1.4rem 0 2.8rem;
-  border-top: 1px solid rgba(20, 20, 20, 0.25);
+  border-top: 1px solid var(--ink-clear);
 }
 
 .roomFooter nav {
