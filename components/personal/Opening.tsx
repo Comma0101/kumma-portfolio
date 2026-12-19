@@ -87,7 +87,7 @@ export default function Opening() {
       </div>
 
       <p className={styles.label}>
-        <ChapterMark char="名" label="Name" when="lifted" />
+        <ChapterMark id="name" when="lifted" />
       </p>
 
       <h1 id="name" className={styles.name} data-anchor="name">

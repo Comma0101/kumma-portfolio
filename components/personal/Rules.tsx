@@ -86,7 +86,7 @@ export default function Rules() {
   return (
     <section id="rules" className={styles.rules} aria-label="Measure" data-thread="rules">
       <p className={styles.label}>
-        <ChapterMark char="律" label="Measure" />
+        <ChapterMark id="rules" />
       </p>
       <p className={styles.ruleContext}>Three reminders from my trading practice</p>
       <Chase />

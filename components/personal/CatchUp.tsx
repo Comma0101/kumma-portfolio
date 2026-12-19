@@ -145,7 +145,7 @@ export default function CatchUp() {
   return (
     <section ref={ref} className={styles.catchUp} aria-labelledby="catch-up" data-thread="catch">
       <p className={styles.label}>
-        <ChapterMark char="知" label="Understanding" />
+        <ChapterMark id="catch-up" />
       </p>
       <p className={styles.first}>Understanding arrives first.</p>
       <h2 id="catch-up" className={styles.catchLine}>

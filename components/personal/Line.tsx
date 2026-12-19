@@ -46,7 +46,7 @@ export default function Line() {
   return (
     <section ref={ref} className={styles.reflection} aria-labelledby="reason" data-thread="reason">
       <p className={paper.label} data-anchor="reason">
-        <ChapterMark char="理" label="Reason" />
+        <ChapterMark id="reason" />
       </p>
 
       <div className={styles.reflectionMain}>

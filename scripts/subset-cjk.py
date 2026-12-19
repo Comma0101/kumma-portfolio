@@ -28,9 +28,9 @@ MANIFEST = FONTS / "NotoSerifTC-subset.txt"
 
 cjk = re.compile(r"[　-〿㐀-鿿＀-￯]")
 text = set()
-# Every page source, the chapter list the margin and the colophon share,
-# and the passages on Study.
-for path in [*SOURCES.glob("*.tsx"), SOURCES / "chapters.ts", SOURCES / "texts.ts"]:
+# Every page source and the passages on Study. The chapter characters are
+# simplified and set in their own face (--noto-sc-marks, below).
+for path in [*SOURCES.glob("*.tsx"), SOURCES / "texts.ts"]:
     text.update(cjk.findall(path.read_text(encoding="utf-8")))
 chars = "".join(sorted(text))
 
@@ -56,6 +56,11 @@ parser.add_argument("--wenkai")
 # The notes' Chinese editions are simplified and set in print: Noto Serif
 # SC (github.com/google/fonts ofl/notoserifsc), only their characters.
 parser.add_argument("--noto-sc")
+# The eight chapter characters in print, beside their cursive marks: Noto
+# Serif SC (or the same design in Noto Serif CJK, SC face — pass the .ttc
+# with --font-number 2), only those characters.
+parser.add_argument("--noto-sc-marks")
+parser.add_argument("--font-number", type=int, default=0)
 args = parser.parse_args()
 if args.noto:
     write(args.noto, FONTS / "NotoSerifTC-subset.woff2")
@@ -70,3 +75,20 @@ if args.noto_sc:
     chars = "".join(sorted(text))
     write(args.noto_sc, FONTS / "NotoSerifSC-notes.woff2")
     (FONTS / "NotoSerifSC-notes.txt").write_text(chars + "\n", encoding="utf-8")
+
+if args.noto_sc_marks:
+    marks = "".join(re.findall(r'mark: "(.)"', (SOURCES / "chapters.ts").read_text(encoding="utf-8")))
+    font = TTFont(args.noto_sc_marks, fontNumber=args.font_number)
+    options = subset.Options()
+    options.flavor = "woff2"
+    options.layout_features = ["*"]
+    options.name_IDs = ["*"]
+    options.notdef_outline = True
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(text=marks)
+    subsetter.subset(font)
+    font.flavor = "woff2"
+    out = FONTS / "NotoSerifSC-marks.woff2"
+    font.save(out)
+    (FONTS / "NotoSerifSC-marks.txt").write_text(marks + "\n", encoding="utf-8")
+    print(f"{len(marks)} chapter characters -> {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")

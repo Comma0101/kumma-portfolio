@@ -22,7 +22,7 @@ export default function Practice() {
   return (
     <section className={styles.practice} aria-labelledby="practice" data-thread="practice">
       <h2 id="practice" className={styles.label}>
-        <ChapterMark char="習" label="Practice" />
+        <ChapterMark id="practice" />
       </h2>
       <ol>
         {practice.map((item, index) => (

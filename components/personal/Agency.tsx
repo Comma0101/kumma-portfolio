@@ -265,7 +265,7 @@ export default function Agency() {
       data-participation={interactive ? "ready" : undefined}
     >
       <p className={styles.label}>
-        <ChapterMark char="主" label="Agency" />
+        <ChapterMark id="agency" />
       </p>
       <p className={styles.first}>Before I call a choice my own, I want to notice what is moving me.</p>
       <h2 id="agency" className={styles.agencyLine} data-interactive={interactive ? "" : undefined}>

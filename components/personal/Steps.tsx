@@ -31,7 +31,7 @@ export default function Steps() {
   return (
     <section ref={ref} className={styles.steps} aria-labelledby="steps" data-thread="steps">
       <p className={styles.label}>
-        <ChapterMark char="步" label="Steps" />
+        <ChapterMark id="steps" />
       </p>
       <h2 id="steps" className={styles.stepsLine} data-anchor="steps">
         Three steps forward, two back.
