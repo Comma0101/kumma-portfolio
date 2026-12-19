@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import styles from "./Front.module.css";
 
 // The thread walks the staircase under the words (Thread), and the words
@@ -33,6 +34,7 @@ export default function Steps() {
       <p className={styles.label}>
         <ChapterMark id="steps" />
       </p>
+      <ChapterTurn id="steps" />
       <h2 id="steps" className={styles.stepsLine} data-anchor="steps">
         Three steps forward, two back.
       </h2>

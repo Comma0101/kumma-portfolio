@@ -8,6 +8,7 @@ import { crossesOut } from "./strike";
 import { createContribution, MAX_CONTRIBUTION_POINTS, type Contribution } from "./contribution";
 import { useContribution } from "./Contribution";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import ThenNow from "./ThenNow";
 import styles from "./Front.module.css";
 
@@ -267,6 +268,7 @@ export default function Agency() {
       <p className={styles.label}>
         <ChapterMark id="agency" />
       </p>
+      <ChapterTurn id="agency" />
       <p className={styles.first}>Before I call a choice my own, I want to notice what is moving me.</p>
       <h2 id="agency" className={styles.agencyLine} data-interactive={interactive ? "" : undefined}>
         <span aria-hidden="true">

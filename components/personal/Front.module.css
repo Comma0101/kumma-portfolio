@@ -40,6 +40,14 @@
   scroll-behavior: auto;
 }
 
+/* The site-wide overflow-x: hidden on both html and body makes the body a
+   scroll container that never scrolls, so nothing on paper could stick.
+   clip hides sideways overflow without making one. */
+:global(body):has(.front) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
 /* Running copy in thick ink; display type and the characters stay burnt.
    :where keeps this weaker than any class that sets its own colour. */
 :where(.front) p,
@@ -1649,4 +1657,97 @@
 
 .ink.brush[data-writing] > g.brushLead path {
   opacity: 1;
+}
+
+/* ---------- Chapter turns: the red line writes the chapter's character ---------- */
+
+/* The character sits behind its chapter's text. */
+.front section:has(> .turn) {
+  position: relative;
+  isolation: isolate;
+}
+
+.turn {
+  min-height: 45vh;
+}
+
+/* A turn of its own (我, closing the opening): the whole character fits,
+   below clear paper where the opening's red line comes home. */
+.turn:not([data-rest]) {
+  position: relative;
+  min-height: min(92vh, 66vw);
+  margin-top: 14vh;
+}
+
+.turnHost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Columns 7–12, bleeding off the right edge; held behind the chapter. */
+.turnLayer {
+  position: sticky;
+  top: 6vh;
+  width: min(56%, 88vh);
+  height: min(88vh, 62vw);
+  margin-left: auto;
+  margin-right: calc(-1 * var(--gutter));
+}
+
+.turn:not([data-rest]) .turnLayer {
+  position: relative;
+  top: 2vh;
+}
+
+.turnGlyph {
+  position: absolute;
+  inset: 0;
+}
+
+.turnBranch {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 600ms ease;
+}
+
+/* Written, the character rests in light ink: no texture, no branch. */
+.turn[data-written] .turnGlyph .ink.brush,
+:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush {
+  color: var(--ink-light);
+}
+
+.turn[data-written] .turnGlyph .ink.brush > g .brushDry,
+.turn[data-written] .turnGlyph .ink.brush > g .brushBleed,
+:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushDry,
+:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushBleed {
+  opacity: 0;
+}
+
+.turn[data-written] .turnBranch {
+  opacity: 0;
+}
+
+:global(html:not([data-front="motion"])) .turnBranch {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .turn {
+    min-height: 40vh;
+  }
+
+  .turn:not([data-rest]) {
+    min-height: 52vh;
+    margin-top: 10vh;
+  }
+
+  .turnLayer {
+    top: 4vh;
+    width: 100%;
+    height: 47vh;
+    margin-right: 0;
+  }
 }

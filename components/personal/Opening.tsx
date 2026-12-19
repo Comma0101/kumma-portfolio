@@ -8,6 +8,7 @@ import { ease, useBeat } from "./useBeat";
 import { X_HANDLE, X_URL } from "./links";
 import Portrait from "./Portrait";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import styles from "./Front.module.css";
 
 // The underline before it is pulled taut: a loose coil along its path,
@@ -121,6 +122,7 @@ export default function Opening() {
         <Portrait />
       </div>
 
+      <ChapterTurn id="name" rest={false} />
     </section>
   );
 }

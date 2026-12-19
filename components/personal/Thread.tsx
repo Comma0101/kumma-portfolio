@@ -7,7 +7,7 @@ import { centerline, inkStroke, pointAt, type Pool } from "./ink";
 import { anchor, threadX } from "./anchors";
 import { ensoRing } from "./enso";
 import { corner, fitPoints, handLine, steps, type Box, type Point } from "./pen";
-import { blotRadius, chunksOf, marginSpans, scrolledArc, slice, within, type Chunk } from "./thread";
+import { blotRadius, chunksOf, marginSpans, scrolledArc, slice, splitTall, within, type Chunk } from "./thread";
 import { ease } from "./useBeat";
 import styles from "./Front.module.css";
 
@@ -64,7 +64,10 @@ const spine = (
   const dot = front.querySelector("[data-landing]")?.getBoundingClientRect();
   points.push([dot ? dot.left + dot.width / 2 - outer.left : name.x - 4, y]);
   to([name.x + name.width + 6, y - 5], 0.6);
-  const home = bottom(opening) - 10;
+  // Home to the margin above the opening's turn (where Name is written), so
+  // the drag never crosses the character; then down the margin past it.
+  const turn = front.querySelector('[data-thread="opening"] [data-turn]')?.getBoundingClientRect();
+  const home = (turn ? turn.top - front.getBoundingClientRect().top : bottom(opening)) - 10;
   // Down close against the face's right edge — the line holds it — then
   // clear of everything under the horizon (on a phone, the words too).
   const face = front.querySelector('[data-thread="opening"] figure')?.getBoundingClientRect();
@@ -139,7 +142,7 @@ const spine = (
   return { points, split, ends };
 };
 
-type Piece = { d: string; box: Box; chunk: Chunk };
+type Piece = { d: string; box: Box; chunk: Chunk; parent: number };
 // pace: the hand's timing over the whole line (see ink.ts pace()).
 // line: the stroke's samples, to find where the pen tip is.
 type Shape = {
@@ -208,7 +211,9 @@ export default function Thread() {
         lift: 22,
         skips: true,
       });
-      const chunks = chunksOf(points, ends);
+      // Long stretches are cut so no masked piece grows too tall to repaint.
+      const cut = splitTall(points, ends, 1400);
+      const chunks = chunksOf(points, cut.ends);
       // Where the line runs down the margin, for the navigation to rest on.
       host.dataset.margin = marginSpans(ink.line, threadX(front))
         .map(([a, b]) => `${Math.round(a)},${Math.round(b)}`)
@@ -221,9 +226,9 @@ export default function Thread() {
         split: splitArc,
         pace: ink.pace,
         line: ink.line,
-        pieces: chunks.map((chunk) => {
+        pieces: chunks.map((chunk, i) => {
           const part = slice(ink.line, chunk.from, chunk.to);
-          return { d: centerline(part), box: bounds(part, SIZE * 6), chunk };
+          return { d: centerline(part), box: bounds(part, SIZE * 6), chunk, parent: cut.parent[i] };
         }),
       });
     };
@@ -354,7 +359,7 @@ export default function Thread() {
         rest.scroll = window.scrollY;
         if (writing) {
           const at = current.pieces.findIndex((piece) => state.drawn < piece.chunk.to);
-          const rate = tempo[at] ?? 0.12;
+          const rate = tempo[current.pieces[at]?.parent ?? at] ?? 0.12;
           state.drawn = Math.min(target, state.drawn + Math.max(0.0005, (target - state.drawn) * rate));
           apply();
         }

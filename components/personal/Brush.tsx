@@ -116,7 +116,7 @@ const windowsOf = (svg: Element): Window[] =>
 // altogether, so no zero-length dash can leave a round cap behind. Writing
 // only ever adds to a mask: Chrome can keep stale mask pixels when strokes
 // are taken away again, which is one more reason writing never goes back.
-function show(path: SVGPathElement | undefined, f: number) {
+export function show(path: SVGPathElement | null | undefined, f: number) {
   if (!path) return;
   path.style.display = f > 0 ? "inline" : "none";
   path.style.strokeDashoffset = String(1 - Math.max(0, f));

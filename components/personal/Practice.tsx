@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import PracticeSheet from "./PracticeSheet";
 import styles from "./Front.module.css";
 
@@ -24,6 +25,7 @@ export default function Practice() {
       <h2 id="practice" className={styles.label}>
         <ChapterMark id="practice" />
       </h2>
+      <ChapterTurn id="practice" />
       <ol>
         {practice.map((item, index) => (
           <li key={item.word}>
