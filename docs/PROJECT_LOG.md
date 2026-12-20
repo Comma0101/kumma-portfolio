@@ -164,3 +164,44 @@ Chromium checks against the production export passed desktop and 320/390/760 px 
 The owner asked to bring the site to life: the calligraphy read as typed, and the scroll was too simple. A design review (`docs/design/2026-12-19-brush-review/`) led to the approved design `docs/superpowers/specs/2026-12-19-brush-chapters-design.md`, built task by task from `docs/superpowers/plans/2026-12-19-brush-chapters.md` (rulings in the plan's ledger are summarised in the release notes to the owner).
 
 Verification on the production export: 189 tests, typecheck clean, lint with the five documented legacy warnings, build and `audit:export` (63 pages, 715 internal links, 0 broken). Chromium checks at 1440, 390 and 320 px: every chapter turn written forward-only and resting behind its chapter, both held scenes, the ink interval, the ending, the chapter index and scroll-up bar; deep links (`/#practice`, `/#dao`) land on their targets with every character above already written; reduced motion switched on mid-write settles at once; no-JS markup carries all 32 written characters; 200% text keeps contact buttons ≥ 44 px with no overflow; keyboard order header → content → index with no focus inside hidden content; no long task over 50 ms at 4× CPU throttling and CLS 0 on desktop and phone during a full scroll. Inner pages and 404 render on paper with Follow in the footer.
+
+## 2026-12-20 — Brush chapters released in 澄 Clearing
+
+Before release the owner asked for three things. Each was done and checked.
+
+- **Calligraphy correct.** The stroke order was delegated to the agent. Each character's movements were checked against the regular-script order (Make Me a Hanzi) and against the font's own ink: a stroke runs from where the brush pressed to where it tapers. All eight glyphs were confirmed identical to the full Liu Jian Mao Cao font. 止 is the calligrapher's cursive form, the same one 正 is built on. Fixes:
+  - 行: the thin left stroke is a flick rising to its tip, not a stroke drawn down.
+  - 修: the flick rises in one piece, the vertical keeps its foot, and the heng-pie sweeps left.
+  - 爱: one movement down the vertical and round its loop, instead of three returns to one junction.
+  - 我 and 觉: two strokes that paused midway are now one movement each.
+- **A visual identity designed from the content.** The owner said the site had no identity yet. A design agent judged the colour chapter by chapter and found one palette over everything, loudest at 觉, where the content is quietest. It showed three directions on the real page. The owner chose 澄 Clearing. The ink, the image of the "I", thins chapter by chapter. 觉 becomes the clearest place, with a clear wash and a hollow ensō. 爱 brings back full ink and is the only red body. The red line is one red everywhere. This replaces the 2026-12-19 dark interval.
+- **A layout-stability fix.** While testing, a layout-shift score of up to 0.67 was traced to the red line's piece graphics moving by left/top when the line re-measures as fonts load. The pieces are now placed by transform, and layout shift is 0.
+
+**Earlier fixes.** The final whole-branch review fixes were:
+- the chapter index fades aside where the line runs down the right edge, and folds into the chip below 900 px;
+- chapter links no longer let the pen strike Agency's word;
+- reloads keep the reader's place;
+- "with love." wraps at enlarged text;
+- the index is reachable without JavaScript.
+
+**Local verification.**
+- Code checks: 216 tests, typecheck, and lint with the five documented legacy warnings.
+- Build and `audit:export`: 62 pages, 714 internal links, 0 broken.
+- Merged master: identical tree to the tested branch, with the same checks.
+- Chromium, 1440 px and 390 px:
+  - computed paper and ink per chapter as designed;
+  - the 觉 wash paints over its ground (proved with a vivid test colour);
+  - the red line #a3121b in 觉;
+  - practice strokes in ink at 30–100%, and the price line in light ink;
+  - inner pages on the Practice paper;
+  - without JavaScript, the arc renders at rest;
+  - layout shift 0 across repeated runs, including desktop loaded after a phone-sized visit.
+
+**Release.** Merge `33db922f08cdf9de3ad2df4a41b67ea0a188de52`. [Pages run 50664535547](https://github.com/Comma0101/kumma-portfolio/actions/runs/50664535547) succeeded. The public domain returned 200 for the home page, Work, an essay and Map Art, and 404 for the removed `/studies/brush-preview/`. It serves the Clearing stylesheet and every written chapter. Chromium against kumma.me showed:
+- every chapter's computed paper as designed;
+- the clear wash and hollow ensō at 觉;
+- zero page errors and layout shift 0;
+- no horizontal overflow at 390 px;
+- Work on `#f1ede3`.
+
+Physical iPhone and Safari remain unverified.
