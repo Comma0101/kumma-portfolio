@@ -5,8 +5,8 @@ import Steps from "./Steps";
 import Practice from "./Practice";
 import Rules from "./Rules";
 import Line from "./Line";
-import Dao from "./Dao";
-import Close from "./Close";
+import Love from "./Love";
+import HashLanding from "./HashLanding";
 import Colophon from "./Colophon";
 import MotionFlag from "./MotionFlag";
 import { motionScript } from "./motion";
@@ -24,6 +24,7 @@ export default function Front() {
       <div className={`${styles.front} ${typeClasses}`} data-paper>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         <MotionFlag />
+        <HashLanding />
         <Thread />
         <MarginNav />
         <Opening />
@@ -33,11 +34,8 @@ export default function Front() {
         <Practice />
         <Rules />
         <Line />
-        <div className={styles.ending}>
-          <Dao />
-          <Close />
-          <Colophon />
-        </div>
+        <Love />
+        <Colophon />
       </div>
     </ContributionProvider>
   );

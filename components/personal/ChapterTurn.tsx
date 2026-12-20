@@ -38,10 +38,13 @@ export default function ChapterTurn({
   id,
   rest = true,
   footfalls,
+  tone = "ink",
 }: {
   id: (typeof chapters)[number]["id"];
   rest?: boolean;
   footfalls?: number;
+  // red: the last character, which stays red when written (Love).
+  tone?: "ink" | "red";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const char = chapters.find((c) => c.id === id)!.mark;
@@ -53,12 +56,12 @@ export default function ChapterTurn({
     root.toggleAttribute("data-written", progress >= 1);
   });
   return (
-    <div ref={ref} className={styles.turn} data-turn={char} data-rest={rest ? "" : undefined}>
+    <div ref={ref} className={styles.turn} data-turn={char} data-rest={rest ? "" : undefined} data-tone={tone}>
       <div className={styles.turnHost} aria-hidden="true">
         <div className={styles.turnLayer}>
           <Ink trace={branch} mark={`branch-${char}`} size={2.4} seed={17} className={styles.turnBranch} />
           <div className={styles.turnGlyph}>
-            <Brush char={char} lead />
+            <Brush char={char} tone={tone} lead />
           </div>
         </div>
       </div>

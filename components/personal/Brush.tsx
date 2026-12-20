@@ -50,11 +50,14 @@ export default function Brush({
   char,
   tone = "ink",
   lead = false,
+  still = false,
   className,
 }: {
   char: BrushChar;
   tone?: Tone;
   lead?: boolean;
+  // Always shown written (a mark in a list, never animated).
+  still?: boolean;
   className?: string;
 }) {
   const id = `brush-${useId().replace(/:/g, "")}`;
@@ -67,6 +70,7 @@ export default function Brush({
       focusable="false"
       lang="zh-Hans"
       data-tone={tone}
+      data-still={still ? "" : undefined}
       data-windows={c.windows}
       data-brush-start={`${Math.round(c.start[0])},${Math.round(c.start[1])}`}
     >

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createContribution, MAX_CONTRIBUTION_POINTS } from "./contribution";
+import { createContribution, MAX_CONTRIBUTION_POINTS, contributionCaption } from "./contribution";
 import type { Point } from "./pen";
 
 const brush = { size: 8, seed: 31 };
@@ -44,4 +44,13 @@ test("missing, non-finite, and zero-size input cannot produce a contribution", (
   assert.equal(createContribution([[1, 2]], "reader", brush), null);
   assert.equal(createContribution([[NaN, 2], [1, Infinity]], "reader", brush), null);
   assert.equal(createContribution(line, "reader", { ...brush, size: 0 }), null);
+});
+
+test("the ending names whose line it is", () => {
+  assert.equal(contributionCaption("reader", "ending"), "The line you drew.");
+  assert.equal(contributionCaption("reader", "reflection"), "Your mark, seen again.");
+  assert.equal(contributionCaption("pen", "reflection"), "The pen’s mark, seen again.");
+  assert.equal(contributionCaption("pen", "ending"), "The pen’s mark has a place here.");
+  assert.equal(contributionCaption("authored", "reflection"), "An open line.");
+  assert.equal(contributionCaption("authored", "ending"), "Room for another line.");
 });

@@ -102,6 +102,12 @@
   display: inline-flex;
   align-items: flex-start;
   gap: 0.75rem;
+  /* Enlarged text wraps inside the page rather than running off it. */
+  max-width: calc(100vw - var(--indent) - var(--gutter));
+}
+
+.chapterText {
+  min-width: 0;
 }
 
 .chapterText {
@@ -1914,4 +1920,38 @@
 /* The red line in the dark. */
 .spinePiece[data-night] {
   color: var(--red-night);
+}
+
+/* The last character stays red when written, texture and all. */
+.turn[data-tone="red"][data-written] .turnGlyph .ink.brush,
+:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush {
+  color: var(--red);
+}
+
+.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushDry,
+.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushBleed,
+:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushDry,
+:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushBleed {
+  opacity: 1;
+}
+
+.colophonCredit {
+  margin: 0;
+  color: var(--grey);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* On a phone the red character is written above the words, in its own room,
+   never behind them (red under black type does not read). */
+@media (max-width: 720px) {
+  .turn[data-tone="red"] {
+    position: relative;
+    min-height: 50vh;
+  }
+
+  .turn[data-tone="red"] .turnLayer {
+    position: relative;
+    top: 0;
+  }
 }

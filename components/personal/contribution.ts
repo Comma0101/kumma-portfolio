@@ -57,3 +57,11 @@ export function createContribution(
     source,
   };
 }
+
+// What the retained line is called where it returns: the reader's own line,
+// the pen's (when the reader let it strike), or the page's authored line.
+export function contributionCaption(source: Contribution["source"] | "authored", place: "reflection" | "ending") {
+  if (source === "reader") return place === "reflection" ? "Your mark, seen again." : "The line you drew.";
+  if (source === "pen") return place === "reflection" ? "The pen’s mark, seen again." : "The pen’s mark has a place here.";
+  return place === "reflection" ? "An open line." : "Room for another line.";
+}
