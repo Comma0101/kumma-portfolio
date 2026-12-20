@@ -17,3 +17,16 @@ export function headerVisible(previousY: number, y: number, wasVisible: boolean,
   if (y - previousY >= threshold) return false;
   return wasVisible;
 }
+
+// The index is put away (before the first chapter) only once the page is
+// running: rendered without JavaScript it stays in sight and in reach.
+export function indexAway(mounted: boolean, current: number): boolean {
+  return mounted && current < 0;
+}
+
+// Land a chapter link again only on a fresh visit (not a reload or back /
+// forward, where the browser restores the reader's own place), only in the
+// first few seconds while the page settles, and never once the reader moves.
+export function shouldLand(navigationType: string, elapsedMs: number, moved: boolean): boolean {
+  return navigationType === "navigate" && elapsedMs < 3000 && !moved;
+}

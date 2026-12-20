@@ -453,3 +453,12 @@
   position: relative;
   isolation: isolate;
 }
+
+/* On a phone "with love." may wrap and scales with the screen, so enlarged
+   text is never cut off at the edge. */
+@media (max-width: 720px) {
+  .outward .intentionLove {
+    font-size: clamp(2.5rem, 16vw, 14.5rem);
+    white-space: normal;
+  }
+}

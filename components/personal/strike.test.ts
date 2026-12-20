@@ -22,8 +22,13 @@ test("a scribble that wanders above and below does not", () => {
 });
 
 test("the pen finishes the line only for a reader who scrolled past without striking", () => {
-  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: false }), true);
-  assert.equal(penShouldFinish({ struck: true, leaving: true, reducedMotion: false }), false);
-  assert.equal(penShouldFinish({ struck: false, leaving: false, reducedMotion: false }), false);
-  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: true }), false);
+  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: false , seenBelow: true }), true);
+  assert.equal(penShouldFinish({ struck: true, leaving: true, reducedMotion: false , seenBelow: true }), false);
+  assert.equal(penShouldFinish({ struck: false, leaving: false, reducedMotion: false , seenBelow: true }), false);
+  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: true , seenBelow: true }), false);
+});
+
+test("a chapter link that lands on the word does not let the pen take the reader's turn", () => {
+  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: false, seenBelow: false }), false);
+  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: false, seenBelow: true }), true);
 });

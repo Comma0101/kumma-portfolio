@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Brush from "./Brush";
 import { chapters } from "./chapters";
-import { currentChapter } from "./chapterIndex";
+import { currentChapter, indexAway } from "./chapterIndex";
 import styles from "./Front.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,7 +16,9 @@ gsap.registerPlugin(ScrollTrigger);
 export default function ChapterIndex() {
   const [current, setCurrent] = useState(-1);
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
+    setMounted(true);
     const measure = () =>
       chapters.map((chapter) => {
         const el = document.querySelector(chapter.target);
@@ -43,7 +45,7 @@ export default function ChapterIndex() {
       aria-label="Chapters"
       data-open={open ? "" : undefined}
       data-night={night ? "" : undefined}
-      data-away={current < 0 ? "" : undefined}
+      data-away={indexAway(mounted, current) ? "" : undefined}
     >
       <button
         type="button"

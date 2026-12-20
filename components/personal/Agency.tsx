@@ -273,14 +273,24 @@ export default function Agency() {
   // A reader who moves on without striking still sees "acting.": as the word
   // rises into the top of the screen, the pen strikes it (and it is the pen's
   // mark that returns later, not theirs).
+  const seenBelow = useRef(false);
   useEffect(() => {
     const word = reRef.current;
     if (!word || !interactive) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (penShouldFinish({ struck: done.current, leaving: entry.isIntersecting, reducedMotion })) commit(true);
+    // The word in the lower 70% of the screen: the reader has it in front of them.
+    const below = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) seenBelow.current = true;
+    }, { rootMargin: "-30% 0px 0px 0px" });
+    // Then rising into the top 30%: they are moving on.
+    const leaving = new IntersectionObserver(([entry]) => {
+      if (penShouldFinish({ struck: done.current, leaving: entry.isIntersecting, reducedMotion, seenBelow: seenBelow.current })) commit(true);
     }, { rootMargin: "0px 0px -70% 0px" });
-    observer.observe(word);
-    return () => observer.disconnect();
+    below.observe(word);
+    leaving.observe(word);
+    return () => {
+      below.disconnect();
+      leaving.disconnect();
+    };
   }, [interactive, reducedMotion, commit]);
 
   const marks = live ? [...strokes, live] : strokes;

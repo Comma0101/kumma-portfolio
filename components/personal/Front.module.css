@@ -2015,6 +2015,7 @@
 
 .chapterIndex[data-away] {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -2109,5 +2110,15 @@
 
   .chapterIndex[data-night] a .ink.brush[data-tone="ink"] {
     color: var(--ink);
+  }
+
+  /* The open list is paper even in the ink: a red ring, not a pale one. */
+  .chapterIndex[data-night] a:focus-visible {
+    outline-color: var(--red);
+  }
+
+  /* Above the bar that comes back on scroll-up. */
+  .chapterIndex {
+    z-index: 45;
   }
 }
