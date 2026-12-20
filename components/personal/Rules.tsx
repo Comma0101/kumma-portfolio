@@ -56,15 +56,20 @@ function Chase() {
       ? { pin: true, start: "center 50%", end: "+=60%", scrub: 0.5 }
       : { start: "top 70%", end: "top 25%", scrub: 0.5 },
   );
+  // The held element is a plain wrapper: the price line keeps the same
+  // containing block (.chase) whether the scene is held or not, so letting
+  // go of the scene never registers as a layout shift.
   return (
-    <div ref={ref} className={styles.chase}>
-      <p className={styles.rule} data-anchor="chase">
-        Don’t chase.
-      </p>
-      <span className={styles.price} data-price aria-hidden="true">
-        price
-      </span>
-      <Ink trace={price} mark="price" size={2.4} seed={43} smoothing={1} className={styles.thread} />
+    <div ref={ref}>
+      <div className={styles.chase}>
+        <p className={styles.rule} data-anchor="chase">
+          Don’t chase.
+        </p>
+        <span className={styles.price} data-price aria-hidden="true">
+          price
+        </span>
+        <Ink trace={price} mark="price" size={2.4} seed={43} smoothing={1} className={styles.thread} />
+      </div>
     </div>
   );
 }
