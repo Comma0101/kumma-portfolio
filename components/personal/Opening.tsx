@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { centerline } from "./ink";
 import { coil, type Point } from "./pen";
 import { ease, useBeat } from "./useBeat";
-import { X_HANDLE, X_URL } from "./links";
 import Portrait from "./Portrait";
 import ChapterMark from "./ChapterMark";
 import ChapterTurn from "./ChapterTurn";
@@ -82,9 +81,6 @@ export default function Opening() {
           <Link href="/notes">Writing</Link>
           <a href="mailto:dev@kumma.me">Email</a>
         </nav>
-        <a className={styles.follow} href={X_URL} rel="me" aria-label={`Follow on X: ${X_HANDLE}`}>
-          Follow <span>{X_HANDLE}</span> ↗
-        </a>
       </div>
 
       <p className={styles.label}>

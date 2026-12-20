@@ -11,7 +11,8 @@ import Colophon from "./Colophon";
 import MotionFlag from "./MotionFlag";
 import { motionScript } from "./motion";
 import Thread from "./Thread";
-import MarginNav from "./MarginNav";
+import ChapterIndex from "./ChapterIndex";
+import HeaderBar from "./HeaderBar";
 import { typeClasses } from "./type";
 import { ContributionProvider } from "./Contribution";
 import styles from "./Front.module.css";
@@ -26,7 +27,7 @@ export default function Front() {
         <MotionFlag />
         <HashLanding />
         <Thread />
-        <MarginNav />
+        <HeaderBar />
         <Opening />
         <Agency />
         <CatchUp />
@@ -36,6 +37,8 @@ export default function Front() {
         <Line />
         <Love />
         <Colophon />
+        {/* Fixed at the edge; last in the reading (and Tab) order. */}
+        <ChapterIndex />
       </div>
     </ContributionProvider>
   );

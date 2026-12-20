@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FONT_CREDIT, X_HANDLE, X_URL } from "./links";
 import { typeClasses } from "./type";
 import SectionNav from "./SectionNav";
+import HeaderBar from "./HeaderBar";
 import styles from "./Front.module.css";
 
 // The inner pages' paper: the name small at the top as the way home, and
@@ -26,6 +27,7 @@ export default function Shell({
         </Link>
         <SectionNav />
       </header>
+      <HeaderBar home />
 
       {/* The layout already provides the page's <main>. */}
       <div className={mainClassName ?? styles.workBody}>{children}</div>
