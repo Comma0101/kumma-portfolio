@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { crossesOut } from "./strike";
+import { crossesOut, penShouldFinish } from "./strike";
 
 const word = { x: 100, y: 200, width: 200, height: 120 };
 const line = (y0: number, y1: number, x0 = 90, x1 = 310) =>
@@ -19,4 +19,11 @@ test("an underline, a line above, or a short dash does not", () => {
 test("a scribble that wanders above and below does not", () => {
   const zigzag = Array.from({ length: 20 }, (_, i) => [100 + i * 10, i % 2 ? 150 : 360] as [number, number]);
   assert.ok(!crossesOut(zigzag, word));
+});
+
+test("the pen finishes the line only for a reader who scrolled past without striking", () => {
+  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: false }), true);
+  assert.equal(penShouldFinish({ struck: true, leaving: true, reducedMotion: false }), false);
+  assert.equal(penShouldFinish({ struck: false, leaving: false, reducedMotion: false }), false);
+  assert.equal(penShouldFinish({ struck: false, leaving: true, reducedMotion: true }), false);
 });

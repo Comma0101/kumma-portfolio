@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { centerline } from "./ink";
 import { handLine, type Box, type Point } from "./pen";
-import { crossesOut } from "./strike";
+import { crossesOut, penShouldFinish } from "./strike";
 import { createContribution, MAX_CONTRIBUTION_POINTS, type Contribution } from "./contribution";
 import { useContribution } from "./Contribution";
 import ChapterMark from "./ChapterMark";
@@ -254,6 +254,35 @@ export default function Agency() {
     };
   }, [interactive, strokes.length, measureWord, retain, commit]);
 
+  // A dashed ghost of the pen's line crosses "Re" once the word is in view,
+  // so every reader sees what the chapter asks.
+  const [ghost, setGhost] = useState(false);
+  useEffect(() => {
+    const word = reRef.current;
+    if (!word || !interactive) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setGhost(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "0px 0px -20% 0px" });
+    observer.observe(word);
+    return () => observer.disconnect();
+  }, [interactive]);
+
+  // A reader who moves on without striking still sees "acting.": as the word
+  // rises into the top of the screen, the pen strikes it (and it is the pen's
+  // mark that returns later, not theirs).
+  useEffect(() => {
+    const word = reRef.current;
+    if (!word || !interactive) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (penShouldFinish({ struck: done.current, leaving: entry.isIntersecting, reducedMotion })) commit(true);
+    }, { rootMargin: "0px 0px -70% 0px" });
+    observer.observe(word);
+    return () => observer.disconnect();
+  }, [interactive, reducedMotion, commit]);
+
   const marks = live ? [...strokes, live] : strokes;
 
   return (
@@ -269,7 +298,7 @@ export default function Agency() {
         <ChapterMark id="agency" />
       </p>
       <ChapterTurn id="agency" />
-      <p className={styles.first}>Before I call a choice my own, I want to notice what is moving me.</p>
+      <p className={styles.first}>I listen to the world and answer for my own choices.</p>
       <h2 id="agency" className={styles.agencyLine} data-interactive={interactive ? "" : undefined}>
         <span aria-hidden="true">
           <span
@@ -283,6 +312,28 @@ export default function Agency() {
         </span>
         <span className="sr-only">Reacting — strike out the “re” to leave “acting.”</span>
       </h2>
+      {wordBox && !struck && (
+        <svg
+          className={styles.agencyGhost}
+          data-ghost={ghost ? "in" : undefined}
+          aria-hidden="true"
+          focusable="false"
+          viewBox={`0 0 ${wordBox.width + wordBox.height * 0.14} ${wordBox.height}`}
+          style={{
+            left: wordBox.x - wordBox.height * 0.06,
+            top: wordBox.y,
+            width: wordBox.width + wordBox.height * 0.14,
+            height: wordBox.height,
+          }}
+        >
+          <line
+            x1={0}
+            y1={wordBox.height * 0.5 + 4}
+            x2={wordBox.width + wordBox.height * 0.14}
+            y2={wordBox.height * 0.5 - 6}
+          />
+        </svg>
+      )}
       {wordBox && marks.map((stroke, index) => {
         const { contribution, placement } = stroke;
         const { bounds } = contribution;
