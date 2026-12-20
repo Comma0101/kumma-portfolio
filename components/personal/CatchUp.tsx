@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { bisect, between } from "./registration";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import ThenNow from "./ThenNow";
 import styles from "./Front.module.css";
 
@@ -137,16 +138,26 @@ export default function CatchUp() {
         });
       };
     },
-    // The body is slower than the mind: the ink keeps filling for a moment
-    // after the reader stops.
-    { start: "top 70%", end: "center 35%", scrub: 1.4 },
+    // The page holds still while the body catches up: the scene is pinned for
+    // a screen (most of one on a phone) and the reader's scroll fills the
+    // line. The body is slower than the mind: the ink keeps filling for a
+    // moment after the reader stops.
+    {
+      trigger: "[data-pin]",
+      pin: true,
+      start: "center 55%",
+      end: () => (window.innerWidth <= 720 ? "+=60%" : "+=100%"),
+      scrub: 1.4,
+    },
   );
 
   return (
     <section ref={ref} className={styles.catchUp} aria-labelledby="catch-up" data-thread="catch">
       <p className={styles.label}>
-        <ChapterMark char="知" label="Understanding" />
+        <ChapterMark id="catch-up" />
       </p>
+      <ChapterTurn id="catch-up" />
+      <div className={styles.catchScene} data-pin>
       <p className={styles.first}>Understanding arrives first.</p>
       <h2 id="catch-up" className={styles.catchLine}>
         <span className={styles.outline} aria-hidden="true">
@@ -160,6 +171,7 @@ export default function CatchUp() {
           ))}
         </span>
       </h2>
+      </div>
       <ThenNow
         then="I can understand an idea and still meet the same situation with an old response."
         now="I return to that gap through practice: noticing what I do, trying again, and letting experience revise what I thought I knew."

@@ -1,6 +1,7 @@
 "use client";
 
 import { useContribution } from "./Contribution";
+import { contributionCaption } from "./contribution";
 import { inkStroke } from "./ink";
 import { handLine } from "./pen";
 import styles from "./Encounter.module.css";
@@ -16,10 +17,7 @@ export default function ContributionMark({ place }: { place: "reflection" | "end
   const { contribution } = useContribution();
   const source = contribution?.source ?? "authored";
   const bounds = contribution?.bounds;
-  const subject = source === "reader" ? "Your mark" : "The pen’s mark";
-  const caption = contribution
-    ? `${subject}${place === "reflection" ? ", seen again." : " has a place here."}`
-    : place === "reflection" ? "An open line." : "Room for another line.";
+  const caption = contributionCaption(contribution ? contribution.source : "authored", place);
 
   return (
     <figure className={styles.mark} data-contribution-place={place} data-contribution-source={source}>

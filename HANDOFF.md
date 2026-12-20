@@ -12,6 +12,10 @@ Last updated 2026-11-08. Read this first, then PRODUCT.md and DESIGN.md. The [pr
 - Later release-record commits build on the deployed implementation. Use the current `origin/master` for new work.
 - Map Art is live at <https://kumma.me/work/map-art/> through [PR #21](https://github.com/Comma0101/kumma-portfolio/pull/21), merge `18e6581e1adea6a2e83169e271b4322378018dc4`. [Pages run 42541090578](https://github.com/Comma0101/kumma-portfolio/actions/runs/42541090578) passed all build and deployment gates. Public Chromium checks passed desktop, phone widths, enlarged text, keyboard/download access, live motion changes and no-JavaScript viewing with zero page errors. Both public SVG files matched the committed source bytes.
 
+## Branch in progress: brush chapters (not live)
+
+`feature/brush-chapters`, worktree `/home/comma/Documents/kumma-portfolio/.worktrees/brush-chapters`, built from `origin/master` 3c69512 on 2026-12-19. It implements the owner-approved design in `docs/superpowers/specs/2026-12-19-brush-chapters-design.md` following `docs/superpowers/plans/2026-12-19-brush-chapters.md` (see DESIGN.md "Brush Chapters"). It is not merged and not deployed: release waits for the owner's approval of the stroke order (`/studies/brush-preview/`, a noindex working page to delete before merge) and of the full preview. Release = merge to `master` with the owner's explicit OK; rollback = `git revert -m 1 <merge>` and push.
+
 ## Start in the correct checkout
 
 On this machine, use:
@@ -66,6 +70,17 @@ Start with `MapArt.tsx`, `MapArtPrint.tsx`, `mapArt.ts` and `MapArt.module.css`.
 Assets and provenance are committed under `public/art/map-art/`. Source packs came from the separate `/home/comma/Documents/map-art` project, which was read without modification. Reproduce assets with `node scripts/generate-map-art.mjs /path/to/map-art` from this portfolio checkout. That authoring command needs Python/Pillow and reuses the map project's decoder, projection and topology-selected handwriting. Ordinary site builds use the committed assets.
 
 The SVGs carry visible OpenStreetMap/ODbL attribution and illustrative-history labels. The portfolio export audit checks the route, Work link, metadata, sitemap, image signatures, downloads and visible credit. The external map runtime and general city availability still require separate verification. The sound visualizer remains in algorithm development.
+
+### Brush chapters (branch)
+
+| Area | Start here |
+| --- | --- |
+| Glyph data | `scripts/brush-glyphs.py` → `brushGlyphs.ts` (generated); `brushOrder.ts`, `brushOverrides.ts` (hand-set stroke order), `brushStrokes.ts` |
+| Writing a character | `Brush.tsx` (`writeBrush`), `useWrite.ts` (forward-only), `writing.ts`, `brushTexture.ts` |
+| Chapter turns | `ChapterTurn.tsx` (branch, writing, sticky rest), `ChapterMark.tsx` (running heads by chapter id) |
+| Ink interval | `Line.tsx` (`data-ink`), `edge.ts`, tone variables in `Front.module.css` |
+| Ending and navigation | `Love.tsx`, `ChapterIndex.tsx`, `HeaderBar.tsx`, `chapterIndex.ts`, `HashLanding.tsx` |
+| Fonts | `scripts/subset-cjk.py --noto-sc-marks` → `NotoSerifSC-marks.woff2`; Liu Jian Mao Cao subset in `scripts/source/` |
 
 ### Existing site
 

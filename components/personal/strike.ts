@@ -15,3 +15,22 @@ export function crossesOut(points: Point[], word: Box) {
   const across = points.filter(([x]) => x >= word.x - 4 && x <= word.x + word.width + 4);
   return covers >= 0.7 && across.length > 0 && inside.length / across.length >= 0.75;
 }
+
+// A reader who scrolls on without striking "Re" still sees it struck: the
+// pen does it as they leave. Only once they have had the word in front of
+// them lower on the screen (a chapter link that lands on it is not leaving
+// it); not under reduced motion, where the word waits with its button; and
+// never twice.
+export function penShouldFinish({
+  struck,
+  leaving,
+  reducedMotion,
+  seenBelow,
+}: {
+  struck: boolean;
+  leaving: boolean;
+  reducedMotion: boolean;
+  seenBelow: boolean;
+}) {
+  return leaving && seenBelow && !struck && !reducedMotion;
+}

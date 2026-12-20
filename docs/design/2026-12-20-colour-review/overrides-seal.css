@@ -1,0 +1,94 @@
+/* ============================================================================
+   朱墨 SEAL AND INK — "ink writes; vermilion marks."
+   Mockup overrides for kumma.me (docs/design/2026-12-20-colour-review).
+   Inject after the site's CSS. Selectors use [class*="Module_name__"] because
+   the build hashes CSS-module class names.
+
+   Logic
+   - The scholar's two inks. Black ink writes the text and the characters;
+     vermilion (朱, cinnabar seal paste) is only for marks made on the text:
+     the margin note (the line, 朱批), the correction (the strike in 省), the
+     model a learner traces (描红: the outline in 知), the name (the face, 我)
+     and the seal that closes the work (爱).
+   - Anything that is the hand's work or the world's noise is ink: the practice
+     strokes, the price line, link underlines at rest.
+   - 觉 has no vermilion at all: the self's mark falls quiet. The line runs on
+     in quiet grey; the ensō is the paper left unpainted (留白).
+   - 爱 is the one vermilion mass on the page: the seal.
+   - The ground never changes: colour moves only by how much vermilion each
+     chapter carries (most at 我 and 省, none at 觉, all of it at 爱).
+   ========================================================================== */
+
+[class*="Front_front__"] {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: #efe9dd;          /* raw xuan */
+  --ink: #121416;            /* pine-soot ink: cool, matte */
+  --ink-thick: #26282b;
+  --grey: #58595b;           /* 淡墨, 5.8:1 */
+  --ink-light: rgb(18 20 22 / 0.10);
+  --ink-clear: #d6d0c4;
+  --red: #b02a1a;            /* 朱: cinnabar seal paste, 5.4:1 */
+  --night: #121315;          /* the inkstone */
+  --night-text: #ece6da;
+  --red-night: #e6dfd1;      /* in the ink there is no red: paper */
+  background: var(--grain) repeat 0 0 / 220px 220px, var(--paper);
+}
+html:has([class*="Front_front__"]), body:has([class*="Front_front__"]) { background: #efe9dd !important; }
+
+/* 我: the face is the name's seal. (Implementation: Portrait.tsx RED and
+   /og/face.png to #b02a1a; this filter only approximates it.) */
+[class*="Front_portrait__"] canvas, [class*="Front_portrait__"] img { filter: hue-rotate(11deg) saturate(1.05) brightness(1.07); }
+[class*="Front_front__"] [class*="Front_ink__"] > g circle[class*="Front_press__"] { fill: #7c1d10; }
+
+/* 知: 描红. What is understood is the vermilion model; the body is the ink
+   that fills it. */
+section[data-thread="catch"] [class*="Front_outline__"] { -webkit-text-stroke: 1.2px rgb(176 42 26 / 0.85); }
+
+/* 修: practice is ink, and it gets surer: the fourteen strokes go from pale
+   to burnt. */
+[class*="Front_sheetInk__"] { color: var(--ink); }
+[class*="Front_sheetInk__"] > svg:nth-child(1)  { opacity: 0.22; }
+[class*="Front_sheetInk__"] > svg:nth-child(2)  { opacity: 0.28; }
+[class*="Front_sheetInk__"] > svg:nth-child(3)  { opacity: 0.34; }
+[class*="Front_sheetInk__"] > svg:nth-child(4)  { opacity: 0.40; }
+[class*="Front_sheetInk__"] > svg:nth-child(5)  { opacity: 0.46; }
+[class*="Front_sheetInk__"] > svg:nth-child(6)  { opacity: 0.52; }
+[class*="Front_sheetInk__"] > svg:nth-child(7)  { opacity: 0.58; }
+[class*="Front_sheetInk__"] > svg:nth-child(8)  { opacity: 0.64; }
+[class*="Front_sheetInk__"] > svg:nth-child(9)  { opacity: 0.70; }
+[class*="Front_sheetInk__"] > svg:nth-child(10) { opacity: 0.76; }
+[class*="Front_sheetInk__"] > svg:nth-child(11) { opacity: 0.82; }
+[class*="Front_sheetInk__"] > svg:nth-child(12) { opacity: 0.88; }
+[class*="Front_sheetInk__"] > svg:nth-child(13) { opacity: 0.94; }
+[class*="Front_sheetInk__"] > svg:nth-child(14) { opacity: 1; }
+
+/* 止: the vermilion does not chase the price. The market is light ink
+   (3.9:1); the line going flat under "Stay bored." stays vermilion. */
+section[data-thread="rules"] [class*="Front_chase__"] [class*="Front_thread__"] { color: #77736b; }
+
+/* 觉: the inkstone. No vermilion: the line runs on in quiet grey (5:1), the
+   ensō and the reader's line are paper left unpainted. */
+[class*="Front_front__"] section[data-ink] {
+  --ink: #ece6da;
+  --ink-thick: #e4ded2;
+  --grey: #a7a39b;
+  --ink-light: rgb(236 230 218 / 0.10);
+  --paper: #121315;
+  --red: #e6dfd1;
+}
+[class*="Front_spinePiece__"][data-night] { color: #8a847a; }
+section[data-ink] [class*="Front_turnGlyph__"] [class*="Front_brush__"] { --lead: #8a847a; }
+[class*="Front_chapterIndex__"][data-night] [class*="Front_brush__"][data-tone="red"] { color: #e6dfd1; }
+section[data-ink] [class*="Encounter_circle__"] { opacity: 0.92; }
+
+/* Underlines are annotations: vermilion (the data-URIs carry the colour). */
+[class*="Front_follow__"], [class*="Front_practiceDoor__"], [class*="Front_elsewhere__"] [class*="Front_title__"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5.6C38 4.2 74 6.6 110 5.1S170 4.4 199 4.9' fill='none' stroke='%23b02a1a' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+[class*="Pages_noteBody__"] hr {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.2C14 3.6 30 5.8 58 3.4' fill='none' stroke='%23b02a1a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Inner pages: the same desk. Paper and ink as the essay; vermilion only for
+   the pen under a title, section breaks and the current place. */
+[class*="Front_workPage__"] { background: var(--grain) repeat 0 0 / 220px 220px, var(--paper); }

@@ -68,6 +68,15 @@
   pointer-events: none;
 }
 
+/* The ensō is drawn hollow (双钩, the outline a copyist traces): the form of
+   the circle without the ink of the "I", in the line's own red and weight. */
+.circle > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
 .ringReveal {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 0;
@@ -223,7 +232,7 @@
   gap: 1.5rem 3rem;
   margin-top: clamp(3rem, 7svh, 6rem);
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(20, 20, 20, 0.3);
+  border-top: 1px solid var(--ink-clear);
 }
 
 .invitation > p {
@@ -345,5 +354,120 @@
 @media (prefers-reduced-motion: reduce) {
   .ringReveal {
     stroke-dashoffset: 0 !important;
+  }
+}
+
+/* ---------- The ending: love ---------- */
+
+.alias {
+  position: absolute;
+  top: 0;
+}
+
+.loveAnchor {
+  display: block;
+  height: 0;
+}
+
+.outward .intention {
+  position: relative;
+  z-index: 1;
+}
+
+/* The largest type on the page: larger than "Reacting.". */
+.outward .intentionLove {
+  font-size: clamp(3.9rem, 13vw, 14.5rem);
+  white-space: nowrap;
+}
+
+.contactRow a {
+  font-size: 1.3rem;
+}
+
+/* The page's contents: the eight characters, linked, in a row. */
+.chapterRow {
+  margin-top: clamp(4rem, 9svh, 7rem);
+}
+
+.chapterRow ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 2.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapterRow a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chapterRowMark {
+  position: relative;
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.chapterRowLabel {
+  color: var(--grey);
+  font-size: 0.78rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+.chapterRowPrint {
+  font-family: var(--font-marks), serif;
+  font-variant-caps: normal;
+}
+
+.chapterRow a:hover .chapterRowLabel,
+.chapterRow a:focus-visible .chapterRowLabel {
+  color: var(--red);
+}
+
+@media (max-width: 720px) {
+  .contactRow {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .contactRow a {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    border-bottom: 1px solid var(--ink-clear);
+  }
+}
+
+/* The reader's line sits under the words, clear of the written character. */
+.loveStage > .sharedField {
+  max-width: min(46rem, 55%);
+}
+
+@media (max-width: 720px) {
+  .loveStage > .sharedField {
+    max-width: none;
+  }
+}
+
+.loveStage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* On a phone "with love." may wrap and scales with the screen, so enlarged
+   text is never cut off at the edge. */
+@media (max-width: 720px) {
+  .outward .intentionLove {
+    font-size: clamp(2.5rem, 16vw, 14.5rem);
+    white-space: normal;
   }
 }

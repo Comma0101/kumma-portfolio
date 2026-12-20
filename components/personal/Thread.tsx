@@ -64,7 +64,10 @@ const spine = (
   const dot = front.querySelector("[data-landing]")?.getBoundingClientRect();
   points.push([dot ? dot.left + dot.width / 2 - outer.left : name.x - 4, y]);
   to([name.x + name.width + 6, y - 5], 0.6);
-  const home = bottom(opening) - 10;
+  // Home to the margin above the opening's turn (where Name is written), so
+  // the drag never crosses the character; then down the margin past it.
+  const turn = front.querySelector('[data-thread="opening"] [data-turn]')?.getBoundingClientRect();
+  const home = (turn ? turn.top - front.getBoundingClientRect().top : bottom(opening)) - 10;
   // Down close against the face's right edge — the line holds it — then
   // clear of everything under the horizon (on a phone, the words too).
   const face = front.querySelector('[data-thread="opening"] figure')?.getBoundingClientRect();
@@ -99,7 +102,7 @@ const spine = (
   to(walk[0], 0.3);
   points.push(...walk.slice(1));
   const [far] = walk[walk.length - 1];
-  const table = front.querySelector('[data-thread="practice"] ol')?.getBoundingClientRect();
+  const table = front.querySelector('[data-anchor="practice-top"]')?.getBoundingClientRect();
   const rule = table ? table.top - front.getBoundingClientRect().top : bottom(stairs) + 40;
   to([far, rule], 0.3, 14);
   to([x + 24, rule], 0.15, 20);
@@ -127,19 +130,36 @@ const spine = (
   // The reason: down the margin and along beneath the open circle, where
   // the pen lifts. The circle itself is a new stroke (Line), set down on
   // its own — that is how an ensō is made.
+  // Then back to the margin and on, down through the ink, to the ending.
   const enso = ensoRing(front);
   if (enso) {
     to([x, Math.max(points[points.length - 1][1] + 1, enso.below)], 0.5);
     to([enso.cx, enso.below + 2], 0.8, 34);
+    // Round the circle's right side and come home below the note, so the
+    // line never crosses the words.
+    const field = anchor(front, "reflection-field");
+    const note = anchor(front, "reflection-note");
+    const side = field ? Math.min(width - gutter * 0.6, field.x + field.width + 28) : enso.cx;
+    const under = Math.max(enso.below + 120, note ? note.y + note.height + 60 : 0);
+    to([side, enso.below + 24], 0.5, 28);
+    to([side, under], 0.5, 40);
+    to([x, under + 36], 0.6, 70);
   } else {
     to([x, bottom(rules) + 400], 0.5);
   }
+  const reason = section(front, "reason");
+  to([x, Math.max(points[points.length - 1][1] + 1, reason ? bottom(reason) : 0)], 0.5);
+  end();
+
+  // Out of the ink, down the margin to where the ending is written.
+  const love = anchor(front, "love");
+  to([x, Math.max(points[points.length - 1][1] + 40, love ? love.y : 0)], 0.5);
   end();
 
   return { points, split, ends };
 };
 
-type Piece = { d: string; box: Box; chunk: Chunk };
+type Piece = { d: string; box: Box; chunk: Chunk; night: boolean };
 // pace: the hand's timing over the whole line (see ink.ts pace()).
 // line: the stroke's samples, to find where the pen tip is.
 type Shape = {
@@ -209,6 +229,10 @@ export default function Thread() {
         skips: true,
       });
       const chunks = chunksOf(points, ends);
+      const dark = front.querySelector("[data-ink]")?.getBoundingClientRect();
+      const origin = front.getBoundingClientRect().top;
+      const nightTop = dark ? dark.top - origin : Infinity;
+      const nightBottom = dark ? dark.bottom - origin : -Infinity;
       // Where the line runs down the margin, for the navigation to rest on.
       host.dataset.margin = marginSpans(ink.line, threadX(front))
         .map(([a, b]) => `${Math.round(a)},${Math.round(b)}`)
@@ -223,7 +247,9 @@ export default function Thread() {
         line: ink.line,
         pieces: chunks.map((chunk) => {
           const part = slice(ink.line, chunk.from, chunk.to);
-          return { d: centerline(part), box: bounds(part, SIZE * 6), chunk };
+          // A piece inside the ink section is drawn in the brighter red.
+          const night = chunk.top >= nightTop - 4 && chunk.bottom <= nightBottom + 4;
+          return { d: centerline(part), box: bounds(part, SIZE * 6), chunk, night };
         }),
       });
     };
@@ -376,7 +402,7 @@ export default function Thread() {
   }, []);
 
   return (
-    <div ref={ref} className={styles.spineHost} aria-hidden="true">
+    <div ref={ref} className={styles.spineHost} data-spine aria-hidden="true">
       <svg className={styles.spineDefs} focusable="false">
         <defs>
           {/* Paper tooth: where the ball rides over the paper's valleys,
@@ -396,7 +422,10 @@ export default function Thread() {
         <svg
           key={i}
           className={styles.spinePiece}
-          style={{ left: piece.box.x, top: piece.box.y, width: piece.box.width, height: piece.box.height }}
+          data-night={piece.night ? "" : undefined}
+          // Placed by transform: when the line is measured again (fonts, resize)
+          // its pieces move without shifting the page's layout.
+          style={{ width: piece.box.width, height: piece.box.height, transform: `translate(${piece.box.x}px, ${piece.box.y}px)` }}
           viewBox={`${piece.box.x} ${piece.box.y} ${piece.box.width} ${piece.box.height}`}
           focusable="false"
         >

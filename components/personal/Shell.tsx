@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { X_HANDLE, X_URL } from "./links";
+import { FONT_CREDIT, X_HANDLE, X_URL } from "./links";
 import { typeClasses } from "./type";
 import SectionNav from "./SectionNav";
+import HeaderBar from "./HeaderBar";
 import styles from "./Front.module.css";
 
-// The inner pages' paper: the name small at the top as the way home, the
-// follow beside it, and the colophon under the page.
+// The inner pages' paper: the name small at the top as the way home, and
+// under the page the ways on, the follow, and the colophon.
 export default function Shell({
   children,
   className,
@@ -25,10 +26,8 @@ export default function Shell({
           Kumma
         </Link>
         <SectionNav />
-        <a className={styles.follow} href={X_URL} rel="me" aria-label={`Follow on X: ${X_HANDLE}`}>
-          Follow on X <span aria-hidden="true">↗</span>
-        </a>
       </header>
+      <HeaderBar home />
 
       {/* The layout already provides the page's <main>. */}
       <div className={mainClassName ?? styles.workBody}>{children}</div>
@@ -37,7 +36,11 @@ export default function Shell({
         <nav aria-label="Elsewhere on the site">
           <Link href="/">← Introduction</Link>
           <Link href="/studies">Visual studies <span aria-hidden="true">↗</span></Link>
+          <a href={X_URL} rel="me" aria-label={`Follow on X: ${X_HANDLE}`}>
+            Follow on X <span aria-hidden="true">↗</span>
+          </a>
         </nav>
+        <p className={styles.colophonCredit}>{FONT_CREDIT}</p>
         <p className={styles.colophon}>
           <span>Los Angeles</span>
           <span>© {new Date().getFullYear()} Kumma Wu</span>

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { practiceStrokes, wander, SHEET } from "./practice";
+import { practiceStrokes, wander, SHEET, practiceInk } from "./practice";
 
 test("practice is deterministic for a seed", () => {
   assert.deepEqual(
@@ -31,4 +31,10 @@ test("every stroke stays on the sheet", () => {
       }
     }
   }
+});
+
+test("the practice strokes are ink that grows surer: pale at first, full by the last", () => {
+  assert.equal(practiceInk(0, 14), 0.3);
+  assert.equal(practiceInk(13, 14), 1);
+  for (let i = 1; i < 14; i++) assert.ok(practiceInk(i, 14) > practiceInk(i - 1, 14));
 });

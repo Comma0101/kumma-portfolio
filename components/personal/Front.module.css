@@ -1,11 +1,22 @@
-/* Paper, ink, and one ballpoint red: the X banner as a page. One red line
-   runs down the margin and becomes every mark. */
+/* 澄 Clearing (docs/design/2026-12-20-colour-review): the ink is the image
+   of the "I" and it thins chapter by chapter; the red line is what remains
+   aware, and it never changes. 觉 is the clearest place on the page; 爱
+   brings the full ink back. Each chapter sets its own paper and ink below. */
 
 .front {
-  --paper: #f2efe8;
-  --ink: #141414;
-  --grey: #6b6760;
+  /* 墨分五色: ink in five tones, from burnt to clear. --grey is the heavy
+     tone (secondary copy); the name stays so every rule follows it. Body
+     copy (--ink-thick) and secondary copy never thin. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: #f6f3ed;
+  --ink: #141312;
+  --ink-thick: #2a2825;
+  --grey: #57534c;
+  --ink-light: rgb(20 19 18 / 0.12);
+  --ink-clear: #d6cfc1;
   --red: #a3121b;
+  /* 觉: the wash that rises is clear water, not ink. */
+  --wash: #f9f9f6;
   --gutter: max(16px, 4vw);
   /* Matches threadX() in anchors.ts: where the red line runs. */
   --thread: calc(var(--gutter) + 30px);
@@ -14,7 +25,7 @@
   overflow-x: clip;
   /* Paper grain is part of the paper: painted once with the background,
      not a full-screen layer re-composited on every frame. */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat, var(--paper);
+  background: var(--grain) repeat, var(--paper);
   background-size: 220px 220px, auto;
   color: var(--ink);
   font-family: var(--font-text), Georgia, serif;
@@ -22,13 +33,91 @@
 
 :global(html):has(.front),
 :global(body):has(.front) {
-  background: #f2efe8;
-  color: #141414;
+  background: #e9e1d1;
+  color: #141312;
   color-scheme: light;
+}
+
+:global(html):has(.workPage),
+:global(body):has(.workPage) {
+  background: #f1ede3;
+}
+
+/* ---------- 澄 Clearing: each chapter's paper, display ink and resting ink ---------- */
+
+/* A chapter holds its paper for most of its length, then clears into the
+   next. Static gradients in document space: painted once, no script. */
+.front section[data-thread] {
+  background-repeat: repeat, no-repeat;
+  background-size: 220px 220px, 100% 100%;
+}
+
+.front section[data-thread="opening"] {
+  --paper: #e9e1d1;
+  --ink: #141312;
+  --ink-light: rgb(20 19 18 / 0.16);
+  background-image: var(--grain), linear-gradient(#e9e1d1 0 70%, #ebe4d5);
+}
+
+.front section[data-thread="agency"] {
+  --paper: #ebe4d5;
+  --ink: #1c1b19;
+  --ink-light: rgb(28 27 25 / 0.14);
+  background-image: var(--grain), linear-gradient(#ebe4d5 0 65%, #ede7da);
+}
+
+.front section[data-thread="catch"] {
+  --paper: #ede7da;
+  --ink: #252421;
+  --ink-light: rgb(37 36 33 / 0.12);
+  background-image: var(--grain), linear-gradient(#ede7da 0 65%, #efeade);
+}
+
+.front section[data-thread="steps"] {
+  --paper: #efeade;
+  --ink: #2e2d2a;
+  --ink-light: rgb(46 45 42 / 0.105);
+  background-image: var(--grain), linear-gradient(#efeade 0 60%, #f1ede3);
+}
+
+.front section[data-thread="practice"] {
+  --paper: #f1ede3;
+  --ink: #383632;
+  --ink-light: rgb(56 54 50 / 0.09);
+  background-image: var(--grain), linear-gradient(#f1ede3 0 65%, #f3f0e8);
+}
+
+.front section[data-thread="rules"] {
+  --paper: #f3f0e8;
+  --ink: #44423d;
+  --ink-light: rgb(68 66 61 / 0.08);
+  background-image: var(--grain), linear-gradient(#f3f0e8 0 75%, #f4f2ec);
+}
+
+.front section[data-thread="love"] {
+  --paper: #f6f3ed;
+  --ink: #141312;
+  --ink-light: rgb(20 19 18 / 0.12);
+  background-image: var(--grain), linear-gradient(#f4f2ec, #f6f3ed 20%);
 }
 
 :global(html):has(.front) {
   scroll-behavior: auto;
+}
+
+/* The site-wide overflow-x: hidden on both html and body makes the body a
+   scroll container that never scrolls, so nothing on paper could stick.
+   clip hides sideways overflow without making one. */
+:global(body):has(.front) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* Running copy in thick ink; display type and the characters stay burnt.
+   :where keeps this weaker than any class that sets its own colour. */
+:where(.front) p,
+:where(.front) li {
+  color: var(--ink-thick);
 }
 
 .front h1[id],
@@ -78,6 +167,12 @@
   display: inline-flex;
   align-items: flex-start;
   gap: 0.75rem;
+  /* Enlarged text wraps inside the page rather than running off it. */
+  max-width: calc(100vw - var(--indent) - var(--gutter));
+}
+
+.chapterText {
+  min-width: 0;
 }
 
 .chapterText {
@@ -100,6 +195,14 @@
 
 :global(html[data-front="motion"]) .front [data-reflection] {
   opacity: 0;
+}
+
+/* The chapter's character in print beside its English name, so the
+   cursive mark can be read. */
+.chapterPrint {
+  margin-right: 0.55em;
+  font-family: var(--font-marks), serif;
+  letter-spacing: 0;
 }
 
 .chapterGlyph {
@@ -206,6 +309,8 @@
 
 .spinePiece {
   position: absolute;
+  top: 0;
+  left: 0;
   overflow: visible;
   color: var(--red);
   pointer-events: none;
@@ -792,25 +897,54 @@
   padding: calc(7svh + 3rem) var(--gutter) 8svh var(--indent);
 }
 
-.practice ol {
-  margin: 1.6rem 0 0;
-  padding: 0;
+.practice > ol {
+  display: grid;
+  gap: 6svh;
+  max-width: min(46rem, 58%);
+  margin: 2rem 0 0;
+  /* The red line runs along the list's top edge: room above the first verb. */
+  padding: 2.6rem 0 0;
   list-style: none;
 }
 
-.practice li {
+/* Each practice: the verb large, its meaning, and for Build and Study the
+   doors themselves. No numbers: they are not a sequence. */
+.practice > ol > li {
+  position: relative;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: last baseline;
-  align-content: center;
-  gap: 1rem;
-  min-height: 14svh;
-  padding: 1.2rem 0;
-  border-top: 1px solid rgba(20, 20, 20, 0.8);
+  gap: 0.9rem;
 }
 
-.practice li:last-child {
-  border-bottom: 1px solid rgba(20, 20, 20, 0.8);
+/* Where the margin's tally barb lands: the start of the verb. */
+.tick {
+  position: absolute;
+  top: 0.35em;
+  /* (li-relative; the ol's top padding is above the first li) */
+  left: 0;
+  width: 1px;
+  height: 1.6rem;
+}
+
+.practiceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+}
+
+.practiceLinks a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.practiceLinks a span {
+  color: var(--grey);
 }
 
 /* 習: the same stroke, again and again, under the practices. */
@@ -829,6 +963,8 @@
 }
 
 .practiceSheet .sheetInk {
+  /* The hand's ink, not the pen's red: surer with each stroke (PracticeSheet). */
+  color: var(--ink);
   position: static;
   display: block;
   width: 100%;
@@ -869,9 +1005,15 @@
   line-height: 1.4;
 }
 
+/* One dated passage, on its own, in the middle of the page. */
 .practiceExcerpt {
   max-width: 38rem;
-  margin: 7svh 0 0 auto;
+  margin: 14svh auto 6svh;
+  text-align: center;
+}
+
+.practiceExcerpt figcaption {
+  justify-content: center;
 }
 
 .practiceExcerpt blockquote {
@@ -997,6 +1139,11 @@
   letter-spacing: -0.03em;
   line-height: 0.95;
   word-spacing: 0.08em;
+}
+
+/* The market is the world's line, not the observer's: light ink. */
+.chase .thread {
+  color: #77736b;
 }
 
 .chase .rule {
@@ -1142,7 +1289,7 @@
   width: min(calc(100% - 2 * var(--gutter)), 76rem);
   margin-inline: auto;
   padding: 1.4rem 0 2.8rem;
-  border-top: 1px solid rgba(20, 20, 20, 0.25);
+  border-top: 1px solid var(--ink-clear);
 }
 
 .roomFooter nav {
@@ -1173,7 +1320,10 @@
 
 /* ---------- Build (the work) ---------- */
 
+/* The inner pages sit at the Practice step: they are the practice. */
 .workPage {
+  --paper: #f1ede3;
+  --ink: #1f1e1b;
   min-height: 100svh;
 }
 
@@ -1350,6 +1500,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .practice > ol {
+    max-width: none;
+  }
+
   .contents ol {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1466,14 +1620,6 @@
     display: none;
   }
 
-  .practice li {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
-  }
-
-  .practiceLine {
-    grid-column: 2;
-  }
-
   .dao {
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
     gap: 1.5rem;
@@ -1485,10 +1631,6 @@
 
   .daoGloss p {
     font-size: 1.1rem;
-  }
-
-  .practice li {
-    min-height: auto;
   }
 
 }
@@ -1551,5 +1693,491 @@
 
   .marginNav ol {
     transition: none;
+  }
+}
+
+/* ---------- The brush: the eight chapter characters ---------- */
+
+/* Shares .ink's reveal masks; its own colours and box. The gap is longer
+   than the stroke, so an unwritten stroke leaves no round cap behind. */
+.ink.brush [data-reveal] {
+  stroke-dasharray: 1 2;
+}
+
+:global(html[data-front="motion"]) .front .ink.brush:not([data-still]) [data-reveal] {
+  display: none;
+}
+/* Shares .ink's reveal masks; its own colours and box. */
+.ink.brush {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ink);
+  --brush-ground: var(--paper);
+}
+
+.ink.brush[data-tone="red"] {
+  color: var(--red);
+}
+
+.ink.brush[data-tone="paper"] {
+  color: var(--night-text, #ebe5d9);
+  --brush-ground: var(--night, #161412);
+}
+
+.ink.brush > g .brushBody {
+  fill: currentColor;
+  fill-opacity: 1;
+  transition: fill 600ms ease;
+}
+
+/* 洇: the ink spreads a little into the paper, under the body. */
+.ink.brush > g .brushBleed {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linejoin: round;
+  stroke-opacity: 0.12;
+}
+
+/* 飞白: thin streaks of paper where the brush runs dry, along each stroke. */
+.ink.brush > g .brushDry {
+  fill: none;
+  stroke: var(--brush-ground);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.75;
+}
+
+/* The red line that leads the brush: only while a character is being written. */
+.ink.brush > g.brushLead path {
+  fill: none;
+  stroke: var(--lead, var(--red));
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  display: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.ink.brush[data-writing] > g.brushLead path {
+  opacity: 1;
+}
+
+/* ---------- Chapter turns: the red line writes the chapter's character ---------- */
+
+/* The character sits behind its chapter's text. */
+.front section:has(> .turn) {
+  position: relative;
+  isolation: isolate;
+}
+
+.turn {
+  min-height: 45vh;
+}
+
+/* A turn of its own (我, closing the opening): the whole character fits,
+   below clear paper where the opening's red line comes home. */
+.turn:not([data-rest]) {
+  position: relative;
+  min-height: min(92vh, 66vw);
+  margin-top: 14vh;
+}
+
+.turnHost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Columns 7–12, bleeding off the right edge; held behind the chapter. */
+.turnLayer {
+  position: sticky;
+  top: 6vh;
+  width: min(56%, 88vh);
+  height: min(88vh, 62vw);
+  margin-left: auto;
+  margin-right: calc(-1 * var(--gutter));
+}
+
+.turn:not([data-rest]) .turnLayer {
+  position: relative;
+  top: 2vh;
+}
+
+.turnGlyph {
+  position: absolute;
+  inset: 0;
+}
+
+.turnBranch {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 600ms ease;
+}
+
+/* Written, the character rests in light ink: no texture, no branch. */
+.turn[data-written] .turnGlyph .ink.brush,
+:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush {
+  color: var(--ink-light);
+}
+
+.turn[data-written] .turnGlyph .ink.brush > g .brushDry,
+.turn[data-written] .turnGlyph .ink.brush > g .brushBleed,
+:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushDry,
+:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushBleed {
+  opacity: 0;
+}
+
+.turn[data-written] .turnBranch {
+  opacity: 0;
+}
+
+:global(html:not([data-front="motion"])) .turnBranch {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .turn {
+    min-height: 40vh;
+  }
+
+  .turn:not([data-rest]) {
+    min-height: 52vh;
+    margin-top: 10vh;
+  }
+
+  .turnLayer {
+    top: 4vh;
+    width: 100%;
+    height: 47vh;
+    margin-right: 0;
+  }
+}
+
+/* Agency: the pen's line, dashed and faint, until someone draws it. */
+.agencyGhost {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.agencyGhost[data-ghost] {
+  clip-path: inset(-20% -5% -20% 0);
+}
+
+.agencyGhost line {
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 9;
+  opacity: 0.45;
+}
+
+:global(html:not([data-front="motion"])) .agencyGhost {
+  clip-path: none;
+  transition: none;
+}
+
+/* Understanding: the scene that holds still while the body catches up. */
+.catchScene {
+  position: relative;
+}
+
+/* Measure: 止 written on the flat line, beside "Stay bored.", then at rest. */
+.bored {
+  position: relative;
+}
+
+/* The words take only their own width, so the mark can sit just past them. */
+.boredLine {
+  display: inline-block;
+}
+
+.boredMark {
+  position: absolute;
+  left: calc(100% + 3vw);
+  /* Resting on the dry line, which runs 14px under the words. */
+  bottom: -1.4rem;
+  /* The glyph box (with its padding) is 888 × 531 units. */
+  width: min(24vw, 22rem);
+  aspect-ratio: 888 / 531;
+}
+
+.bored[data-written] .boredMark .ink.brush,
+:global(html:not([data-front="motion"])) .boredMark .ink.brush {
+  color: var(--ink-light);
+}
+
+.bored[data-written] .boredMark .ink.brush > g .brushDry,
+.bored[data-written] .boredMark .ink.brush > g .brushBleed,
+:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushDry,
+:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushBleed {
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .boredLine {
+    display: block;
+  }
+
+  .boredMark {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: block;
+    width: 62vw;
+    margin-top: 1.6rem;
+  }
+}
+
+/* ---------- 觉: the clearest place on the page ---------- */
+
+/* A clear wash rises under the chapter: the ink is at its thinnest (display
+   type only; body copy keeps its weight), the red line is unchanged. */
+.front section[data-ink] {
+  overflow: clip;
+  color: var(--ink-thick);
+  --paper: #f9f9f6;
+  --ink: #5b5a55;
+  --ink-thick: #2f2e2b;
+  --grey: #66645e;
+  --ink-light: rgb(70 84 92 / 0.07);
+  background-image: var(--grain), linear-gradient(#f4f2ec, #f4f2ec);
+}
+
+/* 觉 is written in clear water: pale even while it is written. */
+:global(html[data-front="motion"]) .front section[data-ink] .turn:not([data-written]) .turnGlyph .ink.brush {
+  color: #9aa1a4;
+}
+
+.inkGround {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.inkEdge {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 28px;
+  fill: var(--wash);
+}
+
+.inkEdgeBottom {
+  transform: scaleY(-1);
+}
+
+.inkBody {
+  flex: 1;
+  /* Overlap the torn edges a pixel so no seam of paper shows between. */
+  margin: -1px 0;
+  background: var(--wash);
+}
+
+/* Before first paint, the wash waits below (it rises as the reader comes). */
+:global(html[data-front="motion"]) .front section[data-ink] .inkGround {
+  transform: translateY(100vh);
+}
+
+/* The last character stays red when written, texture and all. */
+.turn[data-tone="red"][data-written] .turnGlyph .ink.brush,
+:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush {
+  color: var(--red);
+}
+
+.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushDry,
+.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushBleed,
+:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushDry,
+:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushBleed {
+  opacity: 1;
+}
+
+.colophonCredit {
+  margin: 0;
+  color: var(--grey);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* On a phone the red character is written above the words, in its own room,
+   never behind them (red under black type does not read). */
+@media (max-width: 720px) {
+  .turn[data-tone="red"] {
+    position: relative;
+    min-height: 50vh;
+  }
+
+  .turn[data-tone="red"] .turnLayer {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* ---------- Navigation: the chapter index and the bar that comes back ---------- */
+
+.headerBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.6rem;
+  min-height: 3.2rem;
+  padding: 0.4rem var(--gutter);
+  background: rgb(241 237 227 / 0.94);
+  border-bottom: 1px solid var(--ink-clear);
+  transform: translateY(-105%);
+  visibility: hidden;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
+}
+
+.headerBar[data-shown] {
+  transform: none;
+  visibility: visible;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+.headerBar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.headerBar a:hover,
+.headerBar a:focus-visible {
+  color: var(--red);
+}
+
+.headerBarHome {
+  margin-right: auto;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 150;
+  font-variation-settings: "wdth" 160;
+}
+
+.chapterIndex {
+  position: fixed;
+  top: 50%;
+  right: max(10px, calc(var(--gutter) * 0.4));
+  z-index: 30;
+  transform: translateY(-50%);
+  transition: opacity 300ms ease, visibility 0s linear 0s;
+}
+
+/* Put away (before the first chapter, or while the red line runs under it):
+   it fades, then goes out of reach. */
+.chapterIndex[data-away] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms ease, visibility 0s linear 300ms;
+}
+
+/* A reader whose focus is in the index keeps it. */
+.chapterIndex[data-away]:focus-within {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.chapterIndex ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapterIndex a {
+  position: relative;
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 4px;
+}
+
+.chapterIndex a .ink.brush {
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+
+.chapterIndex a[aria-current] .ink.brush,
+.chapterIndex a:hover .ink.brush,
+.chapterIndex a:focus-visible .ink.brush {
+  opacity: 1;
+}
+
+/* The chip only exists where the rail has no room beside the text: phones,
+   and tablets held upright (the steps and the large lines reach the edge). */
+.chapterChip {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Clear of the red margin line, which runs down the phone's left edge. */
+  .chapterIndex {
+    top: 0.6rem;
+    left: 1rem;
+    right: auto;
+    transform: none;
+  }
+
+  .chapterChip {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    border: 1px solid var(--ink-clear);
+    border-radius: 50%;
+    background: rgb(241 237 227 / 0.92);
+    cursor: pointer;
+  }
+
+
+  .chapterIndex ol {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--ink-clear);
+    border-radius: 12px;
+    background: rgb(241 237 227 / 0.97);
+  }
+
+  .chapterIndex[data-open] ol {
+    display: flex;
+  }
+
+  .chapterIndex a {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+  }
+
+  /* Above the bar that comes back on scroll-up. */
+  .chapterIndex {
+    z-index: 45;
   }
 }

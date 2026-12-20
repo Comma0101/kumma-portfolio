@@ -5,9 +5,9 @@ import { useRef } from "react";
 import { centerline } from "./ink";
 import { coil, type Point } from "./pen";
 import { ease, useBeat } from "./useBeat";
-import { X_HANDLE, X_URL } from "./links";
 import Portrait from "./Portrait";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import styles from "./Front.module.css";
 
 // The underline before it is pulled taut: a loose coil along its path,
@@ -81,13 +81,10 @@ export default function Opening() {
           <Link href="/notes">Writing</Link>
           <a href="mailto:dev@kumma.me">Email</a>
         </nav>
-        <a className={styles.follow} href={X_URL} rel="me" aria-label={`Follow on X: ${X_HANDLE}`}>
-          Follow <span>{X_HANDLE}</span> ↗
-        </a>
       </div>
 
       <p className={styles.label}>
-        <ChapterMark char="名" label="Name" when="lifted" />
+        <ChapterMark id="name" when="lifted" />
       </p>
 
       <h1 id="name" className={styles.name} data-anchor="name">
@@ -121,6 +118,7 @@ export default function Opening() {
         <Portrait />
       </div>
 
+      <ChapterTurn id="name" rest={false} />
     </section>
   );
 }

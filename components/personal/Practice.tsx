@@ -1,6 +1,9 @@
 import Link from "next/link";
 import ChapterMark from "./ChapterMark";
+import ChapterTurn from "./ChapterTurn";
 import PracticeSheet from "./PracticeSheet";
+import { readNote } from "./notes";
+import { buildLinks, studyLinks } from "./practiceLinks";
 import styles from "./Front.module.css";
 
 const practice = [
@@ -18,18 +21,25 @@ const practice = [
   },
 ];
 
-export default function Practice() {
+// Four practices, stacked: each verb large, what it means beneath, and for
+// Build and Study the doors themselves. The same stroke, practised again and
+// again, runs under them; then one dated passage on its own.
+export default async function Practice() {
+  const essays = await Promise.all(
+    studyLinks.map(async (link) => ({ ...link, title: (await readNote(link.slug)).title })),
+  );
+  const doors: Record<string, { title: string; href: string }[]> = { "Build.": buildLinks, "Study.": essays };
   return (
     <section className={styles.practice} aria-labelledby="practice" data-thread="practice">
       <h2 id="practice" className={styles.label}>
-        <ChapterMark char="習" label="Practice" />
+        <ChapterMark id="practice" />
       </h2>
-      <ol>
+      <ChapterTurn id="practice" />
+      <ol data-anchor="practice-top">
         {practice.map((item, index) => (
           <li key={item.word}>
-            <span className={styles.index} data-anchor={`tick-${index}`}>
-              0{index + 1}
-            </span>
+            {/* Where the margin's tally barb lands. */}
+            <span className={styles.tick} data-anchor={`tick-${index}`} aria-hidden="true" />
             {/* A practice with a room of its own: the verb is the door. */}
             {item.href ? (
               <Link href={item.href} className={`${styles.practiceWord} ${styles.practiceDoor}`}>
@@ -42,9 +52,21 @@ export default function Practice() {
               <span className={styles.practiceWord}>{item.word}</span>
             )}
             <span className={styles.practiceLine}>{item.line}</span>
+            {doors[item.word] && (
+              <ul className={styles.practiceLinks} aria-label={item.word === "Build." ? "Some of the work" : "The essays"}>
+                {doors[item.word].map((door) => (
+                  <li key={door.href}>
+                    <Link href={door.href}>
+                      {door.title} <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>
+      <PracticeSheet />
       <figure className={styles.practiceExcerpt}>
         <blockquote>
           <p>
@@ -58,7 +80,6 @@ export default function Practice() {
           <Link href="/notes/on-emotions">Read the essay →</Link>
         </figcaption>
       </figure>
-      <PracticeSheet />
     </section>
   );
 }

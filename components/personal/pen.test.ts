@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { climb, coil, corner, fitPoints, handLine, loop, scribble, steps, underline, type Point } from "./pen";
+import { climb, coil, corner, fitPoints, handLine, loop, scribble, steps, underline, type Point, stepJumps } from "./pen";
 import { dao } from "./dao";
 
 const finite = (points: Point[]) => points.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
@@ -147,4 +147,10 @@ test("coil: loose loops along a line that pull straight as tension rises", () =>
   for (const [x, y] of taut) assert.ok(Math.abs(y - (100 - (5 * x) / 600)) < 1e-6);
   // It only rises above the line (into the name), never below.
   for (const [x, y] of loose) assert.ok(y <= 100 - (5 * x) / 600 + 1e-6);
+});
+
+test("the sentence walks three steps forward and two back, one step at a time", () => {
+  const jumps = stepJumps();
+  assert.deepEqual(jumps, [0, 1, 2, 3, 2, 1]);
+  for (let i = 1; i < jumps.length; i += 1) assert.equal(Math.abs(jumps[i] - jumps[i - 1]), 1);
 });

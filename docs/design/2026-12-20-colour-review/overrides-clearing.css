@@ -1,0 +1,118 @@
+/* ============================================================================
+   澄 CLEARING — "the ink thins as the 'I' falls quiet; the red line is what
+   remains aware."
+   Mockup overrides for kumma.me (docs/design/2026-12-20-colour-review).
+   Inject after the site's CSS. Selectors use [class*="Module_name__"] because
+   the build hashes CSS-module class names; in the source each rule maps to
+   the named class in Front.module.css / Encounter.module.css / Pages.module.css.
+
+   Logic
+   - The red line (#a3121b) never changes anywhere on the site: it is the
+     observer. Everything else is the "I", and it thins chapter by chapter:
+     the paper clears from toned to clear, display ink goes from burnt to light,
+     the written characters rest in less and less ink.
+   - Body copy never thins (>= 9:1 on every ground); only display type,
+     characters and grounds carry the arc.
+   - 觉 is the clearest place on the page (a clear wash rises, not an ink one).
+   - 爱: full ink returns, with the red as a body for the first time.
+   - Grounds are static document-space gradients (painted once): the colour
+     changes as you scroll with no JS and no animation.
+   ========================================================================== */
+
+[class*="Front_front__"] {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --red: #a3121b;            /* the line: constant */
+  --ink-thick: #2a2825;      /* body copy: constant */
+  --grey: #57534c;           /* secondary copy: constant */
+  --ink-clear: #d6cfc1;
+  /* defaults (= 我) for anything outside a chapter */
+  --paper: #e9e1d1;
+  --ink: #141312;
+  --ink-light: rgb(20 19 18 / 0.16);
+  background: var(--grain) repeat 0 0 / 220px 220px, #f5f2ec;
+}
+
+html:has([class*="Front_front__"]), body:has([class*="Front_front__"]) { background: #e9e1d1 !important; }
+
+/* Each chapter: its paper (held for most of the chapter, clearing into the
+   next one in the last third), its display ink, its resting-character ink. */
+[data-paper] > section[data-thread] { background-repeat: repeat, no-repeat; background-size: 220px 220px, 100% 100%; }
+
+section[data-thread="opening"]  { --paper: #e9e1d1; --ink: #141312; --ink-light: rgb(20 19 18 / 0.16);
+  background-image: var(--grain), linear-gradient(#e9e1d1 0 70%, #ebe4d5); }
+section[data-thread="agency"]   { --paper: #ebe4d5; --ink: #1c1b19; --ink-light: rgb(28 27 25 / 0.14);
+  background-image: var(--grain), linear-gradient(#ebe4d5 0 65%, #ede7da); }
+section[data-thread="catch"]    { --paper: #ede7da; --ink: #252421; --ink-light: rgb(37 36 33 / 0.12);
+  background-image: var(--grain), linear-gradient(#ede7da 0 65%, #efeade); }
+section[data-thread="steps"]    { --paper: #efeade; --ink: #2e2d2a; --ink-light: rgb(46 45 42 / 0.105);
+  background-image: var(--grain), linear-gradient(#efeade 0 60%, #f1ede3); }
+section[data-thread="practice"] { --paper: #f1ede3; --ink: #383632; --ink-light: rgb(56 54 50 / 0.09);
+  background-image: var(--grain), linear-gradient(#f1ede3 0 65%, #f3f0e8); }
+section[data-thread="rules"]    { --paper: #f3f0e8; --ink: #44423d; --ink-light: rgb(68 66 61 / 0.08);
+  background-image: var(--grain), linear-gradient(#f3f0e8 0 75%, #f4f2ec); }
+
+/* 觉: clear water. The wash that rises is light, not ink. */
+[class*="Front_front__"] section[data-ink] {
+  --paper: #f9f9f6;
+  --night: #f9f9f6;
+  --ink: #5b5a55;            /* display: the thinnest ink that still reads (6.3:1) */
+  --ink-thick: #2f2e2b;
+  --grey: #66645e;
+  --ink-light: rgb(70 84 92 / 0.07);
+  --red: #a3121b;
+  color: var(--ink-thick);
+  background-image: var(--grain), linear-gradient(#f4f2ec, #f4f2ec);
+}
+section[data-ink] [class*="Front_inkBody__"] { background: #f9f9f6; }
+section[data-ink] [class*="Front_inkEdge__"] { fill: #f9f9f6; }
+[class*="Front_front__"] section[data-ink] a:focus-visible,
+[class*="Front_front__"] section[data-ink] button:focus-visible { outline-color: var(--red); }
+/* 觉 is written in clear water: the body is pale even while it is written. */
+section[data-ink] [class*="Front_turnGlyph__"] [class*="Front_brush__"] { color: #9aa1a4; }
+section[data-ink] [class*="Front_turn__"][data-written] [class*="Front_turnGlyph__"] [class*="Front_brush__"] { color: var(--ink-light); }
+/* The ensō is drawn hollow (双钩, the outline a copyist traces): the form of
+   the circle without its ink. A full red ring on white would out-shout 爱 and
+   reads as a sign; the outline keeps the line's red at the line's weight. */
+section[data-ink] [class*="Encounter_circle__"] > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+  fill-opacity: 0;
+}
+/* The line keeps its one red in the clear. */
+[class*="Front_spinePiece__"][data-night] { color: var(--red); }
+[class*="Front_chapterIndex__"][data-night] [class*="Front_brush__"][data-tone="ink"] { color: var(--ink); }
+[class*="Front_chapterIndex__"][data-night] [class*="Front_brush__"][data-tone="red"] { color: var(--red); }
+[class*="Front_chapterIndex__"][data-night] [class*="Front_chapterChip__"] { background: rgb(249 249 246 / 0.92); border-color: var(--ink-clear); }
+[class*="Front_chapterIndex__"][data-night] a:focus-visible { outline-color: var(--red); }
+
+/* 爱: the ink returns in full, and the red becomes a body. */
+section[data-thread="love"] { --paper: #f6f3ed; --ink: #141312; --ink-light: rgb(20 19 18 / 0.12);
+  background-image: var(--grain), linear-gradient(#f4f2ec, #f6f3ed 20%); }
+[class*="Front_colophonBlock__"] { background: var(--grain) repeat 0 0 / 220px 220px, #f6f3ed; }
+
+/* Red belongs to the line and to what the line becomes (the strike, the ensō,
+   the reader's line, 爱). The hand's work is ink: */
+[class*="Front_sheetInk__"] { color: var(--ink); }
+[class*="Front_sheetInk__"] > svg:nth-child(1)  { opacity: 0.30; }
+[class*="Front_sheetInk__"] > svg:nth-child(2)  { opacity: 0.35; }
+[class*="Front_sheetInk__"] > svg:nth-child(3)  { opacity: 0.40; }
+[class*="Front_sheetInk__"] > svg:nth-child(4)  { opacity: 0.45; }
+[class*="Front_sheetInk__"] > svg:nth-child(5)  { opacity: 0.50; }
+[class*="Front_sheetInk__"] > svg:nth-child(6)  { opacity: 0.55; }
+[class*="Front_sheetInk__"] > svg:nth-child(7)  { opacity: 0.60; }
+[class*="Front_sheetInk__"] > svg:nth-child(8)  { opacity: 0.65; }
+[class*="Front_sheetInk__"] > svg:nth-child(9)  { opacity: 0.70; }
+[class*="Front_sheetInk__"] > svg:nth-child(10) { opacity: 0.76; }
+[class*="Front_sheetInk__"] > svg:nth-child(11) { opacity: 0.82; }
+[class*="Front_sheetInk__"] > svg:nth-child(12) { opacity: 0.88; }
+[class*="Front_sheetInk__"] > svg:nth-child(13) { opacity: 0.94; }
+[class*="Front_sheetInk__"] > svg:nth-child(14) { opacity: 1; }
+/* The market is the world's line, not the observer's: light ink (3.9:1). */
+section[data-thread="rules"] [class*="Front_chase__"] [class*="Front_thread__"] { color: #77736b; }
+
+/* Inner pages sit at the Practice step (they are the practice): */
+[class*="Front_workPage__"] { --paper: #f1ede3; --ink: #1f1e1b;
+  background: var(--grain) repeat 0 0 / 220px 220px, #f1ede3; }
+html:has([class*="Front_workPage__"]), body:has([class*="Front_workPage__"]) { background: #f1ede3 !important; }

@@ -1,0 +1,104 @@
+/* ============================================================================
+   一日 ONE DAY — "the same sheet of paper, read through one day's light."
+   Mockup overrides for kumma.me (docs/design/2026-12-20-colour-review).
+   Inject after the site's CSS. Selectors use [class*="Module_name__"] because
+   the build hashes CSS-module class names.
+
+   Logic
+   - 觉 means both sleep (jiào) and waking (jué). The eight chapters are one
+     day: 我 first light, 省 morning, 知 noon, 行 afternoon, 修 late afternoon,
+     止 dusk (the market closes), 觉 night, 爱 first light again.
+   - Only the light changes. Paper stays paper (chroma kept low, every ground
+     is a tint of the same sheet); ink takes the hour's shadow colour (cool in
+     the morning, umber in the afternoon, violet at dusk); the resting
+     characters are the hour's shadows.
+   - The red is the pen: one red all day, brighter at night so it still reads.
+   - The ensō at night is the moon, in moonlight; the first red mass of the
+     day is 爱, at sunrise.
+   - Grounds are static document-space gradients (painted once): scrolling
+     is the time passing, with no JS and no animation.
+   ========================================================================== */
+
+[class*="Front_front__"] {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --red: #a3121b;
+  --night: #0c1220;
+  --night-text: #e2e4e3;
+  --red-night: #e2553d;
+  background: var(--grain) repeat 0 0 / 220px 220px, #f2ede6;
+}
+html:has([class*="Front_front__"]), body:has([class*="Front_front__"]) { background: #e6e9e8 !important; }
+[data-paper] > section[data-thread] { background-repeat: repeat, no-repeat; background-size: 220px 220px, 100% 100%; }
+
+/* 我 first light: cool paper, cool ink. */
+section[data-thread="opening"] {
+  --paper: #e6e9e8; --ink: #11151a; --ink-thick: #262a30; --grey: #535860;
+  --ink-light: rgb(30 48 70 / 0.13); --ink-clear: #cdd3d4;
+  background-image: var(--grain), linear-gradient(#e6e9e8 0 70%, #eef0ec);
+}
+/* 省 morning: clear. */
+section[data-thread="agency"] {
+  --paper: #eef0ec; --ink: #13161a; --ink-thick: #272a2e; --grey: #565b62;
+  --ink-light: rgb(30 42 56 / 0.11); --ink-clear: #d5d9d6;
+  background-image: var(--grain), linear-gradient(#eef0ec 0 65%, #f7f4eb);
+}
+/* 知 noon: the brightest, warmest white; shadows short and neutral. */
+section[data-thread="catch"] {
+  --paper: #f7f4eb; --ink: #141312; --ink-thick: #2a2825; --grey: #5a564f;
+  --ink-light: rgb(20 19 18 / 0.09); --ink-clear: #ddd7cb;
+  background-image: var(--grain), linear-gradient(#f7f4eb 0 70%, #f4ecdc);
+}
+/* 行 afternoon: straw. */
+section[data-thread="steps"] {
+  --paper: #f4ecdc; --ink: #1a140d; --ink-thick: #2e271e; --grey: #5e5446;
+  --ink-light: rgb(110 72 24 / 0.12); --ink-clear: #ddd1bb;
+  background-image: var(--grain), linear-gradient(#f4ecdc 0 60%, #efe3cf);
+}
+/* 修 late afternoon: the long work, amber. */
+section[data-thread="practice"] {
+  --paper: #efe3cf; --ink: #1a140d; --ink-thick: #2e271e; --grey: #5a5043;
+  --ink-light: rgb(120 74 20 / 0.14); --ink-clear: #d9c9ae;
+  background-image: var(--grain), linear-gradient(#efe3cf 0 70%, #e3d9d5);
+}
+/* 止 dusk: the market closes, the light flattens. */
+section[data-thread="rules"] {
+  --paper: #e3d9d5; --ink: #1a1519; --ink-thick: #2d272c; --grey: #574f54;
+  --ink-light: rgb(80 50 78 / 0.11); --ink-clear: #cdbfbd;
+  background-image: var(--grain), linear-gradient(#e3d9d5, #ddd2d1);
+}
+/* 觉 night (sleep and waking): blue-black, moonlit text, the pen brighter. */
+[class*="Front_front__"] section[data-ink] {
+  --ink: #e2e4e3; --ink-thick: #d9dcdc; --grey: #9da3ab;
+  --ink-light: rgb(200 214 240 / 0.10); --paper: #0c1220; --red: #e2553d;
+  background-image: var(--grain), linear-gradient(#ddd2d1, #ddd2d1);
+}
+[class*="Front_chapterIndex__"][data-night] [class*="Front_brush__"][data-tone="red"] { color: #e2553d; }
+/* The ensō is the moon (心月: the mind as the moon). Moonlight, not the pen:
+   the pen's red stays a line, so the first red mass of the day is 爱 at
+   sunrise. The reader's line sits in the moon in the same light. */
+section[data-ink] [class*="Encounter_circle__"],
+section[data-ink] [class*="Encounter_mark__"] { color: #dfe4ea; }
+section[data-ink] [class*="Encounter_circle__"] { opacity: 0.9; }
+/* 爱 first light again: rose paper; the red is the sun coming up. */
+section[data-thread="love"] {
+  --paper: #f6e7de; --ink: #1c1414; --ink-thick: #302626; --grey: #62524f;
+  --ink-light: rgb(120 40 40 / 0.10); --ink-clear: #e3cfc4;
+  background-image: var(--grain), linear-gradient(#f6e7de 0 60%, #f3ebe4);
+}
+[class*="Front_colophonBlock__"] { --paper: #f3ebe4; --grey: #5e5450;
+  background: var(--grain) repeat 0 0 / 220px 220px, #f3ebe4; }
+
+/* Inner pages are lit at the hour of the chapter that sends you there:
+   Work from Practice (late afternoon), Writing and the essays from Agency
+   (morning), Studies from Understanding (noon), Map Art from Love (dawn).
+   (Implementation: Shell sets data-light; here data-route stands in.) */
+[class*="Front_workPage__"][data-route^="work"] { --paper: #efe3cf; --ink: #1a140d; --ink-thick: #2e271e; --grey: #5a5043; --ink-clear: #d9c9ae;
+  background: var(--grain) repeat 0 0 / 220px 220px, #efe3cf; }
+[class*="Front_workPage__"][data-route^="notes"] { --paper: #eef0ec; --ink: #13161a; --ink-thick: #272a2e; --grey: #565b62; --ink-clear: #d5d9d6;
+  background: var(--grain) repeat 0 0 / 220px 220px, #eef0ec; }
+[class*="Front_workPage__"][data-route^="studies"] { --paper: #f7f4eb;
+  background: var(--grain) repeat 0 0 / 220px 220px, #f7f4eb; }
+[class*="Front_workPage__"][data-route="work-map-art"] { --paper: #f6e7de; --ink: #1c1414; --ink-thick: #302626; --grey: #62524f; --ink-clear: #e3cfc4;
+  background: var(--grain) repeat 0 0 / 220px 220px, #f6e7de; }
+html:has([data-route^="work"]), body:has([data-route^="work"]) { background: #efe3cf !important; }
+html:has([data-route^="notes"]), body:has([data-route^="notes"]) { background: #eef0ec !important; }

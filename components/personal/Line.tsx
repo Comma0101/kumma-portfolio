@@ -4,7 +4,9 @@ import { useId, useRef } from "react";
 import { ensoPath, profiles } from "./brush";
 import { inkStroke } from "./ink";
 import { fitPoints } from "./pen";
-import { draw, useBeat } from "./useBeat";
+import { draw, useBeat, useScrub } from "./useBeat";
+import { tornEdge } from "./edge";
+import ChapterTurn from "./ChapterTurn";
 import ChapterMark from "./ChapterMark";
 import ContributionMark from "./ContributionMark";
 import paper from "./Front.module.css";
@@ -31,9 +33,36 @@ const circle = inkStroke(
   },
 );
 
+// The ink interval: the one place the page is dark. A wash of ink, torn at
+// both edges, rises under the chapter as it arrives; the question is read in
+// the dark; paper returns for the ending.
+const TOP_EDGE = tornEdge(21);
+const BOTTOM_EDGE = tornEdge(34);
+
 export default function Line() {
   const ref = useRef<HTMLElement>(null);
+  const questionRef = useRef<HTMLHeadingElement>(null);
   const maskId = `reflection-${useId().replace(/:/g, "")}`;
+
+  // The wash rises (transform only) as the chapter comes up the screen.
+  useScrub(
+    ref,
+    (root, tl) => {
+      // From one screen below: the wash comes up through the lower half of
+      // the screen as the chapter arrives, not in a snap at the end.
+      tl.fromTo(root.querySelector("[data-ground]"), { y: () => window.innerHeight }, { y: 0, ease: "power1.out" });
+    },
+    { start: "top bottom", end: "top 35%", scrub: 0.4 },
+  );
+
+  // As the reading line passes the question, the "I" in it falls quiet.
+  useScrub(
+    questionRef,
+    (root, tl) => {
+      tl.fromTo(root.querySelector("[data-i]"), { opacity: 1 }, { opacity: 0.28, ease: "power1.inOut" });
+    },
+    { start: "bottom 70%", end: "bottom 40%", scrub: 0.8 },
+  );
 
   useBeat(ref, (root, tl) => {
     draw(tl, root.querySelector("[data-circle-reveal]"), {
@@ -44,16 +73,28 @@ export default function Line() {
   });
 
   return (
-    <section ref={ref} className={styles.reflection} aria-labelledby="reason" data-thread="reason">
+    <section ref={ref} className={styles.reflection} aria-labelledby="reason" data-thread="reason" data-ink>
+      <div className={paper.inkGround} aria-hidden="true" data-ground>
+        <svg className={paper.inkEdge} viewBox="0 0 1440 28" preserveAspectRatio="none" focusable="false">
+          <path d={TOP_EDGE} />
+        </svg>
+        <div className={paper.inkBody} />
+        <svg className={`${paper.inkEdge} ${paper.inkEdgeBottom}`} viewBox="0 0 1440 28" preserveAspectRatio="none" focusable="false">
+          <path d={BOTTOM_EDGE} />
+        </svg>
+      </div>
       <p className={paper.label} data-anchor="reason">
-        <ChapterMark char="理" label="Reason" />
+        <ChapterMark id="reason" />
       </p>
+      <ChapterTurn id="reason" />
 
       <div className={styles.reflectionMain}>
-        <h2 id="reason" className={styles.question} aria-label="What remains aware when the “I” falls quiet?">
+        <h2 ref={questionRef} id="reason" className={styles.question} aria-label="What remains aware when the “I” falls quiet?">
           <span className={styles.questionLead}>What remains</span>
           <em className={styles.questionCore}>aware</em>
-          <span className={styles.questionTail}>when the “I” falls quiet?</span>
+          <span className={styles.questionTail}>
+            when the “<span data-i>I</span>” falls quiet?
+          </span>
         </h2>
 
         <div className={styles.reflectionField} data-anchor="reflection-field">
@@ -94,13 +135,9 @@ export default function Line() {
         </div>
       </div>
 
-      <div className={styles.reflectionReading}>
-        <p className={styles.belief}>
-          I believe imagination participates in the making of reality.
-        </p>
+      <div className={styles.reflectionReading} data-anchor="reflection-note">
         <p className={styles.reflectionNote}>
-          I can observe the person I call myself. I keep asking what it means
-          to live from that awareness.
+          I keep asking what it means to live from that awareness.
         </p>
       </div>
     </section>

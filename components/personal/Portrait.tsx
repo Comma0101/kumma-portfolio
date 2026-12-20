@@ -109,8 +109,9 @@ export default function Portrait({ when = "lifted", className }: { when?: "lifte
     let fallback = 0;
     let seen: IntersectionObserver | undefined;
     if (!preference.matches && when === "lifted") {
-      window.addEventListener("kumma:lifted", begin, { once: true });
-      fallback = window.setTimeout(begin, 3600);
+      // The face is drawn at once, with the name: a visitor sees who this is
+      // before anything else finishes.
+      begin();
     } else if (!preference.matches) {
       seen = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) begin();

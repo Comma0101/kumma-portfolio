@@ -31,11 +31,19 @@ const notoSerifTC = localFont({
   display: "swap",
 });
 
+// The eight chapter characters in print, beside their cursive marks:
+// simplified, so Noto Serif SC (scripts/subset-cjk.py --noto-sc-marks).
+const marks = localFont({
+  src: "./fonts/NotoSerifSC-marks.woff2",
+  variable: "--font-marks",
+  display: "swap",
+});
+
 const wenkai = localFont({
   src: "./fonts/LXGWWenKaiTC-subset.woff2",
   variable: "--font-hand",
   display: "swap",
 });
 
-// Every page in this voice carries all four.
-export const typeClasses = [sprat.variable, junicode.variable, notoSerifTC.variable, wenkai.variable].join(" ");
+// Every page in this voice carries all five.
+export const typeClasses = [sprat.variable, junicode.variable, notoSerifTC.variable, marks.variable, wenkai.variable].join(" ");
