@@ -102,7 +102,7 @@ const spine = (
   to(walk[0], 0.3);
   points.push(...walk.slice(1));
   const [far] = walk[walk.length - 1];
-  const table = front.querySelector('[data-thread="practice"] ol')?.getBoundingClientRect();
+  const table = front.querySelector('[data-anchor="practice-top"]')?.getBoundingClientRect();
   const rule = table ? table.top - front.getBoundingClientRect().top : bottom(stairs) + 40;
   to([far, rule], 0.3, 14);
   to([x + 24, rule], 0.15, 20);

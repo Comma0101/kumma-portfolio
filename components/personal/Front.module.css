@@ -824,25 +824,54 @@
   padding: calc(7svh + 3rem) var(--gutter) 8svh var(--indent);
 }
 
-.practice ol {
-  margin: 1.6rem 0 0;
-  padding: 0;
+.practice > ol {
+  display: grid;
+  gap: 6svh;
+  max-width: min(46rem, 58%);
+  margin: 2rem 0 0;
+  /* The red line runs along the list's top edge: room above the first verb. */
+  padding: 2.6rem 0 0;
   list-style: none;
 }
 
-.practice li {
+/* Each practice: the verb large, its meaning, and for Build and Study the
+   doors themselves. No numbers: they are not a sequence. */
+.practice > ol > li {
+  position: relative;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: last baseline;
-  align-content: center;
-  gap: 1rem;
-  min-height: 14svh;
-  padding: 1.2rem 0;
-  border-top: 1px solid rgba(20, 20, 20, 0.8);
+  gap: 0.9rem;
 }
 
-.practice li:last-child {
-  border-bottom: 1px solid rgba(20, 20, 20, 0.8);
+/* Where the margin's tally barb lands: the start of the verb. */
+.tick {
+  position: absolute;
+  top: 0.35em;
+  /* (li-relative; the ol's top padding is above the first li) */
+  left: 0;
+  width: 1px;
+  height: 1.6rem;
+}
+
+.practiceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+}
+
+.practiceLinks a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.practiceLinks a span {
+  color: var(--grey);
 }
 
 /* 習: the same stroke, again and again, under the practices. */
@@ -901,9 +930,15 @@
   line-height: 1.4;
 }
 
+/* One dated passage, on its own, in the middle of the page. */
 .practiceExcerpt {
   max-width: 38rem;
-  margin: 7svh 0 0 auto;
+  margin: 14svh auto 6svh;
+  text-align: center;
+}
+
+.practiceExcerpt figcaption {
+  justify-content: center;
 }
 
 .practiceExcerpt blockquote {
@@ -1382,6 +1417,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .practice > ol {
+    max-width: none;
+  }
+
   .contents ol {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1498,14 +1537,6 @@
     display: none;
   }
 
-  .practice li {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
-  }
-
-  .practiceLine {
-    grid-column: 2;
-  }
-
   .dao {
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
     gap: 1.5rem;
@@ -1517,10 +1548,6 @@
 
   .daoGloss p {
     font-size: 1.1rem;
-  }
-
-  .practice li {
-    min-height: auto;
   }
 
 }
