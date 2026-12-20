@@ -51,3 +51,9 @@ test("the red line's host is marked, so the index can find where the line runs",
 test("on a phone the chip keeps a little air from the red margin line", () => {
   assert.match(rule(indexFold(read("Front.module.css")), ".chapterIndex"), /left:\s*1rem/);
 });
+
+test("the red line's pieces are placed by transform, so the line re-measuring never shifts the page", () => {
+  const thread = readFileSync(join(process.cwd(), "components", "personal", "Thread.tsx"), "utf8");
+  assert.match(thread, /transform: `translate\(\$\{piece\.box\.x\}px, \$\{piece\.box\.y\}px\)`/);
+  assert.doesNotMatch(thread, /left: piece\.box\.x/);
+});

@@ -423,7 +423,9 @@ export default function Thread() {
           key={i}
           className={styles.spinePiece}
           data-night={piece.night ? "" : undefined}
-          style={{ left: piece.box.x, top: piece.box.y, width: piece.box.width, height: piece.box.height }}
+          // Placed by transform: when the line is measured again (fonts, resize)
+          // its pieces move without shifting the page's layout.
+          style={{ width: piece.box.width, height: piece.box.height, transform: `translate(${piece.box.x}px, ${piece.box.y}px)` }}
           viewBox={`${piece.box.x} ${piece.box.y} ${piece.box.width} ${piece.box.height}`}
           focusable="false"
         >
