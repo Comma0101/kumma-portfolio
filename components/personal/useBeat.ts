@@ -104,8 +104,16 @@ export function useBeat<T extends HTMLElement>(
 export function useScrub<T extends HTMLElement>(
   ref: RefObject<T>,
   build: Build<T>,
-  // scrub: how many seconds the motion trails the scroll.
-  { start = "top 80%", end = "top 30%", scrub = 0.6 }: { start?: string; end?: string; scrub?: number } = {},
+  // scrub: how many seconds the motion trails the scroll. trigger: a selector
+  // inside root to measure from instead of root; pin: hold that element still
+  // while the beat plays (end is then a scroll distance such as "+=100%").
+  {
+    start = "top 80%",
+    end = "top 30%",
+    scrub = 0.6,
+    trigger,
+    pin = false,
+  }: { start?: string; end?: string | (() => string); scrub?: number; trigger?: string; pin?: boolean } = {},
 ) {
   useEffect(() => {
     const root = ref.current;
@@ -114,12 +122,16 @@ export function useScrub<T extends HTMLElement>(
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const release = keepMeasured();
       let active = true;
+      const target = (trigger && root.querySelector<HTMLElement>(trigger)) || root;
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: root,
+          trigger: target,
           start,
           end,
           scrub,
+          pin: pin ? target : false,
+          // The pinned scene keeps its place in the flow; the page below waits.
+          pinSpacing: true,
           onLeave: (self) => self.animation?.progress(1),
         },
       });

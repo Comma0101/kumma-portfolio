@@ -203,3 +203,9 @@ export function coil(
   out[out.length - 1] = [to[0], to[1]];
   return out;
 }
+
+// "Three steps forward, two back": the sentence's offsets, one step each,
+// ending a step ahead of where it began.
+export function stepJumps(): number[] {
+  return [0, 1, 2, 3, 2, 1];
+}

@@ -32,13 +32,24 @@ const branch: Trace = (_, host) => {
 // Written, the character settles into light ink; with `rest` it stays
 // behind the chapter (sticky) while it is read. Without JavaScript or with
 // reduced motion it is simply there, at rest.
-export default function ChapterTurn({ id, rest = true }: { id: (typeof chapters)[number]["id"]; rest?: boolean }) {
+// footfalls: write in that many hard steps instead of a smooth stroke (Steps,
+// written as the sentence below walks).
+export default function ChapterTurn({
+  id,
+  rest = true,
+  footfalls,
+}: {
+  id: (typeof chapters)[number]["id"];
+  rest?: boolean;
+  footfalls?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const char = chapters.find((c) => c.id === id)!.mark;
   useWrite(ref, (root, progress) => {
     show(root.querySelector<SVGPathElement>(`[data-mark="branch-${char}"] [data-reveal]`), Math.min(1, progress / BRANCH));
     const glyph = root.querySelector("[data-windows]");
-    if (glyph) writeBrush(glyph, Math.max(0, (progress - BRANCH) / (1 - BRANCH)));
+    const written = Math.max(0, (progress - BRANCH) / (1 - BRANCH));
+    if (glyph) writeBrush(glyph, footfalls ? Math.floor(written * footfalls) / footfalls : written);
     root.toggleAttribute("data-written", progress >= 1);
   });
   return (

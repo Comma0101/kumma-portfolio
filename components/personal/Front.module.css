@@ -1778,3 +1778,8 @@
   clip-path: none;
   transition: none;
 }
+
+/* Understanding: the scene that holds still while the body catches up. */
+.catchScene {
+  position: relative;
+}
