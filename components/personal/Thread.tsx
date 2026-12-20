@@ -7,7 +7,7 @@ import { centerline, inkStroke, pointAt, type Pool } from "./ink";
 import { anchor, threadX } from "./anchors";
 import { ensoRing } from "./enso";
 import { corner, fitPoints, handLine, steps, type Box, type Point } from "./pen";
-import { blotRadius, chunksOf, marginSpans, scrolledArc, slice, splitTall, within, type Chunk } from "./thread";
+import { blotRadius, chunksOf, marginSpans, scrolledArc, slice, within, type Chunk } from "./thread";
 import { ease } from "./useBeat";
 import styles from "./Front.module.css";
 
@@ -142,7 +142,7 @@ const spine = (
   return { points, split, ends };
 };
 
-type Piece = { d: string; box: Box; chunk: Chunk; parent: number };
+type Piece = { d: string; box: Box; chunk: Chunk };
 // pace: the hand's timing over the whole line (see ink.ts pace()).
 // line: the stroke's samples, to find where the pen tip is.
 type Shape = {
@@ -211,9 +211,7 @@ export default function Thread() {
         lift: 22,
         skips: true,
       });
-      // Long stretches are cut so no masked piece grows too tall to repaint.
-      const cut = splitTall(points, ends, 1400);
-      const chunks = chunksOf(points, cut.ends);
+      const chunks = chunksOf(points, ends);
       // Where the line runs down the margin, for the navigation to rest on.
       host.dataset.margin = marginSpans(ink.line, threadX(front))
         .map(([a, b]) => `${Math.round(a)},${Math.round(b)}`)
@@ -226,9 +224,9 @@ export default function Thread() {
         split: splitArc,
         pace: ink.pace,
         line: ink.line,
-        pieces: chunks.map((chunk, i) => {
+        pieces: chunks.map((chunk) => {
           const part = slice(ink.line, chunk.from, chunk.to);
-          return { d: centerline(part), box: bounds(part, SIZE * 6), chunk, parent: cut.parent[i] };
+          return { d: centerline(part), box: bounds(part, SIZE * 6), chunk };
         }),
       });
     };
@@ -359,7 +357,7 @@ export default function Thread() {
         rest.scroll = window.scrollY;
         if (writing) {
           const at = current.pieces.findIndex((piece) => state.drawn < piece.chunk.to);
-          const rate = tempo[current.pieces[at]?.parent ?? at] ?? 0.12;
+          const rate = tempo[at] ?? 0.12;
           state.drawn = Math.min(target, state.drawn + Math.max(0.0005, (target - state.drawn) * rate));
           apply();
         }

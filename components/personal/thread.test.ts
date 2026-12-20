@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { arcAtTip, blotRadius, chunksOf, marginSpans, scrolledArc, slice, within, splitTall } from "./thread";
+import { arcAtTip, blotRadius, chunksOf, marginSpans, scrolledArc, slice, within } from "./thread";
 import type { Point } from "./pen";
 
 // A thread down the margin with a horizontal detour in the second chunk.
@@ -93,23 +93,4 @@ test("a resting pen bleeds: nothing at first, then slowly, then no more", () => 
   // Slowing as it spreads, and capped.
   assert.ok(blotRadius(4) - blotRadius(3) < blotRadius(2) - blotRadius(1));
   assert.equal(blotRadius(600), 9);
-});
-
-test("a tall stretch of line is cut into pieces no taller than the limit", () => {
-  const run: Point[] = Array.from({ length: 41 }, (_, i) => [50, i * 100]);
-  const { ends, parent } = splitTall(run, [10, 40], 1400);
-  assert.equal(ends[0], 10);
-  assert.equal(ends[ends.length - 1], 40);
-  assert.ok(ends.length > 2);
-  let start = 10;
-  for (const end of ends.slice(1)) {
-    assert.ok(run[end][1] - run[start][1] <= 1400, `${start}..${end}`);
-    start = end;
-  }
-  assert.deepEqual(parent, [0, ...ends.slice(1).map(() => 1)]);
-});
-
-test("short stretches keep their pieces", () => {
-  const run: Point[] = Array.from({ length: 11 }, (_, i) => [50, i * 100]);
-  assert.deepEqual(splitTall(run, [4, 10], 1400), { ends: [4, 10], parent: [0, 1] });
 });

@@ -103,31 +103,3 @@ export function blotRadius(seconds: number, wait = 0.6, cap = 9) {
   if (seconds < wait) return 0;
   return Math.min(cap, 1.6 + 2.4 * Math.log(1 + (seconds - wait) * 1.5));
 }
-
-// A masked SVG piece much taller than a screen or two stops repainting
-// reliably while it is drawn (Chrome), so long stretches of the line are cut
-// into pieces no taller than `max` px. `parent` maps each new piece to the
-// section chunk it came from (its tempo).
-export function splitTall(points: Point[], ends: number[], max: number) {
-  const out: number[] = [];
-  const parent: number[] = [];
-  let start = 0;
-  ends.forEach((end, chunk) => {
-    let top = points[start][1];
-    let bottom = top;
-    for (let i = start + 1; i < end; i += 1) {
-      const y = points[i][1];
-      if (Math.max(bottom, y) - Math.min(top, y) > max) {
-        out.push(i - 1);
-        parent.push(chunk);
-        top = bottom = points[i - 1][1];
-      }
-      top = Math.min(top, y);
-      bottom = Math.max(bottom, y);
-    }
-    out.push(end);
-    parent.push(chunk);
-    start = end;
-  });
-  return { ends: out, parent };
-}
