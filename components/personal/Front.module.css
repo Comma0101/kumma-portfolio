@@ -1857,3 +1857,61 @@
     margin-top: 1.6rem;
   }
 }
+
+/* ---------- The ink interval (觉): the one dark place on the page ---------- */
+
+/* Every tone flips to its version on ink, so the text, the running head, the
+   written character, the ensō and the streaks of dry brush all follow. */
+.front section[data-ink] {
+  overflow: clip;
+  color: var(--night-text);
+  --ink: #ebe5d9;
+  --ink-thick: #e4ddd0;
+  --grey: #b8b0a2;
+  --ink-light: rgb(235 229 217 / 0.12);
+  --paper: #161412;
+  --red: #d6452f;
+}
+
+.front section[data-ink] a:focus-visible,
+.front section[data-ink] button:focus-visible {
+  outline-color: var(--night-text);
+}
+
+.inkGround {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.inkEdge {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 28px;
+  fill: var(--night);
+}
+
+.inkEdgeBottom {
+  transform: scaleY(-1);
+}
+
+.inkBody {
+  flex: 1;
+  /* Overlap the torn edges a pixel so no seam of paper shows between. */
+  margin: -1px 0;
+  background: var(--night);
+}
+
+/* Before first paint, the wash waits below (it rises as the reader comes). */
+:global(html[data-front="motion"]) .front section[data-ink] .inkGround {
+  transform: translateY(100vh);
+}
+
+/* The red line in the dark. */
+.spinePiece[data-night] {
+  color: var(--red-night);
+}
