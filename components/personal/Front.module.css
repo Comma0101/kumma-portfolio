@@ -1810,3 +1810,50 @@
 .catchScene {
   position: relative;
 }
+
+/* Measure: 止 written on the flat line, beside "Stay bored.", then at rest. */
+.bored {
+  position: relative;
+}
+
+/* The words take only their own width, so the mark can sit just past them. */
+.boredLine {
+  display: inline-block;
+}
+
+.boredMark {
+  position: absolute;
+  left: calc(100% + 3vw);
+  /* Resting on the dry line, which runs 14px under the words. */
+  bottom: -1.4rem;
+  /* The glyph box (with its padding) is 888 × 531 units. */
+  width: min(24vw, 22rem);
+  aspect-ratio: 888 / 531;
+}
+
+.bored[data-written] .boredMark .ink.brush,
+:global(html:not([data-front="motion"])) .boredMark .ink.brush {
+  color: var(--ink-light);
+}
+
+.bored[data-written] .boredMark .ink.brush > g .brushDry,
+.bored[data-written] .boredMark .ink.brush > g .brushBleed,
+:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushDry,
+:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushBleed {
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .boredLine {
+    display: block;
+  }
+
+  .boredMark {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: block;
+    width: 62vw;
+    margin-top: 1.6rem;
+  }
+}

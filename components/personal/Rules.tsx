@@ -4,7 +4,10 @@ import { useRef } from "react";
 import Ink, { type Trace } from "./Ink";
 import { anchor, threadX } from "./anchors";
 import { climb, fitPoints, type Point } from "./pen";
-import { draw, reveal, useBeat, useScrub } from "./useBeat";
+import { draw, reveal, useScrub } from "./useBeat";
+import Brush, { writeBrush } from "./Brush";
+import { chapters } from "./chapters";
+import { useWrite } from "./useWrite";
 import ChapterMark from "./ChapterMark";
 import styles from "./Front.module.css";
 
@@ -38,12 +41,21 @@ const flat: Trace = (_, host) => {
   return { points: [[threadX(host), y] as Point, [line.x + line.width, y] as Point] };
 };
 
+// Don't chase: the page stops (on a wide screen) while the reader's scroll
+// runs the price away under the words, which never move. On a phone the
+// price runs as the reader passes.
 function Chase() {
   const ref = useRef<HTMLDivElement>(null);
-  useBeat(ref, (root, tl) => {
-    // Price runs, accelerating away; the words above it never move.
-    draw(tl, reveal(root, "price"), { duration: 0.8, ease: "power1.in", position: 0.15 });
-  });
+  const wide = typeof window !== "undefined" && window.innerWidth > 720;
+  useScrub(
+    ref,
+    (root, tl) => {
+      draw(tl, reveal(root, "price"), { duration: 1, ease: "power1.in" });
+    },
+    wide
+      ? { pin: true, start: "center 50%", end: "+=60%", scrub: 0.5 }
+      : { start: "top 70%", end: "top 25%", scrub: 0.5 },
+  );
   return (
     <div ref={ref} className={styles.chase}>
       <p className={styles.rule} data-anchor="chase">
@@ -82,6 +94,34 @@ function Small() {
   );
 }
 
+// Stay bored: the pen runs dry along a flat line, and the chapter's
+// character is written on that line beside the words — small, the one that
+// stays where it is written, because it means stop.
+function Bored() {
+  const ref = useRef<HTMLDivElement>(null);
+  const stop = chapters.find((chapter) => chapter.id === "rules")!.mark;
+  useWrite(
+    ref,
+    (root, progress) => {
+      const glyph = root.querySelector("[data-windows]");
+      if (glyph) writeBrush(glyph, progress);
+      root.toggleAttribute("data-written", progress >= 1);
+    },
+    { start: "top 75%", end: "top 35%" },
+  );
+  return (
+    <div ref={ref} className={styles.bored}>
+      <p className={`${styles.rule} ${styles.boredLine}`} data-anchor="bored">
+        Stay bored.
+        <span className={styles.boredMark} aria-hidden="true">
+          <Brush char={stop} lead />
+        </span>
+      </p>
+      <Ink trace={flat} mark="flat" size={2.6} seed={45} pressure={dry} still lift={1} className={styles.thread} />
+    </div>
+  );
+}
+
 export default function Rules() {
   return (
     <section id="rules" className={styles.rules} aria-label="Measure" data-thread="rules">
@@ -91,10 +131,7 @@ export default function Rules() {
       <p className={styles.ruleContext}>Three reminders from my trading practice</p>
       <Chase />
       <Small />
-      <p className={styles.rule} data-anchor="bored">
-        Stay bored.
-      </p>
-      <Ink trace={flat} mark="flat" size={2.6} seed={45} pressure={dry} still lift={1} className={styles.thread} />
+      <Bored />
       <div className={styles.thenNow}>
         <p>
           In trading, I use these reminders to keep risk bounded and notice when
