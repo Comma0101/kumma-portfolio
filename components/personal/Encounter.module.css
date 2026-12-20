@@ -68,6 +68,15 @@
   pointer-events: none;
 }
 
+/* The ensō is drawn hollow (双钩, the outline a copyist traces): the form of
+   the circle without the ink of the "I", in the line's own red and weight. */
+.circle > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
 .ringReveal {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 0;

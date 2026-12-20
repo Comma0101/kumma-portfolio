@@ -24,8 +24,8 @@ test("an index put away is out of reach as well as out of sight", () => {
   assert.match(rule(read("Front.module.css"), ".chapterIndex[data-away]"), /visibility:\s*hidden/);
 });
 
-test("in the ink, the phone's open list keeps a visible focus ring on its paper", () => {
-  assert.match(rule(indexFold(read("Front.module.css")), ".chapterIndex[data-night] a:focus-visible"), /outline-color:\s*var\(--red\)/);
+test("the index looks the same in every chapter, 觉 included: nothing turns it pale", () => {
+  assert.doesNotMatch(read("Front.module.css"), /\.chapterIndex\[data-night\]/);
 });
 
 test("on a phone, the chapter chip stays above the bar that comes back", () => {

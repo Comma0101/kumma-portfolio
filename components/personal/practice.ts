@@ -49,3 +49,9 @@ export function wander(points: Point[]) {
   const length = Math.hypot(bx - ax, by - ay) || 1;
   return Math.max(...points.map(([x, y]) => Math.abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / length));
 }
+
+// The practice strokes are the hand's ink, surer with each repetition: the
+// first at 30% ink, the last full.
+export function practiceInk(index: number, count: number): number {
+  return Math.round((0.3 + (0.7 * index) / Math.max(1, count - 1)) * 100) / 100;
+}

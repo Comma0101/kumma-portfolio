@@ -1,20 +1,22 @@
-/* Paper, ink, and one ballpoint red: the X banner as a page. One red line
-   runs down the margin and becomes every mark. */
+/* 澄 Clearing (docs/design/2026-12-20-colour-review): the ink is the image
+   of the "I" and it thins chapter by chapter; the red line is what remains
+   aware, and it never changes. 觉 is the clearest place on the page; 爱
+   brings the full ink back. Each chapter sets its own paper and ink below. */
 
 .front {
   /* 墨分五色: ink in five tones, from burnt to clear. --grey is the heavy
-     tone (secondary copy); the name stays so every rule follows it. */
-  --paper: #f2efe8;
+     tone (secondary copy); the name stays so every rule follows it. Body
+     copy (--ink-thick) and secondary copy never thin. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: #f6f3ed;
   --ink: #141312;
   --ink-thick: #2a2825;
-  --grey: #5a564f;
-  --ink-light: rgb(20 19 18 / 0.11);
-  --ink-clear: #d9d3c8;
+  --grey: #57534c;
+  --ink-light: rgb(20 19 18 / 0.12);
+  --ink-clear: #d6cfc1;
   --red: #a3121b;
-  /* The ink interval at 觉: paper-coloured text on ink, a brighter red. */
-  --night: #161412;
-  --night-text: #ebe5d9;
-  --red-night: #d6452f;
+  /* 觉: the wash that rises is clear water, not ink. */
+  --wash: #f9f9f6;
   --gutter: max(16px, 4vw);
   /* Matches threadX() in anchors.ts: where the red line runs. */
   --thread: calc(var(--gutter) + 30px);
@@ -23,7 +25,7 @@
   overflow-x: clip;
   /* Paper grain is part of the paper: painted once with the background,
      not a full-screen layer re-composited on every frame. */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat, var(--paper);
+  background: var(--grain) repeat, var(--paper);
   background-size: 220px 220px, auto;
   color: var(--ink);
   font-family: var(--font-text), Georgia, serif;
@@ -31,9 +33,72 @@
 
 :global(html):has(.front),
 :global(body):has(.front) {
-  background: #f2efe8;
+  background: #e9e1d1;
   color: #141312;
   color-scheme: light;
+}
+
+:global(html):has(.workPage),
+:global(body):has(.workPage) {
+  background: #f1ede3;
+}
+
+/* ---------- 澄 Clearing: each chapter's paper, display ink and resting ink ---------- */
+
+/* A chapter holds its paper for most of its length, then clears into the
+   next. Static gradients in document space: painted once, no script. */
+.front section[data-thread] {
+  background-repeat: repeat, no-repeat;
+  background-size: 220px 220px, 100% 100%;
+}
+
+.front section[data-thread="opening"] {
+  --paper: #e9e1d1;
+  --ink: #141312;
+  --ink-light: rgb(20 19 18 / 0.16);
+  background-image: var(--grain), linear-gradient(#e9e1d1 0 70%, #ebe4d5);
+}
+
+.front section[data-thread="agency"] {
+  --paper: #ebe4d5;
+  --ink: #1c1b19;
+  --ink-light: rgb(28 27 25 / 0.14);
+  background-image: var(--grain), linear-gradient(#ebe4d5 0 65%, #ede7da);
+}
+
+.front section[data-thread="catch"] {
+  --paper: #ede7da;
+  --ink: #252421;
+  --ink-light: rgb(37 36 33 / 0.12);
+  background-image: var(--grain), linear-gradient(#ede7da 0 65%, #efeade);
+}
+
+.front section[data-thread="steps"] {
+  --paper: #efeade;
+  --ink: #2e2d2a;
+  --ink-light: rgb(46 45 42 / 0.105);
+  background-image: var(--grain), linear-gradient(#efeade 0 60%, #f1ede3);
+}
+
+.front section[data-thread="practice"] {
+  --paper: #f1ede3;
+  --ink: #383632;
+  --ink-light: rgb(56 54 50 / 0.09);
+  background-image: var(--grain), linear-gradient(#f1ede3 0 65%, #f3f0e8);
+}
+
+.front section[data-thread="rules"] {
+  --paper: #f3f0e8;
+  --ink: #44423d;
+  --ink-light: rgb(68 66 61 / 0.08);
+  background-image: var(--grain), linear-gradient(#f3f0e8 0 75%, #f4f2ec);
+}
+
+.front section[data-thread="love"] {
+  --paper: #f6f3ed;
+  --ink: #141312;
+  --ink-light: rgb(20 19 18 / 0.12);
+  background-image: var(--grain), linear-gradient(#f4f2ec, #f6f3ed 20%);
 }
 
 :global(html):has(.front) {
@@ -898,6 +963,8 @@
 }
 
 .practiceSheet .sheetInk {
+  /* The hand's ink, not the pen's red: surer with each stroke (PracticeSheet). */
+  color: var(--ink);
   position: static;
   display: block;
   width: 100%;
@@ -1074,6 +1141,11 @@
   word-spacing: 0.08em;
 }
 
+/* The market is the world's line, not the observer's: light ink. */
+.chase .thread {
+  color: #77736b;
+}
+
 .chase .rule {
   /* Room under the words for price to run. */
   padding-bottom: 150px;
@@ -1248,7 +1320,10 @@
 
 /* ---------- Build (the work) ---------- */
 
+/* The inner pages sit at the Practice step: they are the practice. */
 .workPage {
+  --paper: #f1ede3;
+  --ink: #1f1e1b;
   min-height: 100svh;
 }
 
@@ -1866,24 +1941,24 @@
   }
 }
 
-/* ---------- The ink interval (觉): the one dark place on the page ---------- */
+/* ---------- 觉: the clearest place on the page ---------- */
 
-/* Every tone flips to its version on ink, so the text, the running head, the
-   written character, the ensō and the streaks of dry brush all follow. */
+/* A clear wash rises under the chapter: the ink is at its thinnest (display
+   type only; body copy keeps its weight), the red line is unchanged. */
 .front section[data-ink] {
   overflow: clip;
-  color: var(--night-text);
-  --ink: #ebe5d9;
-  --ink-thick: #e4ddd0;
-  --grey: #b8b0a2;
-  --ink-light: rgb(235 229 217 / 0.12);
-  --paper: #161412;
-  --red: #d6452f;
+  color: var(--ink-thick);
+  --paper: #f9f9f6;
+  --ink: #5b5a55;
+  --ink-thick: #2f2e2b;
+  --grey: #66645e;
+  --ink-light: rgb(70 84 92 / 0.07);
+  background-image: var(--grain), linear-gradient(#f4f2ec, #f4f2ec);
 }
 
-.front section[data-ink] a:focus-visible,
-.front section[data-ink] button:focus-visible {
-  outline-color: var(--night-text);
+/* 觉 is written in clear water: pale even while it is written. */
+:global(html[data-front="motion"]) .front section[data-ink] .turn:not([data-written]) .turnGlyph .ink.brush {
+  color: #9aa1a4;
 }
 
 .inkGround {
@@ -1900,7 +1975,7 @@
   flex: none;
   width: 100%;
   height: 28px;
-  fill: var(--night);
+  fill: var(--wash);
 }
 
 .inkEdgeBottom {
@@ -1911,17 +1986,12 @@
   flex: 1;
   /* Overlap the torn edges a pixel so no seam of paper shows between. */
   margin: -1px 0;
-  background: var(--night);
+  background: var(--wash);
 }
 
 /* Before first paint, the wash waits below (it rises as the reader comes). */
 :global(html[data-front="motion"]) .front section[data-ink] .inkGround {
   transform: translateY(100vh);
-}
-
-/* The red line in the dark. */
-.spinePiece[data-night] {
-  color: var(--red-night);
 }
 
 /* The last character stays red when written, texture and all. */
@@ -1972,7 +2042,7 @@
   gap: 1.6rem;
   min-height: 3.2rem;
   padding: 0.4rem var(--gutter);
-  background: rgb(242 239 232 / 0.94);
+  background: rgb(241 237 227 / 0.94);
   border-bottom: 1px solid var(--ink-clear);
   transform: translateY(-105%);
   visibility: hidden;
@@ -2059,18 +2129,6 @@
   opacity: 1;
 }
 
-.chapterIndex[data-night] .ink.brush[data-tone="ink"] {
-  color: var(--night-text);
-}
-
-.chapterIndex[data-night] .ink.brush[data-tone="red"] {
-  color: var(--red-night);
-}
-
-.chapterIndex[data-night] a:focus-visible {
-  outline-color: var(--night-text);
-}
-
 /* The chip only exists where the rail has no room beside the text: phones,
    and tablets held upright (the steps and the large lines reach the edge). */
 .chapterChip {
@@ -2094,14 +2152,10 @@
     padding: 6px;
     border: 1px solid var(--ink-clear);
     border-radius: 50%;
-    background: rgb(242 239 232 / 0.92);
+    background: rgb(241 237 227 / 0.92);
     cursor: pointer;
   }
 
-  .chapterIndex[data-night] .chapterChip {
-    border-color: rgb(235 229 217 / 0.3);
-    background: rgb(22 20 18 / 0.9);
-  }
 
   .chapterIndex ol {
     display: none;
@@ -2109,7 +2163,7 @@
     padding: 0.5rem;
     border: 1px solid var(--ink-clear);
     border-radius: 12px;
-    background: rgb(242 239 232 / 0.97);
+    background: rgb(241 237 227 / 0.97);
   }
 
   .chapterIndex[data-open] ol {
@@ -2120,15 +2174,6 @@
     width: 44px;
     height: 44px;
     padding: 6px;
-  }
-
-  .chapterIndex[data-night] a .ink.brush[data-tone="ink"] {
-    color: var(--ink);
-  }
-
-  /* The open list is paper even in the ink: a red ring, not a pale one. */
-  .chapterIndex[data-night] a:focus-visible {
-    outline-color: var(--red);
   }
 
   /* Above the bar that comes back on scroll-up. */

@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useRef } from "react";
 import { inkStroke } from "./ink";
-import { practiceStrokes, SHEET } from "./practice";
+import { practiceInk, practiceStrokes, SHEET } from "./practice";
 import { draw, useScrub } from "./useBeat";
 import styles from "./Front.module.css";
 
@@ -49,7 +49,7 @@ export default function PracticeSheet() {
         focusable="false"
       >
         {marks.map((mark, i) => (
-          <svg key={i} overflow="visible" data-pace={mark.pace}>
+          <svg key={i} overflow="visible" data-pace={mark.pace} style={{ opacity: practiceInk(i, marks.length) }}>
             <defs>
               <mask id={`${id}-${i}`} maskUnits="userSpaceOnUse" x="-50" y="-50" width={SHEET.width + 100} height={SHEET.height + 100}>
                 <path

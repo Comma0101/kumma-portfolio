@@ -1,17 +1,17 @@
 ---
 name: Kumma
-description: The incumbent paper, ink, and red-line web design.
+description: Paper and ink that clear as the "I" falls quiet, and one red line that stays.
 colors:
-  paper: "#f2efe8"
+  paper-name: "#e9e1d1"
+  paper-practice: "#f1ede3"
+  paper-clear: "#f9f9f6"
+  paper-love: "#f6f3ed"
   ink: "#141312"
   ink-thick: "#2a2825"
-  grey: "#5a564f"
-  ink-light: "rgb(20 19 18 / 0.11)"
-  ink-clear: "#d9d3c8"
+  grey: "#57534c"
+  ink-light: "rgb(20 19 18 / 0.12)"
+  ink-clear: "#d6cfc1"
   red: "#a3121b"
-  night: "#161412"
-  night-text: "#ebe5d9"
-  red-night: "#d6452f"
 typography:
   display:
     fontFamily: "Sprat, Georgia, serif"
@@ -31,7 +31,7 @@ The introduction and personal metadata foreground consciousness, self-awareness,
 
 ## Colors
 
-Paper is the reading surface; ink carries primary text; grey supports secondary text. Red belongs chiefly to linework and deliberate interaction marks. Normative values are recorded above and implemented in `components/personal/Front.module.css`.
+Paper is the reading surface; ink carries primary text; grey supports secondary text. Red belongs to the line and to what the line becomes: the strike through "Re", the ensō, the reader's line, and 爱. The paper and the display ink change by chapter (see Brush Chapters). Normative values are recorded above and implemented in `components/personal/Front.module.css`.
 
 ## Typography
 
@@ -94,7 +94,7 @@ Design: `docs/superpowers/specs/2026-12-19-brush-chapters-design.md` (owner-appr
 - **Characters.** The chapters are 我 Name · 省 Agency · 知 Understanding · 行 Steps · 修 Practice · 止 Measure · 觉 Awareness · 爱 Love, simplified, `lang="zh-Hans"`, read as the arc self → examine → know → act → cultivate → stop → awareness → love. They are written in Liu Jian Mao Cao (SIL OFL), shipped as glyph outlines, never as a web font. The printed character beside each cursive mark uses a Noto Serif SC subset of those eight.
 - **The red line writes.** At each chapter a red branch leaves the margin and writes the character large, stroke by stroke, forward-only with scroll; a red line leads the ink and fades when the character is done. Written, the character rests in light ink behind its chapter (sticky). 止 is written small, in place, on the flat line beside "Stay bored." 爱 stays full red.
 - **Five ink tones** replace the single grey (front matter). Body copy is thick ink; hairlines are clear ink.
-- **One ink interval.** Awareness (觉) is the one dark place: a wash torn at both edges rises under the chapter; every tone flips to its night value there; the margin line is drawn in the brighter red. This overturns the earlier paper-only surface.
+- **Colour carries the arc: 澄 Clearing** (owner-chosen 2026-12-20; review, mockups and the values per chapter in `docs/design/2026-12-20-colour-review/`). Ink is the image of the "I": each chapter's paper clears and its display ink thins, from 我 (toned paper `#e9e1d1`, burnt ink) to 止. 觉 is the clearest place on the page: a clear wash (`#f9f9f6`) torn at both edges rises under the chapter, 觉 is written in clear water, and the ensō is drawn hollow (双钩). 爱 brings the full ink back and is the page's only red body. The red line is one red everywhere: what remains aware. Body and secondary copy never thin. Practice strokes and the market's price are ink (red is the line's); inner pages sit at the Practice step (`#f1ede3`). Grounds are static per-chapter gradients, painted once. This replaces the 2026-12-19 dark interval.
 - **Held scenes.** Two only: "The body catches up." fills while held (one screen; most of one on a phone), and "Don't chase." holds while the price runs (wide screens only). Both are off with reduced motion.
 - **Navigation.** A right-edge index of the eight marks (a chip on phones and on tablets held upright, below 900 px), and a bar with Work, Writing and Email that returns on scroll-up. The index steps aside (fades) wherever the red line runs down the right edge: the line was there first. Follow lives in the ending and footers.
 - **Ending.** One ending around 爱: "with love." is the largest type on the page; the reader's line, the invitation, a contact row and the eight marks as contents.

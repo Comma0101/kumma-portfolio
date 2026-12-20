@@ -349,12 +349,12 @@
 /* The dark site's tokens, for ink on paper. (--paper there is the text
    colour; here it is ink.) */
 .paperInk {
-  --canvas: #f2efe8;
-  --background: #f2efe8;
+  --canvas: #f1ede3;
+  --background: #f1ede3;
   /* Cards are not filled on paper: their surface is the page. */
-  --surface: #f2efe8;
-  --raised: #f2efe8;
-  --surface-raised: #f2efe8;
+  --surface: #f1ede3;
+  --raised: #f1ede3;
+  --surface-raised: #f1ede3;
   --radius-card: 0;
   --radius-control: 0;
   --paper: #141414;

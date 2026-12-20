@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // The page's eight characters as its index: on a wide screen a quiet column
 // at the right edge, the current one red; on a phone a small chip with the
-// current character that opens the list. Pale while the reader is in the ink.
+// current character that opens the list.
 // The column steps aside where the red line runs down the right edge.
 export default function ChapterIndex() {
   const ref = useRef<HTMLElement>(null);
@@ -86,14 +86,12 @@ export default function ChapterIndex() {
   }, []);
 
   const here = chapters[current];
-  const night = here?.id === "reason";
   return (
     <nav
       ref={ref}
       className={styles.chapterIndex}
       aria-label="Chapters"
       data-open={open ? "" : undefined}
-      data-night={night ? "" : undefined}
       data-away={indexAway(mounted, current, lineUnder) ? "" : undefined}
     >
       <button
