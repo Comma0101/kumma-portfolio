@@ -2010,13 +2010,23 @@
   right: max(10px, calc(var(--gutter) * 0.4));
   z-index: 30;
   transform: translateY(-50%);
-  transition: opacity 300ms ease;
+  transition: opacity 300ms ease, visibility 0s linear 0s;
 }
 
+/* Put away (before the first chapter, or while the red line runs under it):
+   it fades, then goes out of reach. */
 .chapterIndex[data-away] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: opacity 300ms ease, visibility 0s linear 300ms;
+}
+
+/* A reader whose focus is in the index keeps it. */
+.chapterIndex[data-away]:focus-within {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .chapterIndex ol {
@@ -2059,15 +2069,17 @@
   outline-color: var(--night-text);
 }
 
-/* The chip only exists on a phone. */
+/* The chip only exists where the rail has no room beside the text: phones,
+   and tablets held upright (the steps and the large lines reach the edge). */
 .chapterChip {
   display: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
+  /* Clear of the red margin line, which runs down the phone's left edge. */
   .chapterIndex {
     top: 0.6rem;
-    left: 0.6rem;
+    left: 1rem;
     right: auto;
     transform: none;
   }

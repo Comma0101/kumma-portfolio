@@ -96,6 +96,6 @@ Design: `docs/superpowers/specs/2026-12-19-brush-chapters-design.md` (owner-appr
 - **Five ink tones** replace the single grey (front matter). Body copy is thick ink; hairlines are clear ink.
 - **One ink interval.** Awareness (觉) is the one dark place: a wash torn at both edges rises under the chapter; every tone flips to its night value there; the margin line is drawn in the brighter red. This overturns the earlier paper-only surface.
 - **Held scenes.** Two only: "The body catches up." fills while held (one screen; most of one on a phone), and "Don't chase." holds while the price runs (wide screens only). Both are off with reduced motion.
-- **Navigation.** A right-edge index of the eight marks (a chip on phones), and a bar with Work, Writing and Email that returns on scroll-up. Follow lives in the ending and footers.
+- **Navigation.** A right-edge index of the eight marks (a chip on phones and on tablets held upright, below 900 px), and a bar with Work, Writing and Email that returns on scroll-up. The index steps aside (fades) wherever the red line runs down the right edge: the line was there first. Follow lives in the ending and footers.
 - **Ending.** One ending around 爱: "with love." is the largest type on the page; the reader's line, the invitation, a contact row and the eight marks as contents.
 - **States.** No JavaScript and reduced motion get every character written and every scene at rest; unwritten strokes are hidden only under the motion flag set before first paint.

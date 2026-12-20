@@ -402,7 +402,7 @@ export default function Thread() {
   }, []);
 
   return (
-    <div ref={ref} className={styles.spineHost} aria-hidden="true">
+    <div ref={ref} className={styles.spineHost} data-spine aria-hidden="true">
       <svg className={styles.spineDefs} focusable="false">
         <defs>
           {/* Paper tooth: where the ball rides over the paper's valleys,

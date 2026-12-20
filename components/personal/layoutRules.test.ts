@@ -4,8 +4,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (file: string) => readFileSync(join(process.cwd(), "components", "personal", file), "utf8");
-const phone = (css: string) =>
-  [...css.matchAll(/@media \(max-width: 720px\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+const below = (css: string, px: number) =>
+  [...css.matchAll(new RegExp(`@media \\(max-width: ${px}px\\) \\{([\\s\\S]*?)\\n\\}`, "g"))].map((m) => m[1]).join("\n");
+const phone = (css: string) => below(css, 720);
+// Below this width the right-edge rail has no room beside the text (tablets held upright).
+const indexFold = (css: string) => below(css, 900);
 const rule = (css: string, selector: string) => {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return [...css.matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, "g"))].map((m) => m[1]).join("\n");
@@ -22,11 +25,29 @@ test("an index put away is out of reach as well as out of sight", () => {
 });
 
 test("in the ink, the phone's open list keeps a visible focus ring on its paper", () => {
-  assert.match(rule(phone(read("Front.module.css")), ".chapterIndex[data-night] a:focus-visible"), /outline-color:\s*var\(--red\)/);
+  assert.match(rule(indexFold(read("Front.module.css")), ".chapterIndex[data-night] a:focus-visible"), /outline-color:\s*var\(--red\)/);
 });
 
 test("on a phone, the chapter chip stays above the bar that comes back", () => {
   const z = (block: string) => Number(block.match(/z-index:\s*(\d+)/)?.[1] ?? 0);
   const bar = z(rule(read("Front.module.css"), ".headerBar"));
-  assert.ok(z(rule(phone(read("Front.module.css")), ".chapterIndex")) > bar);
+  assert.ok(z(rule(indexFold(read("Front.module.css")), ".chapterIndex")) > bar);
+});
+
+test("on a tablet held upright the index folds into the chip, so the rail never sits on the text", () => {
+  assert.match(rule(indexFold(read("Front.module.css")), ".chapterChip"), /display:\s*block/);
+});
+
+test("an index stepping aside fades first, and stays while the reader's focus is in it", () => {
+  const css = read("Front.module.css");
+  assert.match(rule(css, ".chapterIndex[data-away]"), /transition:[^;]*visibility 0s linear 300ms/);
+  assert.match(rule(css, ".chapterIndex[data-away]:focus-within"), /visibility:\s*visible/);
+});
+
+test("the red line's host is marked, so the index can find where the line runs", () => {
+  assert.match(readFileSync(join(process.cwd(), "components", "personal", "Thread.tsx"), "utf8"), /className=\{styles\.spineHost\}[^>]*data-spine/);
+});
+
+test("on a phone the chip keeps a little air from the red margin line", () => {
+  assert.match(rule(indexFold(read("Front.module.css")), ".chapterIndex"), /left:\s*1rem/);
 });
