@@ -4,8 +4,11 @@ import { brushStrokes } from "./brushStrokes";
 import { dryStreaks } from "./brushTexture";
 import { centerline, resample } from "./ink";
 import type { Point } from "./pen";
+import { ensureMask, finishBrush, revealMove, show } from "./perform";
 import { strokeProgress, strokeWindows, type Window } from "./writing";
 import styles from "./Front.module.css";
+
+export { finishBrush, revealMove, show } from "./perform";
 
 const PAD = 40;
 const length = (line: Point[]) =>
@@ -40,12 +43,14 @@ const of = (char: BrushChar) => {
 
 export type Tone = "ink" | "red" | "paper";
 
-// One chapter character in Liu Jian Mao Cao, written by a brush: the outline
-// shows through a mask whose strokes follow the writing paths in order; the
-// paper shows through in dry streaks that run with each stroke; a faint
-// bleed sits under the body. With `lead`, a red line runs just ahead of the
-// ink while it is being written (never at rest). Without JavaScript, or with
-// reduced motion, the character is simply written.
+// One chapter character in Liu Jian Mao Cao, written by a brush. While it is
+// written, the outline shows through a mask of round dabs laid along each
+// movement in order (perform.ts builds them then, and takes them away once
+// it is written); the paper shows through in dry streaks that run with each
+// stroke, kept inside the ink; a faint bleed sits under the body. With
+// `lead`, a red line runs just ahead of the ink while it is being written
+// (never at rest). Without JavaScript, or with reduced motion, the character
+// is simply written; a `still` brush is never animated and has no mask.
 export default function Brush({
   char,
   tone = "ink",
@@ -69,34 +74,30 @@ export default function Brush({
       aria-hidden="true"
       focusable="false"
       lang="zh-Hans"
+      data-char={char}
       data-tone={tone}
       data-still={still ? "" : undefined}
       data-windows={c.windows}
       data-brush-start={`${Math.round(c.start[0])},${Math.round(c.start[1])}`}
     >
       <defs>
-        <mask id={id} maskUnits="userSpaceOnUse" {...c.mask}>
-          {c.medians.map((d, k) => (
-            <path
-              key={k}
-              d={d}
-              pathLength={1}
-              data-reveal
-              fill="none"
-              stroke="#fff"
-              strokeWidth={140}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ))}
-        </mask>
+        <clipPath id={`${id}-ink`}>
+          <path d={c.outline} />
+        </clipPath>
+        {!still && (
+          <mask id={id} maskUnits="userSpaceOnUse" {...c.mask}>
+            {c.medians.map((_, k) => (
+              <g key={k} data-reveal fill="#fff" />
+            ))}
+          </mask>
+        )}
       </defs>
-      <g mask={`url(#${id})`}>
+      <g className={styles.brushInk} data-brush-ink>
         <path className={styles.brushBleed} d={c.outline} />
         <path className={styles.brushBody} d={c.outline} />
-        <path className={styles.brushDry} d={c.streaks} />
+        <path className={styles.brushDry} d={c.streaks} clipPath={`url(#${id}-ink)`} />
       </g>
-      {lead && (
+      {lead && !still && (
         <g className={styles.brushLead}>
           {c.medians.map((d, k) => (
             <path key={k} d={d} pathLength={1} data-lead fill="none" />
@@ -116,30 +117,25 @@ const windowsOf = (svg: Element): Window[] =>
       return { from, to };
     });
 
-// A stroke written to `f` (0–1). An unwritten stroke leaves the mask
-// altogether, so no zero-length dash can leave a round cap behind. Writing
-// only ever adds to a mask: Chrome can keep stale mask pixels when strokes
-// are taken away again, which is one more reason writing never goes back.
-export function show(path: SVGPathElement | null | undefined, f: number) {
-  if (!path) return;
-  path.style.display = f > 0 ? "inline" : "none";
-  path.style.strokeDashoffset = String(1 - Math.max(0, f));
-}
-
-// Show a character written up to `progress` (0–1), strokes in order. The
-// lead runs a little ahead of the ink and is gone once the character is done.
+// Show a character written up to `progress` (0–1), strokes in order, for a
+// caller that drives the progress itself (the running heads' small marks).
+// The lead runs a little ahead of the ink and is gone once it is done.
 export function writeBrush(root: Element, progress: number) {
   const svgs = root.matches("[data-windows]") ? [root] : Array.from(root.querySelectorAll("[data-windows]"));
-  for (const svg of svgs) {
-    const windows = windowsOf(svg);
-    const reveals = svg.querySelectorAll<SVGPathElement>("[data-reveal]");
+  for (const svg of svgs as SVGSVGElement[]) {
+    if (svg.hasAttribute("data-still") || svg.hasAttribute("data-written")) continue;
+    if (progress >= 1) {
+      finishBrush(svg);
+      continue;
+    }
+    if (progress <= 0) continue;
+    ensureMask(svg);
+    const groups = svg.querySelectorAll("mask [data-reveal]");
     const leads = svg.querySelectorAll<SVGPathElement>("[data-lead]");
-    windows.forEach((w, k) => {
-      show(reveals[k], strokeProgress(progress, w));
+    windowsOf(svg).forEach((w, k) => {
+      revealMove(groups[k], strokeProgress(progress, w));
       show(leads[k], strokeProgress(progress + 0.03, w));
     });
-    if (progress > 0 && progress < 1) svg.setAttribute("data-writing", "");
-    else svg.removeAttribute("data-writing");
-    if (progress >= 1) svg.setAttribute("data-written", "");
+    svg.setAttribute("data-writing", "");
   }
 }

@@ -1698,16 +1698,14 @@
 
 /* ---------- The brush: the eight chapter characters ---------- */
 
-/* Shares .ink's reveal masks; its own colours and box. The gap is longer
-   than the stroke, so an unwritten stroke leaves no round cap behind. */
-.ink.brush [data-reveal] {
-  stroke-dasharray: 1 2;
+/* Before first paint, a character about to be written starts unwritten: its
+   ink waits for the mask of dabs that writes it (perform.ts), or for being
+   shown written. Without JavaScript or with reduced motion it is written. */
+:global(html[data-front="motion"]) .front .ink.brush:not([data-still]):not([data-masked]):not([data-written]) .brushInk {
+  visibility: hidden;
 }
 
-:global(html[data-front="motion"]) .front .ink.brush:not([data-still]) [data-reveal] {
-  display: none;
-}
-/* Shares .ink's reveal masks; its own colours and box. */
+/* Its own colours and box. */
 .ink.brush {
   position: relative;
   display: block;

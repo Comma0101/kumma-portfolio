@@ -1,0 +1,150 @@
+"use client";
+
+import { useEffect, useRef, type RefObject } from "react";
+import { finishBrush, perform, queueWrite, writeDecision, type WriteState } from "./perform";
+
+export type WriteHandle = { write(from?: number, to?: number, duration?: number): void };
+
+// A chapter character is written once, on its own clock.
+//   trigger "sight": when the reader meets it (writeDecision);
+//   trigger "manual": when its chapter says so, through write() — the strike
+//   through "Re", the held scene's arrival, the sentence's footfalls.
+// Either way, a character the reader has already passed is shown written,
+// one that leaves the screen while it is written finishes at once, and a
+// written (or writing) character never re-arms. Under reduced motion, and
+// when reduced motion is switched on mid-write, it is simply written.
+export function useWriteOnce(
+  ref: RefObject<HTMLElement>,
+  { trigger, scale = 1 }: { trigger: "sight" | "manual"; scale?: number },
+): WriteHandle {
+  const handle = useRef<WriteHandle>({ write() {} });
+  // Callers keep the handle from the first render; it always reaches the live one.
+  const stable = useRef<WriteHandle>({ write: (...args) => handle.current.write(...args) });
+
+  useEffect(() => {
+    const root = ref.current;
+    const svg = root?.querySelector<SVGSVGElement>("svg[data-char]");
+    if (!root || !svg) return;
+    let state: WriteState = svg.hasAttribute("data-written") ? "written" : "idle";
+    let playing: ReturnType<typeof perform> | null = null;
+    let visible = false;
+
+    const written = () => {
+      playing?.finish();
+      finishBrush(svg);
+      state = "written";
+      root.setAttribute("data-written", "");
+    };
+    const geometry = () => {
+      const box = svg.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const seen = Math.max(0, Math.min(box.bottom, viewport) - Math.max(box.top, 0));
+      return { ratio: box.height > 0 ? seen / box.height : 0, top: box.top, bottom: box.bottom, viewport };
+    };
+
+    // The whole character, once, after any other character being written.
+    const writeAll = () => {
+      if (state !== "idle") return;
+      state = "writing";
+      queueWrite(() => {
+        if (state !== "writing") return Promise.resolve();
+        // Gone from the screen while it waited its turn: just written.
+        if (geometry().ratio === 0) {
+          written();
+          return Promise.resolve();
+        }
+        playing = perform(svg, { scale });
+        return playing.done.then(() => {
+          if (state === "writing") written();
+        });
+      });
+    };
+
+    // A part of the character (from/to of the whole), written now.
+    let part: Promise<void> = Promise.resolve();
+    const writePart = (from: number, to: number, duration?: number) => {
+      if (state === "written") return;
+      part = part.then(() => {
+        if (state === "written") return;
+        state = "writing";
+        playing = perform(svg, { scale, from, to, duration });
+        return playing.done.then(() => {
+          if (state !== "writing") return;
+          if (to >= 1) written();
+          else state = "idle";
+        });
+      });
+    };
+
+    handle.current = {
+      write(from = 0, to = 1, duration) {
+        if (state === "written") return;
+        if (from === 0 && to === 1 && duration === undefined) writeAll();
+        else writePart(from, to, duration);
+      },
+    };
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches || document.documentElement.dataset.front !== "motion") {
+      written();
+      handle.current = { write() {} };
+      return;
+    }
+
+    // A small character can sit wholly in view below the three-quarter line;
+    // while it waits there, the scroll (not a threshold) brings it up.
+    let frame = 0;
+    let watching = false;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        decide();
+      });
+    };
+    const watchScroll = (on: boolean) => {
+      if (on === watching) return;
+      watching = on;
+      if (on) window.addEventListener("scroll", onScroll, { passive: true });
+      else window.removeEventListener("scroll", onScroll);
+    };
+
+    const decide = () => {
+      const decision = writeDecision({ ...geometry(), state });
+      if (decision === "show") written();
+      else if (decision === "finish") {
+        if (playing) playing.finish();
+        else written();
+      } else if (decision === "write" && trigger === "sight") writeAll();
+      watchScroll(visible && state === "idle" && trigger === "sight");
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        decide();
+      },
+      { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] },
+    );
+    observer.observe(root);
+
+    const onReduce = () => {
+      if (reduce.matches) written();
+    };
+    reduce.addEventListener("change", onReduce);
+
+    return () => {
+      observer.disconnect();
+      watchScroll(false);
+      cancelAnimationFrame(frame);
+      reduce.removeEventListener("change", onReduce);
+      // Leaving the page mid-write: whatever is queued or playing is done.
+      if (state === "writing") written();
+      handle.current = { write() {} };
+    };
+    // A written character is authored once; rebuilding would rewrite it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return stable.current;
+}

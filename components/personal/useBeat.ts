@@ -3,6 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { finishBrush } from "./perform";
 import { arcAt, timeAt } from "./ink";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,6 +51,8 @@ export function settleInk(root: HTMLElement) {
     path.style.removeProperty("stroke-dashoffset");
     path.style.removeProperty("display");
   });
+  // A brush character mid-write is simply written.
+  root.querySelectorAll<SVGSVGElement>("svg[data-char][data-masked]").forEach(finishBrush);
 }
 
 // A triggered beat plays once when its line reaches the lower third of the
