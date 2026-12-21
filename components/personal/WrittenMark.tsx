@@ -42,6 +42,8 @@ type Props = {
   // mark: about half the screen's height; large: Love's; small: fills its box (Measure).
   size?: "mark" | "large" | "small";
   gloss?: boolean;
+  // The red branch from the margin (off where the character sits on its own line).
+  branch?: boolean;
   // A selector for the key line the red branch runs under.
   under?: string;
   className?: string;
@@ -50,37 +52,38 @@ type Props = {
 // A chapter's character, written in place beside its key line by the brush
 // (on its own clock: useWriteOnce), with a quiet gloss underneath: the
 // character in print, its pinyin, and what it means. Without JavaScript or
-// with reduced motion it is simply written.
+// with reduced motion it is simply written. Built of spans (shown as blocks)
+// so it may sit inside a sentence's paragraph.
 const WrittenMark = forwardRef<WriteHandle, Props>(function WrittenMark(
-  { id, tone = "ink", trigger = "sight", scale = 1, size = "mark", gloss = true, under, className },
+  { id, tone = "ink", trigger = "sight", scale = 1, size = "mark", gloss = true, branch = true, under, className },
   ref,
 ) {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLSpanElement>(null);
   const chapter = chapters.find((c) => c.id === id)!;
   const handle = useWriteOnce(root, { trigger, scale });
   useImperativeHandle(ref, () => handle, [handle]);
   const trace = useMemo(() => branchTo(under), [under]);
   return (
-    <div
+    <span
       ref={root}
       className={`${styles.mark} ${className ?? ""}`}
       data-written-mark={id}
       data-tone={tone}
       data-size={size}
     >
-      <div className={styles.markGlyph}>
+      <span className={styles.markGlyph}>
         <Brush char={chapter.mark} tone={tone === "red" ? "red" : "ink"} lead />
-      </div>
-      <Ink trace={trace} mark={`branch-${chapter.mark}`} size={2.4} seed={17} className={styles.markBranch} />
+      </span>
+      {branch && <Ink trace={trace} mark={`branch-${chapter.mark}`} size={2.4} seed={17} className={styles.markBranch} />}
       {gloss && (
-        <p className={styles.gloss}>
+        <span className={styles.gloss}>
           <span lang="zh-Hans" className={styles.glossChar}>
             {chapter.mark}
           </span>{" "}
           <span lang="zh-Latn-pinyin">{chapter.pinyin}</span> · {chapter.meaning}
-        </p>
+        </span>
       )}
-    </div>
+    </span>
   );
 });
 

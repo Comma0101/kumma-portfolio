@@ -7,7 +7,7 @@ import { coil, type Point } from "./pen";
 import { ease, useBeat } from "./useBeat";
 import Portrait from "./Portrait";
 import ChapterMark from "./ChapterMark";
-import ChapterTurn from "./ChapterTurn";
+import WrittenMark from "./WrittenMark";
 import styles from "./Front.module.css";
 
 // The underline before it is pulled taut: a loose coil along its path,
@@ -116,9 +116,9 @@ export default function Opening() {
           </p>
         </div>
         <Portrait />
+        {/* The opening's signature, below the face, where the red line comes home. */}
+        <WrittenMark id="name" className={styles.openingMark} />
       </div>
-
-      <ChapterTurn id="name" rest={false} />
     </section>
   );
 }

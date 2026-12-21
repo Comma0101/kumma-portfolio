@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (file: string) => readFileSync(join(process.cwd(), "components", "personal", file), "utf8");
@@ -56,4 +56,23 @@ test("the red line's pieces are placed by transform, so the line re-measuring ne
   const thread = readFileSync(join(process.cwd(), "components", "personal", "Thread.tsx"), "utf8");
   assert.match(thread, /transform: `translate\(\$\{piece\.box\.x\}px, \$\{piece\.box\.y\}px\)`/);
   assert.doesNotMatch(thread, /left: piece\.box\.x/);
+});
+
+test("no character is a sticky layer any more", () => {
+  for (const file of ["Front.module.css", "Encounter.module.css"]) {
+    const css = read(file);
+    assert.doesNotMatch(css, /\.turnLayer|\.turnHost/, file);
+    for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/mark/i.test(selector)) assert.doesNotMatch(body, /position:\s*sticky/, `${file}: ${selector.trim()}`);
+  }
+});
+
+test("no chapter mounts the old turn", () => {
+  const dir = join(process.cwd(), "components", "personal");
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".tsx")))
+    assert.doesNotMatch(read(file), /ChapterTurn/, file);
+});
+
+test("the opening line comes home to the written 我", () => {
+  assert.match(read("Thread.tsx"), /\[data-thread="opening"\] \[data-written-mark\]/);
 });

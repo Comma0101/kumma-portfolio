@@ -897,7 +897,7 @@
   padding: calc(7svh + 3rem) var(--gutter) 8svh var(--indent);
 }
 
-.practice > ol {
+.practiceBody > ol {
   display: grid;
   gap: 6svh;
   max-width: min(46rem, 58%);
@@ -909,7 +909,7 @@
 
 /* Each practice: the verb large, its meaning, and for Build and Study the
    doors themselves. No numbers: they are not a sequence. */
-.practice > ol > li {
+.practiceBody > ol > li {
   position: relative;
   display: grid;
   gap: 0.9rem;
@@ -1500,7 +1500,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .practice > ol {
+  .practiceBody > ol {
     max-width: none;
   }
 
@@ -1774,6 +1774,7 @@
 .mark {
   --mark-size: clamp(320px, 50vh, 560px);
   position: relative;
+  display: block;
   width: max-content;
   max-width: 100%;
 }
@@ -1784,6 +1785,7 @@
 
 .markGlyph {
   position: relative;
+  display: block;
   height: var(--mark-size);
 }
 
@@ -1831,6 +1833,7 @@
 
 /* The gloss: a quiet caption, not a dictionary entry. */
 .gloss {
+  display: block;
   margin: 0.9rem 0 0;
   font-family: var(--font-text), Georgia, serif;
   font-size: 0.74rem;
@@ -1861,95 +1864,100 @@
   }
 }
 
-/* ---------- Chapter turns: the red line writes the chapter's character ---------- */
+/* ---------- Where each character is written ---------- */
 
-/* The character sits behind its chapter's text. */
-.front section:has(> .turn) {
-  position: relative;
-  isolation: isolate;
+/* 我: the opening's signature, under the face, below every line of the
+   opening (the red line comes home just above it). */
+.openingMark {
+  grid-column: 2;
+  grid-row: 4;
+  justify-self: end;
+  margin-top: 5rem;
 }
 
-.turn {
-  min-height: 45vh;
+/* 省: under the right end of "Reacting.", beside what habit does; on a
+   narrower screen, under the hint. */
+.agencyAfter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "hint mark"
+    "rest mark";
+  column-gap: clamp(2rem, 5vw, 6rem);
 }
 
-/* A turn of its own (我, closing the opening): the whole character fits,
-   below clear paper where the opening's red line comes home. */
-.turn:not([data-rest]) {
-  position: relative;
-  min-height: min(92vh, 66vw);
-  margin-top: 14vh;
+.agencyAfter > .agencyHint {
+  grid-area: hint;
 }
 
-.turnHost {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+.agencyMark {
+  grid-area: mark;
+  margin: 2.6rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
 }
 
-/* Columns 7–12, bleeding off the right edge; held behind the chapter. */
-.turnLayer {
-  position: sticky;
-  top: 6vh;
-  width: min(56%, 88vh);
-  height: min(88vh, 62vw);
-  margin-left: auto;
-  margin-right: calc(-1 * var(--gutter));
+.agencyRest {
+  grid-area: rest;
 }
 
-.turn:not([data-rest]) .turnLayer {
-  position: relative;
-  top: 2vh;
+/* 修: right of the verbs, starting below the line that runs along the
+   list's top edge. */
+.practiceBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 6rem);
 }
 
-.turnGlyph {
-  position: absolute;
-  inset: 0;
+.practiceMark {
+  flex: none;
+  margin: 5.5rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
 }
 
-.turnBranch {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transition: opacity 600ms ease;
+/* 知 and 行: above-right of lines that fill the column. */
+.catchMark,
+.stepsMark {
+  --mark-size: clamp(260px, 50vh, 560px);
+  margin: 0 clamp(2.5rem, 4vw, 4.5rem) 2rem auto;
 }
 
-/* Written, the character rests in light ink: no texture, no branch. */
-.turn[data-written] .turnGlyph .ink.brush,
-:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush {
-  color: var(--ink-light);
-}
+/* Where there is no room beside the line, the character comes above it (or,
+   for 省, just under the hint) and the line keeps the column. */
+@media (max-width: 1100px) {
+  .agencyAfter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "hint"
+      "mark"
+      "rest";
+  }
 
-.turn[data-written] .turnGlyph .ink.brush > g .brushDry,
-.turn[data-written] .turnGlyph .ink.brush > g .brushBleed,
-:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushDry,
-:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushBleed {
-  opacity: 0;
-}
+  .agencyMark {
+    justify-self: end;
+    margin: 2rem 0 0;
+  }
 
-.turn[data-written] .turnBranch {
-  opacity: 0;
-}
+  .practiceBody {
+    flex-direction: column;
+  }
 
-:global(html:not([data-front="motion"])) .turnBranch {
-  display: none;
+  .practiceMark {
+    order: -1;
+    margin: 1rem 0 0;
+  }
 }
 
 @media (max-width: 720px) {
-  .turn {
-    min-height: 40vh;
+  .openingMark {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 4rem;
   }
 
-  .turn:not([data-rest]) {
-    min-height: 52vh;
-    margin-top: 10vh;
-  }
-
-  .turnLayer {
-    top: 4vh;
-    width: 100%;
-    height: 47vh;
+  .catchMark,
+  .stepsMark {
+    --mark-size: min(62vw, 300px);
     margin-right: 0;
   }
 }
@@ -2001,21 +2009,10 @@
   left: calc(100% + 3vw);
   /* Resting on the dry line, which runs 14px under the words. */
   bottom: -1.4rem;
-  /* The glyph box (with its padding) is 888 × 531 units. */
-  width: min(24vw, 22rem);
+  /* The glyph box (with its padding) is 888 × 531 units; it stops short of
+     the chapter index at the right edge. */
+  width: min(21vw, 20rem);
   aspect-ratio: 888 / 531;
-}
-
-.bored[data-written] .boredMark .ink.brush,
-:global(html:not([data-front="motion"])) .boredMark .ink.brush {
-  color: var(--ink-light);
-}
-
-.bored[data-written] .boredMark .ink.brush > g .brushDry,
-.bored[data-written] .boredMark .ink.brush > g .brushBleed,
-:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushDry,
-:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushBleed {
-  opacity: 0;
 }
 
 @media (max-width: 720px) {
@@ -2046,11 +2043,6 @@
   --grey: #66645e;
   --ink-light: rgb(70 84 92 / 0.07);
   background-image: var(--grain), linear-gradient(#f4f2ec, #f4f2ec);
-}
-
-/* 觉 is written in clear water: pale even while it is written. */
-:global(html[data-front="motion"]) .front section[data-ink] .turn:not([data-written]) .turnGlyph .ink.brush {
-  color: #9aa1a4;
 }
 
 .inkGround {
@@ -2086,38 +2078,11 @@
   transform: translateY(100vh);
 }
 
-/* The last character stays red when written, texture and all. */
-.turn[data-tone="red"][data-written] .turnGlyph .ink.brush,
-:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush {
-  color: var(--red);
-}
-
-.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushDry,
-.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushBleed,
-:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushDry,
-:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushBleed {
-  opacity: 1;
-}
-
 .colophonCredit {
   margin: 0;
   color: var(--grey);
   font-size: 0.85rem;
   font-style: italic;
-}
-
-/* On a phone the red character is written above the words, in its own room,
-   never behind them (red under black type does not read). */
-@media (max-width: 720px) {
-  .turn[data-tone="red"] {
-    position: relative;
-    min-height: 50vh;
-  }
-
-  .turn[data-tone="red"] .turnLayer {
-    position: relative;
-    top: 0;
-  }
 }
 
 /* ---------- Navigation: the chapter index and the bar that comes back ---------- */

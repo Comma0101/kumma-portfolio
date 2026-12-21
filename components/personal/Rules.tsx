@@ -5,10 +5,8 @@ import Ink, { type Trace } from "./Ink";
 import { anchor, threadX } from "./anchors";
 import { climb, fitPoints, type Point } from "./pen";
 import { draw, reveal, useScrub } from "./useBeat";
-import Brush, { writeBrush } from "./Brush";
-import { chapters } from "./chapters";
-import { useWrite } from "./useWrite";
 import ChapterMark from "./ChapterMark";
+import WrittenMark from "./WrittenMark";
 import styles from "./Front.module.css";
 
 // Price leaves from the margin and runs off the page: a jagged climb in
@@ -103,23 +101,12 @@ function Small() {
 // character is written on that line beside the words — small, the one that
 // stays where it is written, because it means stop.
 function Bored() {
-  const ref = useRef<HTMLDivElement>(null);
-  const stop = chapters.find((chapter) => chapter.id === "rules")!.mark;
-  useWrite(
-    ref,
-    (root, progress) => {
-      const glyph = root.querySelector("[data-windows]");
-      if (glyph) writeBrush(glyph, progress);
-      root.toggleAttribute("data-written", progress >= 1);
-    },
-    { start: "top 75%", end: "top 35%" },
-  );
   return (
-    <div ref={ref} className={styles.bored}>
+    <div className={styles.bored}>
       <p className={`${styles.rule} ${styles.boredLine}`} data-anchor="bored">
         Stay bored.
         <span className={styles.boredMark} aria-hidden="true">
-          <Brush char={stop} lead />
+          <WrittenMark id="rules" size="small" gloss={false} branch={false} />
         </span>
       </p>
       <Ink trace={flat} mark="flat" size={2.6} seed={45} pressure={dry} still lift={1} className={styles.thread} />

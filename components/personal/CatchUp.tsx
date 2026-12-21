@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { bisect, between } from "./registration";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
-import ChapterTurn from "./ChapterTurn";
+import WrittenMark from "./WrittenMark";
 import ThenNow from "./ThenNow";
 import styles from "./Front.module.css";
 
@@ -156,7 +156,7 @@ export default function CatchUp() {
       <p className={styles.label}>
         <ChapterMark id="catch-up" />
       </p>
-      <ChapterTurn id="catch-up" />
+      <WrittenMark id="catch-up" className={styles.catchMark} />
       <div className={styles.catchScene} data-pin>
       <p className={styles.first}>Understanding arrives first.</p>
       <h2 id="catch-up" className={styles.catchLine}>
