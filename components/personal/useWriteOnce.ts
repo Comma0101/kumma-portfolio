@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 import { finishBrush, perform, queueWrite, show, writeDecision, type WriteState } from "./perform";
+import { PASSED_MARGIN } from "./useBeat";
 
 export type WriteHandle = { write(from?: number, to?: number, duration?: number): void };
 
@@ -177,6 +178,14 @@ export function useWriteOnce(
       { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] },
     );
     observer.observe(root);
+    // A jump straight past it (a chapter link, a fling) is seen here.
+    const passed = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) decide();
+      },
+      { rootMargin: PASSED_MARGIN },
+    );
+    passed.observe(root);
 
     const onReduce = () => {
       if (reduce.matches) written();
@@ -185,6 +194,7 @@ export function useWriteOnce(
 
     return () => {
       observer.disconnect();
+      passed.disconnect();
       watchScroll(false);
       cancelAnimationFrame(frame);
       reduce.removeEventListener("change", onReduce);

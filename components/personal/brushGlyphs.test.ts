@@ -99,3 +99,11 @@ test("every chapter character has a hand-ordered override, with radii point for 
     brushStrokes[c].forEach((path, k) => assert.equal(brushRadii[c][k].length, path.length, `${c} movement ${k}`));
   }
 });
+
+test("the strokes load without measuring outlines: a character's radii are measured when first asked for", () => {
+  for (const c of BRUSH_CHARS) {
+    const own = Object.getOwnPropertyDescriptor(brushRadii, c);
+    assert.ok(own && typeof own.get === "function", `${c} radii are measured on demand`);
+    assert.equal(brushRadii[c], brushRadii[c], `${c} measured once`);
+  }
+});

@@ -8,19 +8,23 @@ import type { Point } from "./pen";
 // Every chapter character has a hand-ordered override (brushOverrides.ts).
 // Where one movement joins two fragments, the brush crosses the gap between
 // them; points along that join are measured against the outline here, since
-// only the override knows which fragments it joins.
+// only the override knows which fragments it joins. Measuring takes a few
+// milliseconds a character, so it waits until the character is first
+// written (its radii are asked for), not the page's load.
 const JOIN_STEP = 4;
 
-function written(char: BrushChar): { strokes: Point[][]; radii: number[][] } {
-  const { fragments, radii, outline } = brushGlyphs[char];
+// null: a point on a join, measured on demand.
+type Planned = { strokes: Point[][]; radii: (number | null)[][] };
+
+function written(char: BrushChar): Planned {
+  const { fragments, radii } = brushGlyphs[char];
   const movements = brushOverrides[char];
   if (!movements) throw new Error(`${char} has no hand-ordered override in brushOverrides.ts`);
-  let segments: ReturnType<typeof outlineSegments> | undefined;
   const strokes: Point[][] = [];
-  const strokeRadii: number[][] = [];
+  const strokeRadii: (number | null)[][] = [];
   for (const movement of movements) {
     const path: Point[] = [];
-    const rs: number[] = [];
+    const rs: (number | null)[] = [];
     for (const { i, reverse } of movement) {
       const points = reverse ? [...fragments[i]].reverse() : fragments[i];
       const r = reverse ? [...radii[i]].reverse() : radii[i];
@@ -29,10 +33,8 @@ function written(char: BrushChar): { strokes: Point[][]; radii: number[][] } {
         const to = points[0];
         const n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / JOIN_STEP);
         for (let s = 1; s < n; s += 1) {
-          const q: Point = [from[0] + ((to[0] - from[0]) * s) / n, from[1] + ((to[1] - from[1]) * s) / n];
-          segments ??= outlineSegments(outline);
-          path.push(q);
-          rs.push(Math.max(1, Math.floor(distanceToOutline(q, segments))));
+          path.push([from[0] + ((to[0] - from[0]) * s) / n, from[1] + ((to[1] - from[1]) * s) / n]);
+          rs.push(null);
         }
       }
       path.push(...points);
@@ -44,17 +46,22 @@ function written(char: BrushChar): { strokes: Point[][]; radii: number[][] } {
   return { strokes, radii: strokeRadii };
 }
 
-const all = Object.fromEntries(BRUSH_CHARS.map((char) => [char, written(char)])) as Record<
-  BrushChar,
-  ReturnType<typeof written>
->;
+const planned = Object.fromEntries(BRUSH_CHARS.map((char) => [char, written(char)])) as Record<BrushChar, Planned>;
 
-export const brushStrokes = Object.fromEntries(BRUSH_CHARS.map((c) => [c, all[c].strokes])) as Record<
+export const brushStrokes = Object.fromEntries(BRUSH_CHARS.map((c) => [c, planned[c].strokes])) as Record<
   BrushChar,
   Point[][]
 >;
 
-export const brushRadii = Object.fromEntries(BRUSH_CHARS.map((c) => [c, all[c].radii])) as Record<
-  BrushChar,
-  number[][]
->;
+function measured(char: BrushChar): number[][] {
+  const segments = outlineSegments(brushGlyphs[char].outline);
+  return planned[char].radii.map((rs, k) =>
+    rs.map((r, j) => r ?? Math.max(1, Math.floor(distanceToOutline(brushStrokes[char][k][j], segments)))),
+  );
+}
+
+export const brushRadii = {} as Record<BrushChar, number[][]>;
+for (const char of BRUSH_CHARS) {
+  let cached: number[][] | undefined;
+  Object.defineProperty(brushRadii, char, { enumerable: true, get: () => (cached ??= measured(char)) });
+}

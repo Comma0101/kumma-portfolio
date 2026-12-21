@@ -1921,16 +1921,35 @@
 }
 
 /* 知: inside the held scene, above-right, ending just over "The body" (the
-   line fills the column): beside "Understanding arrives first.", the scene
-   keeping its height, and small enough to stay whole on screen while the
-   scene is held. */
+   line fills the column): beside "Understanding arrives first.", small
+   enough to stay whole on screen while the scene is held. It is in the
+   scene's flow (a pinned scene's out-of-flow children count as layout
+   shifts when the pin takes hold), overhanging upward by its own height so
+   the scene keeps its height. */
+.catchScene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "first mark"
+    "line line";
+  /* At rest the overhang has its own room under the chapter's label. */
+  margin-top: calc(clamp(260px, 38vh, 560px) - 4rem);
+}
+
+.catchScene > .first {
+  grid-area: first;
+  align-self: end;
+}
+
+.catchScene > .catchLine {
+  grid-area: line;
+}
+
 .catchScene > .catchMark {
   --mark-size: clamp(260px, 38vh, 560px);
-  position: absolute;
-  right: clamp(2.5rem, 4vw, 4.5rem);
-  /* The line is two lines of 0.92em. */
-  bottom: calc(1.84 * clamp(3rem, 9vw, 9.5rem) + 0.6rem);
-  margin: 0;
+  grid-area: mark;
+  align-self: end;
+  margin: calc(-1 * var(--mark-size)) clamp(2.5rem, 4vw, 4.5rem) 0.6rem 0;
 }
 
 /* Written first as an outline (双钩, like the hollow ensō); its ink fills as
@@ -1986,11 +2005,13 @@
     margin-right: 0;
   }
 
+  .catchScene {
+    display: block;
+    margin-top: 0;
+  }
+
   .catchScene > .catchMark {
     --mark-size: min(62vw, 300px);
-    position: relative;
-    right: auto;
-    bottom: auto;
     margin: 0 0 1.6rem auto;
   }
 }

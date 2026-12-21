@@ -106,7 +106,8 @@ function Bored() {
       <p className={`${styles.rule} ${styles.boredLine}`} data-anchor="bored">
         Stay bored.
         <span className={styles.boredMark} aria-hidden="true">
-          <WrittenMark id="rules" size="small" gloss={false} branch={false} />
+          {/* A touch slower (its strokes are short): no frame moves it more than 3%. */}
+          <WrittenMark id="rules" size="small" scale={1.1} gloss={false} branch={false} />
         </span>
       </p>
       <Ink trace={flat} mark="flat" size={2.6} seed={45} pressure={dry} still lift={1} className={styles.thread} />
