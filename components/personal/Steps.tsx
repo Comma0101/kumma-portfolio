@@ -5,14 +5,19 @@ import { stepJumps } from "./pen";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
 import WrittenMark from "./WrittenMark";
+import type { WriteHandle } from "./useWriteOnce";
+import { footfallsReached } from "./writing";
 import styles from "./Front.module.css";
 
 // The thread walks the staircase under the words (Thread), and the words
 // walk with it: three footfalls forward, two back — each a hard step, held
 // still between — ending a step ahead of where they began. A step is big
-// enough to see.
+// enough to see. The chapter's character is written with the walk, one
+// part with each footfall (on the brush's clock, about 0.3 s each), and only
+// ever forward.
 export default function Steps() {
   const ref = useRef<HTMLElement>(null);
+  const walk = useRef<WriteHandle>(null);
   useScrub(
     ref,
     (root, tl) => {
@@ -31,6 +36,23 @@ export default function Steps() {
         tl.to(line, { x: at * step, duration: 0.1, ease: "power4.out" });
         tl.to({}, { duration: 0.4 });
       }
+      // A footfall's part is written once the character is well in view (it
+      // stands above the sentence, so the first step can come before it
+      // has risen onto the screen).
+      const glyph = root.querySelector("[data-written-mark] svg");
+      const inView = () => {
+        if (!glyph) return true;
+        const box = glyph.getBoundingClientRect();
+        if (box.bottom <= 0) return true;
+        return (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0)) / box.height >= 0.6;
+      };
+      const footfalls = jumps.length - 1;
+      let written = 0;
+      tl.eventCallback("onUpdate", () => {
+        const reached = footfallsReached(tl.progress(), jumps);
+        if (written >= reached || !inView()) return;
+        for (; written < reached; written += 1) walk.current?.write(written / footfalls, (written + 1) / footfalls, 0.3);
+      });
     },
     { start: "top 55%", end: "bottom 75%", scrub: 0.3 },
   );
@@ -40,7 +62,7 @@ export default function Steps() {
       <p className={styles.label}>
         <ChapterMark id="steps" />
       </p>
-      <WrittenMark id="steps" className={styles.stepsMark} />
+      <WrittenMark ref={walk} id="steps" trigger="manual" className={styles.stepsMark} />
       <h2 id="steps" className={styles.stepsLine} data-anchor="steps">
         Three steps forward, two back.
       </h2>

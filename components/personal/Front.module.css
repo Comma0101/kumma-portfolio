@@ -1914,11 +1914,37 @@
   margin: 5.5rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
 }
 
-/* 知 and 行: above-right of lines that fill the column. */
-.catchMark,
+/* 行: above-right of the sentence, which walks toward it. */
 .stepsMark {
   --mark-size: clamp(260px, 50vh, 560px);
   margin: 0 clamp(2.5rem, 4vw, 4.5rem) 2rem auto;
+}
+
+/* 知: inside the held scene, above-right, ending just over "The body" (the
+   line fills the column): beside "Understanding arrives first.", the scene
+   keeping its height, and small enough to stay whole on screen while the
+   scene is held. */
+.catchScene > .catchMark {
+  --mark-size: clamp(260px, 38vh, 560px);
+  position: absolute;
+  right: clamp(2.5rem, 4vw, 4.5rem);
+  /* The line is two lines of 0.92em. */
+  bottom: calc(1.84 * clamp(3rem, 9vw, 9.5rem) + 0.6rem);
+  margin: 0;
+}
+
+/* Written first as an outline (双钩, like the hollow ensō); its ink fills as
+   the line's does (--fill, from the held scene's scrub). At rest, filled. */
+.catchMark .ink.brush > g .brushBody {
+  fill-opacity: var(--fill, 1);
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.catchMark .ink.brush > g .brushDry,
+.catchMark .ink.brush > g .brushBleed {
+  opacity: var(--fill, 1);
 }
 
 /* Where there is no room beside the line, the character comes above it (or,
@@ -1955,10 +1981,17 @@
     margin-top: 4rem;
   }
 
-  .catchMark,
   .stepsMark {
     --mark-size: min(62vw, 300px);
     margin-right: 0;
+  }
+
+  .catchScene > .catchMark {
+    --mark-size: min(62vw, 300px);
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 0 0 1.6rem auto;
   }
 }
 

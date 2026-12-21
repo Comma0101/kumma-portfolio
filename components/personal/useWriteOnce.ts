@@ -111,6 +111,11 @@ export function useWriteOnce(
       if (state === "written") return;
       part = part.then(() => {
         if (state === "written") return;
+        // The reader has already gone past (a fling): no part plays off screen.
+        if (geometry().bottom <= 0) {
+          written();
+          return;
+        }
         state = "writing";
         playing = play({ scale, from, to, duration });
         return playing.done.then(() => {

@@ -1,3 +1,5 @@
+import { stepJumps } from "./pen";
+
 // The reader's scroll writes a character; ink once written stays written,
 // so the progress the page shows only ever moves forward.
 export function forward(previous: number, next: number): number {
@@ -66,4 +68,14 @@ export function brushEase(t: number): number {
   if (t >= 1) return 1;
   const u = (t - 0.06) / 0.94;
   return u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+}
+
+// Steps writes its character in footfalls, one with each step the sentence
+// takes: the walk's scrub timeline gives each step an equal share, the k-th
+// step starting at k / n of it. How many steps the scrub has begun.
+export function footfallsReached(progress: number, jumps = stepJumps()): number {
+  const n = Math.max(0, jumps.length - 1);
+  let reached = 0;
+  for (let k = 0; k < n; k += 1) if (progress > k / n) reached += 1;
+  return reached;
 }

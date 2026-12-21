@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { brushEase, forward, strokeProgress, strokeWindows, writingPlan } from "./writing";
+import { brushEase, footfallsReached, forward, strokeProgress, strokeWindows, writingPlan } from "./writing";
 
 test("writing never goes backwards", () => {
   assert.equal(forward(0.6, 0.2), 0.6);
@@ -46,4 +46,19 @@ test("the brush presses, sweeps and eases off", () => {
   assert.equal(brushEase(1), 1);
   assert.ok(Math.abs(brushEase(0.53) - 0.5) < 1e-9);
   for (let t = 0.07; t <= 1; t += 0.05) assert.ok(brushEase(t) >= brushEase(t - 0.05));
+});
+
+test("the walk's footfalls are counted as the scrub reaches each step", () => {
+  assert.equal(footfallsReached(0), 0);
+  assert.equal(footfallsReached(0.2), 1);
+  assert.equal(footfallsReached(0.21), 2);
+  assert.equal(footfallsReached(0.99), 5);
+  assert.equal(footfallsReached(1), 5);
+  assert.equal(footfallsReached(0.5, [0, 1, 2]), 1);
+  let last = 0;
+  for (let p = 0; p <= 1; p += 0.01) {
+    const n = footfallsReached(p);
+    assert.ok(n >= last, `monotonic at ${p}`);
+    last = n;
+  }
 });
