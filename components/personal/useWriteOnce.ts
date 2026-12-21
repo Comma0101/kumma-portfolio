@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { finishBrush, perform, queueWrite, writeDecision, type WriteState } from "./perform";
+import gsap from "gsap";
+import { finishBrush, perform, queueWrite, show, writeDecision, type WriteState } from "./perform";
 
 export type WriteHandle = { write(from?: number, to?: number, duration?: number): void };
 
@@ -13,6 +14,8 @@ export type WriteHandle = { write(from?: number, to?: number, duration?: number)
 // one that leaves the screen while it is written finishes at once, and a
 // written (or writing) character never re-arms. Under reduced motion, and
 // when reduced motion is switched on mid-write, it is simply written.
+// A red branch inside the mark (an Ink whose mark is "branch-…") is drawn
+// from the margin in 0.35 s just before the brush first touches.
 export function useWriteOnce(
   ref: RefObject<HTMLElement>,
   { trigger, scale = 1 }: { trigger: "sight" | "manual"; scale?: number },
@@ -35,6 +38,48 @@ export function useWriteOnce(
       state = "written";
       root.setAttribute("data-written", "");
     };
+    // The branch, once, then the brush: finish() completes whatever is under way.
+    let branchDrawn = false;
+    const drawBranch = (): { finish(): void; done: Promise<void> } => {
+      const path = root.querySelector<SVGPathElement>('svg[data-mark^="branch-"] [data-reveal]');
+      if (!path || branchDrawn) return { finish() {}, done: Promise.resolve() };
+      branchDrawn = true;
+      const drawn = { f: 0 };
+      let resolve = () => {};
+      const done = new Promise<void>((r) => (resolve = r));
+      const tween = gsap.to(drawn, {
+        f: 1,
+        duration: 0.35,
+        ease: "power1.inOut",
+        onUpdate: () => show(path, drawn.f),
+        onComplete: resolve,
+      });
+      return {
+        finish() {
+          if (tween.progress() < 1) tween.progress(1);
+        },
+        done,
+      };
+    };
+    const play = (options: Parameters<typeof perform>[1]): ReturnType<typeof perform> => {
+      const branch = drawBranch();
+      let brush: ReturnType<typeof perform> | null = null;
+      let cut = false;
+      const done = branch.done.then(() => {
+        brush = perform(svg, options);
+        if (cut) brush.finish();
+        return brush.done;
+      });
+      return {
+        finish() {
+          cut = true;
+          branch.finish();
+          brush?.finish();
+        },
+        done,
+      };
+    };
+
     const geometry = () => {
       const box = svg.getBoundingClientRect();
       const viewport = window.innerHeight;
@@ -53,7 +98,7 @@ export function useWriteOnce(
           written();
           return Promise.resolve();
         }
-        playing = perform(svg, { scale });
+        playing = play({ scale });
         return playing.done.then(() => {
           if (state === "writing") written();
         });
@@ -67,7 +112,7 @@ export function useWriteOnce(
       part = part.then(() => {
         if (state === "written") return;
         state = "writing";
-        playing = perform(svg, { scale, from, to, duration });
+        playing = play({ scale, from, to, duration });
         return playing.done.then(() => {
           if (state !== "writing") return;
           if (to >= 1) written();

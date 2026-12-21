@@ -1767,6 +1767,100 @@
   opacity: 1;
 }
 
+/* ---------- A chapter's character, written in place (WrittenMark) ---------- */
+
+/* Beside its key line, never sticky: about half the screen's height, the
+   character's own proportions deciding its width. */
+.mark {
+  --mark-size: clamp(320px, 50vh, 560px);
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+}
+
+.mark[data-size="large"] {
+  --mark-size: clamp(420px, 80vh, 720px);
+}
+
+.markGlyph {
+  position: relative;
+  height: var(--mark-size);
+}
+
+.markGlyph .ink.brush {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* 止: the character fills the small box it rests in. */
+.mark[data-size="small"] {
+  width: 100%;
+  height: 100%;
+}
+
+.mark[data-size="small"] .markGlyph {
+  height: 100%;
+}
+
+.mark[data-size="small"] .markGlyph .ink.brush {
+  width: 100%;
+}
+
+/* 觉 is written in clear water, and rests pale. */
+.mark[data-tone="clear"] .ink.brush {
+  color: #9aa1a4;
+}
+
+.markBranch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+.mark[data-written] .markBranch {
+  opacity: 0;
+}
+
+:global(html:not([data-front="motion"])) .markBranch {
+  display: none;
+}
+
+/* The gloss: a quiet caption, not a dictionary entry. */
+.gloss {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-text), Georgia, serif;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+  transition: opacity 700ms ease 150ms;
+}
+
+.glossChar {
+  margin-right: 0.35em;
+  font-family: var(--font-marks), serif;
+  letter-spacing: 0;
+}
+
+:global(html[data-front="motion"]) .front .mark:not([data-written]) .gloss {
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .mark {
+    --mark-size: min(62vw, 300px);
+  }
+
+  .mark[data-size="large"] {
+    --mark-size: min(80vw, 420px);
+  }
+}
+
 /* ---------- Chapter turns: the red line writes the chapter's character ---------- */
 
 /* The character sits behind its chapter's text. */

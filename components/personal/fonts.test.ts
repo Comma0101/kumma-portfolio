@@ -23,3 +23,19 @@ test("every chapter character is in the chapter-marks font", () => {
   assert.equal(marks.length, 8);
   assert.deepEqual(marks.filter((char) => !covered.has(char)), [], "run scripts/subset-cjk.py --noto-sc-marks");
 });
+
+// The gloss is set in capitals (text-transform), so both cases are needed.
+test("the book face covers every gloss's pinyin, in both cases", () => {
+  const script = readFileSync(join(process.cwd(), "scripts", "subset-latin.py"), "utf8");
+  const block = script.slice(script.indexOf("TEXT = ("), script.indexOf("\n)\n", script.indexOf("TEXT = (")));
+  const literal = [...block.matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("");
+  const covered = (c: string) => {
+    const code = c.codePointAt(0)!;
+    return (code >= 0x20 && code < 0x7f) || (code >= 0xa0 && code < 0x100) || literal.includes(c);
+  };
+  const pinyin = readFileSync(join(dir, "chapters.ts"), "utf8").match(/pinyin: "([^"]*)"/g)?.map((m) => m.slice(9, -1)) ?? [];
+  assert.equal(pinyin.length, 8);
+  const letters = pinyin.join("");
+  const missing = [...new Set(letters + letters.toUpperCase())].filter((c) => !covered(c));
+  assert.deepEqual(missing, [], "add them to TEXT in scripts/subset-latin.py and re-subset Junicode");
+});
