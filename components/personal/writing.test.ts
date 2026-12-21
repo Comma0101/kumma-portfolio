@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { forward, strokeProgress, strokeWindows } from "./writing";
+import { brushEase, forward, strokeProgress, strokeWindows, writingPlan } from "./writing";
 
 test("writing never goes backwards", () => {
   assert.equal(forward(0.6, 0.2), 0.6);
@@ -21,4 +21,29 @@ test("a stroke's own progress is 0 before its window and 1 after", () => {
   assert.equal(strokeProgress(0.1, { from: 0.2, to: 0.4 }), 0);
   assert.ok(Math.abs(strokeProgress(0.3, { from: 0.2, to: 0.4 }) - 0.5) < 1e-12);
   assert.equal(strokeProgress(0.9, { from: 0.2, to: 0.4 }), 1);
+});
+
+test("the brush takes 0.5 s per 1000 units, between 1.2 and 2.4 s, plus a 110 ms lift between movements", () => {
+  const shi = writingPlan([326, 1343, 310, 792, 113, 236, 105]); // 省, 3225 units
+  assert.ok(Math.abs(shi.total - (1.6125 + 6 * 0.11)) < 1e-9);
+  assert.ok(Math.abs(writingPlan([200, 200]).total - (1.2 + 0.11)) < 1e-9);
+  assert.ok(Math.abs(writingPlan([9000]).total - 2.4) < 1e-9);
+  assert.ok(Math.abs(writingPlan([3000], 1.3).total - 1.5 * 1.3) < 1e-9);
+});
+
+test("each movement gets 70 ms plus its length's share, in order, with lifts between", () => {
+  const { moves, total } = writingPlan([100, 300]);
+  assert.equal(moves[0].from, 0);
+  assert.ok(Math.abs(moves[1].from - moves[0].to - 0.11) < 1e-9);
+  assert.ok(moves[1].to - moves[1].from > moves[0].to - moves[0].from);
+  assert.ok(moves[0].to - moves[0].from >= 0.07);
+  assert.ok(Math.abs(moves[1].to - total) < 1e-9);
+});
+
+test("the brush presses, sweeps and eases off", () => {
+  assert.equal(brushEase(0), 0);
+  assert.equal(brushEase(0.06), 0);
+  assert.equal(brushEase(1), 1);
+  assert.ok(Math.abs(brushEase(0.53) - 0.5) < 1e-9);
+  for (let t = 0.07; t <= 1; t += 0.05) assert.ok(brushEase(t) >= brushEase(t - 0.05));
 });
