@@ -79,3 +79,9 @@ export function footfallsReached(progress: number, jumps = stepJumps()): number 
   for (let k = 0; k < n; k += 1) if (progress > k / n) reached += 1;
   return reached;
 }
+
+// 知's ink fills as "The body catches up." fills: by how far the type's
+// weight has come (10 → 150), not by the scroll's straight progress.
+export function fillOfWeight(weight: number, from = 10, to = 150): number {
+  return Math.min(1, Math.max(0, (weight - from) / (to - from)));
+}

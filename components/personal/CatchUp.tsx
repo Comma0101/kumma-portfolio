@@ -7,7 +7,7 @@ import ChapterMark from "./ChapterMark";
 import WrittenMark from "./WrittenMark";
 import ThenNow from "./ThenNow";
 import type { WriteHandle } from "./useWriteOnce";
-import { forward } from "./writing";
+import { fillOfWeight, forward } from "./writing";
 import styles from "./Front.module.css";
 
 const lines = ["The body", "catches up."];
@@ -149,7 +149,8 @@ export default function CatchUp() {
           mark.style.setProperty("--fill", "0");
           understanding.current?.write();
         }
-        const next = forward(filled, progress);
+        // As the type fills (its weight), not as the scroll runs.
+        const next = forward(filled, fillOfWeight(state.weight));
         if (next === filled) return;
         filled = next;
         mark.style.setProperty("--fill", next.toFixed(3));
@@ -158,6 +159,8 @@ export default function CatchUp() {
       return () => {
         disposed = true;
         observer.disconnect();
+        // Reduced motion switched on mid-hold: the character simply filled.
+        mark?.style.removeProperty("--fill");
         window.cancelAnimationFrame(frame);
         cancelCalibration();
         document.fonts?.removeEventListener("loadingdone", fontsChanged);

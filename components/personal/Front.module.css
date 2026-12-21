@@ -1780,7 +1780,7 @@
 }
 
 .mark[data-size="large"] {
-  --mark-size: clamp(420px, 80vh, 720px);
+  --mark-size: min(clamp(420px, 80vh, 720px), 80svh);
 }
 
 .markGlyph {
@@ -1860,7 +1860,7 @@
   }
 
   .mark[data-size="large"] {
-    --mark-size: min(80vw, 420px);
+    --mark-size: min(80vw, 420px, 80svh);
   }
 }
 
@@ -1954,15 +1954,15 @@
 
 /* Written first as an outline (双钩, like the hollow ensō); its ink fills as
    the line's does (--fill, from the held scene's scrub). At rest, filled. */
-.catchMark .ink.brush > g .brushBody {
+:global(html[data-front="motion"]) .front .catchMark .ink.brush > g .brushBody {
   fill-opacity: var(--fill, 1);
   stroke: currentColor;
   stroke-width: 1.6px;
   vector-effect: non-scaling-stroke;
 }
 
-.catchMark .ink.brush > g .brushDry,
-.catchMark .ink.brush > g .brushBleed {
+:global(html[data-front="motion"]) .front .catchMark .ink.brush > g .brushDry,
+:global(html[data-front="motion"]) .front .catchMark .ink.brush > g .brushBleed {
   opacity: var(--fill, 1);
 }
 

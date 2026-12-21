@@ -478,7 +478,7 @@
 }
 
 .outward .loveStage > .loveMark {
-  --mark-size: min(clamp(420px, 80vh, 720px), calc((45cqw - 4rem) / 0.95));
+  --mark-size: min(clamp(420px, 80vh, 720px), calc((45cqw - 4rem) / 0.95), 80svh);
   grid-area: mark;
   justify-self: end;
   margin: 2.5rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
@@ -491,7 +491,7 @@
   }
 
   .outward .loveStage > .loveMark {
-    --mark-size: min(clamp(420px, 80vh, 720px), 72vw);
+    --mark-size: min(clamp(420px, 80vh, 720px), 72vw, 80svh);
     margin: 0 0 2.5rem auto;
   }
 }
@@ -502,7 +502,7 @@
   }
 
   .outward .loveStage > .loveMark {
-    --mark-size: min(80vw, 420px);
+    --mark-size: min(80vw, 420px, 80svh);
   }
 }
 

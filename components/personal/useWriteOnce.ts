@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
-import { finishBrush, perform, queueWrite, show, writeDecision, type WriteState } from "./perform";
+import { finishBrush, markAction, perform, queueWrite, show, writeDecision, type WriteState } from "./perform";
 import { PASSED_MARGIN } from "./useBeat";
 
 export type WriteHandle = { write(from?: number, to?: number, duration?: number): void };
@@ -32,6 +32,9 @@ export function useWriteOnce(
     let state: WriteState = svg.hasAttribute("data-written") ? "written" : "idle";
     let playing: ReturnType<typeof perform> | null = null;
     let visible = false;
+    // A manual character asked for as a whole (the strike, the hold) waits
+    // armed until it is in view, then is written like one met on sight.
+    let armed = false;
 
     const written = () => {
       playing?.finish();
@@ -130,8 +133,10 @@ export function useWriteOnce(
     handle.current = {
       write(from = 0, to = 1, duration) {
         if (state === "written") return;
-        if (from === 0 && to === 1 && duration === undefined) writeAll();
-        else writePart(from, to, duration);
+        if (from === 0 && to === 1 && duration === undefined) {
+          armed = true;
+          decide();
+        } else writePart(from, to, duration);
       },
     };
 
@@ -161,13 +166,13 @@ export function useWriteOnce(
     };
 
     const decide = () => {
-      const decision = writeDecision({ ...geometry(), state });
-      if (decision === "show") written();
-      else if (decision === "finish") {
+      const action = markAction({ decision: writeDecision({ ...geometry(), state }), trigger, armed });
+      if (action === "show") written();
+      else if (action === "finish") {
         if (playing) playing.finish();
         else written();
-      } else if (decision === "write" && trigger === "sight") writeAll();
-      watchScroll(visible && state === "idle" && trigger === "sight");
+      } else if (action === "write") writeAll();
+      watchScroll(visible && state === "idle" && (trigger === "sight" || armed));
     };
 
     const observer = new IntersectionObserver(

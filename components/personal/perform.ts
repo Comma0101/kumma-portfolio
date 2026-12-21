@@ -1,9 +1,12 @@
 import gsap from "gsap";
 import { BRUSH_CHARS, type BrushChar } from "./brushGlyphs";
 import { dabsOf, type Dab } from "./brushDabs";
+import { finishBrush, revealMove, setMoveDabs, show } from "./brushMask";
 import { brushRadii, brushStrokes } from "./brushStrokes";
 import type { Point } from "./pen";
 import { brushEase, writingPlan } from "./writing";
+
+export { finishBrush, revealMove, show } from "./brushMask";
 
 // --- when a character is written -------------------------------------------
 
@@ -25,6 +28,23 @@ export function writeDecision(s: {
   if (s.bottom <= 0) return "show";
   if (s.ratio >= 0.6 && s.top < 0.75 * s.viewport) return "write";
   return "wait";
+}
+
+// What a character does with a decision. One its chapter writes (the strike,
+// the hold) is armed by that act and then written on sight like the rest:
+// never off screen, never before it is asked for.
+export function markAction({
+  decision,
+  trigger,
+  armed,
+}: {
+  decision: ReturnType<typeof writeDecision>;
+  trigger: "sight" | "manual";
+  armed: boolean;
+}): "write" | "show" | "finish" | "none" {
+  if (decision === "show" || decision === "finish") return decision;
+  if (decision === "write" && (trigger === "sight" || armed)) return "write";
+  return "none";
 }
 
 // Only one character is written at a time: each write starts when the one
@@ -66,10 +86,6 @@ const charOf = (svg: Element) => {
   return char && (BRUSH_CHARS as readonly string[]).includes(char) ? char : null;
 };
 
-const moveDabs = new WeakMap<Element, Dab[]>();
-const moveShown = new WeakMap<Element, number>();
-const SVG = "http://www.w3.org/2000/svg";
-
 // The mask is built only when a character is about to be written: its dabs
 // exist on the page while it is written, and the written character is
 // simply its outline again (as without JavaScript).
@@ -80,52 +96,9 @@ export function ensureMask(svg: SVGSVGElement) {
   const ink = svg.querySelector("[data-brush-ink]");
   if (!char || !mask || !ink) return;
   const dabs = dabsFor(char);
-  mask.querySelectorAll("[data-reveal]").forEach((group, k) => {
-    group.replaceChildren();
-    moveDabs.set(group, dabs[k] ?? []);
-    moveShown.set(group, 0);
-  });
+  mask.querySelectorAll("[data-reveal]").forEach((group, k) => setMoveDabs(group, dabs[k] ?? []));
   ink.setAttribute("mask", `url(#${mask.id})`);
   svg.setAttribute("data-masked", "");
-}
-
-// One movement written to `f` (0–1): its first dabs, in order. Writing only
-// ever adds to a mask (Chrome can keep stale mask pixels when marks are
-// taken away again), so a movement never goes back.
-export function revealMove(group: Element | null | undefined, f: number) {
-  if (!group) return;
-  const dabs = moveDabs.get(group) ?? [];
-  const want = Math.min(dabs.length, Math.ceil(Math.max(0, Math.min(1, f)) * dabs.length));
-  const have = moveShown.get(group) ?? 0;
-  for (let i = have; i < want; i += 1) {
-    const { x, y, r } = dabs[i];
-    const dab = document.createElementNS(SVG, "circle");
-    dab.setAttribute("cx", x.toFixed(1));
-    dab.setAttribute("cy", y.toFixed(1));
-    dab.setAttribute("r", r.toFixed(1));
-    group.appendChild(dab);
-  }
-  if (want > have) moveShown.set(group, want);
-}
-
-// A written character: the whole outline, no mask, the lead fading away.
-export function finishBrush(svg: SVGSVGElement) {
-  svg.querySelector("[data-brush-ink]")?.removeAttribute("mask");
-  svg.querySelectorAll("mask [data-reveal]").forEach((group) => {
-    group.replaceChildren();
-    moveShown.delete(group);
-  });
-  svg.removeAttribute("data-masked");
-  svg.removeAttribute("data-writing");
-  svg.setAttribute("data-written", "");
-}
-
-// A path drawn to `f` (0–1) by its dash (pathLength 1). An undrawn path
-// leaves the page altogether, so no zero-length dash leaves a round cap.
-export function show(path: SVGPathElement | null | undefined, f: number) {
-  if (!path) return;
-  path.style.display = f > 0 ? "inline" : "none";
-  path.style.strokeDashoffset = String(1 - Math.max(0, f));
 }
 
 // --- the performance --------------------------------------------------------

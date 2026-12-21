@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { arcAt, centerline, inkStroke, pace, pointAt, pressures, resample, timeAt } from "./ink";
+import { arcAt, centerline, inkStroke, markRegion, pace, pointAt, pressures, resample, timeAt } from "./ink";
 import type { Point } from "./pen";
 
 const straight: Point[] = [[0, 0], [100, 0], [200, 0], [300, 0]];
@@ -148,4 +148,16 @@ test("a ballpoint skips more as it runs light: a dry pen breaks up", () => {
   const wet = count(() => 0.42);
   const dry = count(() => 0.25);
   assert.ok(dry > wet * 1.3, `dry ${dry} vs wet ${wet}`);
+});
+
+test("a mark's mask covers its whole trace, however far it runs from its own box", () => {
+  const r = markRegion(
+    [
+      [-900, 40],
+      [120, 80],
+      [300, -20],
+    ],
+    10,
+  );
+  assert.ok(r.x <= -910 && r.y <= -30 && r.x + r.width >= 310 && r.y + r.height >= 90, JSON.stringify(r));
 });

@@ -402,3 +402,14 @@ export function inkStroke(
     gaps: skips && !flat && !profile ? skipsAt(line, p, reversals, size, seed) : "",
   };
 }
+
+// Where a mark's mask must reach: its whole trace, with room for the stroke
+// (a branch runs from the page's margin to a character far across the page,
+// well outside its own small box).
+export function markRegion(points: Point[], pad: number) {
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const x = Math.min(...xs) - pad;
+  const y = Math.min(...ys) - pad;
+  return { x, y, width: Math.max(...xs) + pad - x, height: Math.max(...ys) + pad - y };
+}

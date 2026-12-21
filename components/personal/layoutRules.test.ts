@@ -76,3 +76,21 @@ test("no chapter mounts the old turn", () => {
 test("the opening line comes home to the written 我", () => {
   assert.match(read("Thread.tsx"), /\[data-thread="opening"\] \[data-written-mark\]/);
 });
+
+test("知's hollow-then-filled look exists only under the motion flag, so reduced motion shows it filled", () => {
+  const css = read("Front.module.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    if (/var\(--fill/.test(body)) assert.match(selector.trim(), /^:global\(html\[data-front="motion"\]\)/, selector.trim());
+});
+
+test("爱 is never taller than 80% of the screen, even a short one", () => {
+  for (const file of ["Front.module.css", "Encounter.module.css"])
+    for (const [, selector, body] of read(file).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/loveMark|data-size="large"/.test(selector) && /--mark-size/.test(body))
+        assert.match(body, /--mark-size:\s*min\([^;]*80svh/, `${file}: ${selector.trim()}`);
+});
+
+test("the beats do not load the brush's glyph data (other pages use them)", () => {
+  assert.doesNotMatch(read("useBeat.ts"), /from "\.\/perform"/);
+  assert.doesNotMatch(read("brushMask.ts"), /brushGlyphs|brushStrokes/);
+});

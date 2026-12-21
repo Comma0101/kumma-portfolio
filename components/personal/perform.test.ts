@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { queueWrite, writeDecision } from "./perform";
+import { markAction, queueWrite, writeDecision } from "./perform";
 
 const at = (s: Partial<Parameters<typeof writeDecision>[0]>) =>
   writeDecision({ ratio: 0, top: 0, bottom: 0, viewport: 900, state: "idle", ...s });
@@ -62,4 +62,13 @@ test("a write that fails does not hold up the next", async () => {
   });
   await new Promise((r) => setTimeout(r, 10));
   assert.deepEqual(calls, ["next"]);
+});
+
+test("a character its chapter asks for is written once it is in view, never off screen", () => {
+  assert.equal(markAction({ decision: "write", trigger: "manual", armed: false }), "none");
+  assert.equal(markAction({ decision: "write", trigger: "manual", armed: true }), "write");
+  assert.equal(markAction({ decision: "write", trigger: "sight", armed: false }), "write");
+  assert.equal(markAction({ decision: "show", trigger: "manual", armed: true }), "show");
+  assert.equal(markAction({ decision: "finish", trigger: "sight", armed: false }), "finish");
+  assert.equal(markAction({ decision: "wait", trigger: "manual", armed: true }), "none");
 });

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { brushEase, footfallsReached, forward, strokeProgress, strokeWindows, writingPlan } from "./writing";
+import { brushEase, fillOfWeight, footfallsReached, forward, strokeProgress, strokeWindows, writingPlan } from "./writing";
 
 test("writing never goes backwards", () => {
   assert.equal(forward(0.6, 0.2), 0.6);
@@ -61,4 +61,12 @@ test("the walk's footfalls are counted as the scrub reaches each step", () => {
     assert.ok(n >= last, `monotonic at ${p}`);
     last = n;
   }
+});
+
+test("知's ink fills as the line's type does: by the type's weight, not by the scroll", () => {
+  assert.equal(fillOfWeight(10), 0);
+  assert.equal(fillOfWeight(150), 1);
+  assert.equal(fillOfWeight(80), 0.5);
+  assert.equal(fillOfWeight(200), 1);
+  assert.equal(fillOfWeight(0), 0);
 });
