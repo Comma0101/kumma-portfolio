@@ -200,8 +200,8 @@ html:has(.film){background:#000}
 .film #zhi .lead{width:max-content;padding:.12em .5em .2em;font:italic 400 clamp(25px,3vw,50px)/1.1 "Film Junicode",Georgia,serif;transform:rotate(-1.6deg);clip-path:polygon(0 5%,99% 0,100% 90%,60% 100%,1% 95%)}
 .film #zhi .lead+.gloss{margin-top:30px;transform:rotate(1.2deg)}
 .film #stop>.small{margin-bottom:4svh!important}
-/* The index: eight strips down the edge the titles run on */
-.film #index{position:fixed;z-index:19;right:4px;top:52px;bottom:8px;width:calc(var(--side) - 8px);display:grid;grid-template-rows:repeat(8,1fr);gap:5px}
+/* The index: one verse, four strips, read down the edge */
+.film #index{position:fixed;z-index:19;right:4px;top:52px;bottom:8px;width:calc(var(--side) - 8px);display:grid;grid-template:repeat(4,minmax(0,1fr))/minmax(0,1fr);gap:7px}
 .film #index a{display:grid;place-items:center;font:400 26px/1 "Film Marks",SimSun,serif;clip-path:polygon(4% 3%,97% 0,100% 95%,60% 100%,0 97%)}
 .film #index a:nth-child(3n){transform:rotate(-3deg)}.film #index a:nth-child(3n+1){transform:rotate(2deg)}.film #index a:nth-child(3n+2){transform:translateX(-4px) rotate(-1deg)}
 .film #index a:hover{background:#bbb}
@@ -277,3 +277,22 @@ html:has(.film){background:#000}
   .film #write{background:linear-gradient(#f0f0f0b0,#f0f0f0b0),#f0f0f0 var(--wear)}
 }
 @media(max-width:600px) and (max-height:740px) {.film #t3{--t:6.6svh;bottom:12.5svh}}
+/* The verse, down the edge and at the end */
+.film #index a{padding:6px 0;gap:10px}
+.film #index b{writing-mode:vertical-rl;white-space:nowrap;flex:none;font-size:min(32px,4.1svh);line-height:1;letter-spacing:.1em;margin-bottom:-.1em}
+.film #index i{writing-mode:horizontal-tb}
+.film #index a[aria-current], .film #index.whole a{background:#000;color:#fff!important;font-size:inherit;clip-path:none;border:2px solid #fff}
+.film #index.whole a{transform:none}
+.film #verse{display:flex;align-items:center;gap:6vw;margin:20svh 0}
+.film .verse{flex:none;writing-mode:vertical-rl;white-space:nowrap;font:900 min(17svh,8.6vw)/1 "Film Poster","Songti TC",serif;text-shadow:0 0 .2em #ffffff40;text-wrap:nowrap}
+.film .verse span{display:block;margin:0 .11em}
+.film #verse>div p{font:60 clamp(24px,2.5vw,44px)/1.2 "Film Sprat",Georgia,serif;font-stretch:120%;margin-bottom:.55em}
+.film #verse>div .gloss{margin-top:1.6em;font:var(--type)}
+@media(max-width:600px) {
+  .film #index a{padding:4px 0;gap:6px}.film #index b{font-size:min(23px,2.6svh)}.film #index i{writing-mode:vertical-rl;font-size:min(12px,1.8svh)}
+  .film #index a[aria-current]{font-size:inherit;transform:translateX(-3px)}
+  .film #verse{display:block;margin:14svh 0}.film .verse{font-size:min(15svh,(100vw - var(--side) - 14vw)/4.9)}.film #verse>div{margin-top:7svh}
+}
+@media(max-width:900px) and (min-width:601px) {.film #verse{display:block}.film #verse>div{margin-top:7svh}}
+/* A phone on its side has room for the phrases alone */
+@media(max-height:520px) {.film #index a{padding:2px 0}.film #index b{font-size:3.7svh}.film #index i{display:none}}

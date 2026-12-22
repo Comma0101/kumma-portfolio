@@ -354,9 +354,13 @@ export function runFilm(root: HTMLElement | null): (() => void) | undefined {
       const v = Math.round((still ? .5 : .5 - .5 * Math.cos(now / 9000 * Math.PI * 2)) * 60);
       $("aw").style.fontWeight = 20 + v * 1.3; $("aw").style.fontStretch = 105 + v * .35 + "%";
     }
+    // The verse comes down the screen a phrase at a time, right to left.
+    { const b = $("verse").firstElementChild.getBoundingClientRect(), q = still ? 1 : span(b.top, H * .85, H * .22);
+      if (b.top < H * 1.2 && b.bottom > -H) lines.forEach((e, k) => { const x = clamp(q * 4 - k); e.style.clipPath = x === 1 ? "" : `inset(-20px -60px ${(1 - x) * 100}% -60px)`; said[k].style.opacity = ease(clamp(x * 2 - 1)); }); }
     for (const { host, mark } of flow) { const b = host.getBoundingClientRect(); if (b.bottom > -H && b.top < H * 1.5) glide(mark, span(b.top, H * .95, H * .62), dt); }
   }
 
+  const lines = [...$("verse").firstElementChild.children], said = [...$("verse").lastElementChild.children];
   let last = performance.now();
   function frame(now) {
     if (signal.aborted) return;
@@ -374,12 +378,16 @@ export function runFilm(root: HTMLElement | null): (() => void) | undefined {
     menu();
     requestAnimationFrame(frame);
   }
-  // The index shows the chapter being read.
+  // The index is one verse in four phrases; it shows the phrase being lived.
+  // When the whole verse stands at the end, all four light together.
+  const phrase = [0, 1, 1, 2, 2, 2, 3, 3];
   const cells = [...document.querySelectorAll("#index a")], parts = ["zhi", "xing", "xiu", "stop", "juew"].map($);
-  let here = -1;
+  let here = -1, all = false;
   function menu() {
     const k = parts.filter((e) => e.getBoundingClientRect().top < H * .5).length;
-    const now = k ? 2 + k : u > 8.8 ? 2 : u > 4.4 ? 1 : 0;
+    const now = phrase[k ? 2 + k : u > 8.8 ? 2 : u > 4.4 ? 1 : 0];
+    const v = $("verse").getBoundingClientRect(), whole = v.top < H * .55 && v.bottom > H * .3;
+    if (whole !== all) { $("index").classList.toggle("whole", whole); all = whole; }
     if (now !== here) { cells.forEach((c, i) => (i === now ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current"))); here = now; }
   }
   let was = 0;

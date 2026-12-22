@@ -18,6 +18,15 @@ test("every film title is in the poster font", () => {
   assert.deepEqual([...titles.join("")].filter((c) => !covered.has(c)), []);
 });
 
+test("the sidebar reads down as one verse, and the ending says the same verse", () => {
+  const phrases = [...words.matchAll(/<b lang="zh-Hans">(.{4})<\/b><i>/g)].map((m) => m[1]);
+  assert.deepEqual(phrases, ["以觉成我", "以我行爱", "以身历情", "守静观复"]);
+  assert.match(words, /以覺成我<\/span><span>以我行愛<\/span><span>以身歷情<\/span><span>守靜觀復/);
+  const marks = new Set(at("fonts/NotoSerifSC-marks.txt").trim()), titles = new Set(at("fonts/NotoSerifHK-titles.txt").trim());
+  assert.deepEqual([...phrases.join("")].filter((c) => !marks.has(c)), []);
+  assert.deepEqual([..."以覺成我以我行愛以身歷情守靜觀復"].filter((c) => !titles.has(c)), []);
+});
+
 test("the homepage's styles stay on the homepage", () => {
   const rules = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face\{[^}]*\}|@keyframes[^{]*\{(?:[^{}]*\{[^}]*\})*\}|@media[^{]*\{/g, "");
   const loose = [...rules.matchAll(/(?:^|[}\n])\s*([^{}@]+)\{/g)].flatMap((m) => m[1].split(/,(?![^(]*\))/)).map((s) => s.trim()).filter((s) => s && !s.includes(".film"));

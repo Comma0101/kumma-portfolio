@@ -24,7 +24,13 @@ export default function Film() {
       </noscript>
       <header id="bar"><a href="#name">Kumma Wu</a><nav aria-label="Main"><a href="/work/">Work</a><a href="/notes/">Writing</a><a href="mailto:dev@kumma.me">Email</a></nav></header>
       <div id="wearing" aria-hidden="true"></div>
-      <nav id="index" aria-label="Chapters"><a href="#agency"><b lang="zh-Hans">省</b>{" "}<i>Examine</i></a><a href="#love"><b lang="zh-Hans">爱</b>{" "}<i>Love</i></a><a href="#name"><b lang="zh-Hans">我</b>{" "}<i>Self</i></a><a href="#catch-up"><b lang="zh-Hans">知</b>{" "}<i>Know</i></a><a href="#steps"><b lang="zh-Hans">行</b>{" "}<i>Walk</i></a><a href="#practice"><b lang="zh-Hans">修</b>{" "}<i>Practice</i></a><a href="#rules"><b lang="zh-Hans">止</b>{" "}<i>Stop</i></a><a href="#reason"><b lang="zh-Hans">觉</b>{" "}<i>Aware</i></a></nav>
+      {/* The verse the page follows, read down the edge: 以觉成我 以我行爱 以身历情 守静观复. */}
+      <nav id="index" aria-label="Chapters">
+        <a href="#agency" aria-label="Become: through awareness, become a self"><b lang="zh-Hans">以觉成我</b><i>Become</i></a>
+        <a href="#love" aria-label="Love: through the self, live love"><b lang="zh-Hans">以我行爱</b><i>Love</i></a>
+        <a href="#catch-up" aria-label="Feel: through the body, live what is felt"><b lang="zh-Hans">以身历情</b><i>Feel</i></a>
+        <a href="#rules" aria-label="Return: keep still, and watch the return"><b lang="zh-Hans">守静观复</b><i>Return</i></a>
+      </nav>
       <div id="top">
       <span id="name"></span><span className="at" id="agency" style={{ top: "200svh" }}></span><span className="at" id="love" style={{ top: "565svh" }}></span>
       <div className="stage" id="stage">
@@ -137,6 +143,14 @@ export default function Film() {
         <div className="say"><p>I keep asking what it means to live from that awareness.</p></div>
         {/* Old links to the ending (#dao) still land here. */}
         <span id="dao"></span><div id="again"><p>I want to meet the world<br /><em>with love.</em></p><span className="brush" data-char="爱"></span></div>
+        {/* The sidebar was a sentence all along. */}
+        <div id="verse">
+          <p className="verse" lang="zh-Hant"><span>以覺成我</span><span>以我行愛</span><span>以身歷情</span><span>守靜觀復</span></p>
+          <div>
+            <p>Through awareness, become a self.</p><p>Through the self, live love.</p><p>Through the body, live what is felt.</p><p>Keep still, and watch the return.</p>
+            <p className="gloss">Stillness and return, after Laozi, chapter 16</p>
+          </div>
+        </div>
         <div className="say"><p>If something here stays with you, I’d like to hear it.</p></div>
         <a className="big" id="write" href="mailto:dev@kumma.me">Write to me</a>
         <ul id="ways"><li><a href="/notes/">Writing</a></li><li><a href="/work/">Work</a></li><li><a href="https://x.com/Comma_9fie" rel="me">Follow</a></li></ul>
