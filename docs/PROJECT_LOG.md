@@ -250,3 +250,11 @@ The owner found Work's colours off beside the new homepage, then asked for all t
 **Verification.** 267 tests, typecheck, build and `audit:export` (62 pages, 0 broken links). A browser scan of the computed colours on all 62 pages found nothing but black, grey and white, locally and on kumma.me; text contrast is at least 4.5:1 on the ten pages measured.
 
 **Release.** Merge `f120e79`, [Pages run 51152592584](https://github.com/Comma0101/kumma-portfolio/actions/runs/51152592584) succeeded. Rollback: `git revert -m 1 f120e79` and push; the film homepage stays. Physical iPhone and Safari remain unverified.
+
+## 2026-12-22 — The sidebar as one verse
+
+The owner found that the eight sidebar characters did not read as a sentence and wanted the feeling of the 道德经. After several drafts they chose 以觉成我 · 以我行爱 · 以身历情 · 守静观复. The sidebar is now those four phrases over the same eight scenes, and the whole verse stands once before the invitation, with English lines and a credit to Laozi, chapter 16. The owner saw a local preview and asked for it to go live.
+
+**Verification.** 268 tests, typecheck, build and `audit:export` (62 pages, 698 internal links, 0 broken). In Chromium, locally and on kumma.me at 1440, 820, 390 and 320 px and on a phone held sideways: each phrase is one column, all four links land, no sideways scroll, no page errors; the nine old chapter links, keyboard order and leaving and returning still work.
+
+**Release.** Merge `8940fb2`, [Pages run 51164221258](https://github.com/Comma0101/kumma-portfolio/actions/runs/51164221258) succeeded. Rollback: `git revert -m 1 8940fb2` and push. Physical iPhone and Safari remain unverified.
