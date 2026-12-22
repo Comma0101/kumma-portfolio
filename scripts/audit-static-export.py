@@ -79,7 +79,9 @@ assert len(home.ld) == 1 and home.ld[0]["@graph"][0]["@type"] == "Person"
 assert home.ld[0]["@graph"][0]["knowsAbout"][:2] == ["Consciousness", "Self-awareness"]
 assert all(href in home.links for href in ("/work/", "/notes/", "mailto:dev@kumma.me"))
 assert len(home.ids.intersection({"name", "agency", "catch-up", "steps", "practice", "rules", "reason", "dao"})) == 8
-assert home.contributions == {"reflection": "authored", "ending": "authored"}
+assert {"love", "face", "write"} <= home.ids
+# The minifier once reset this stop to 0 and greyed the whole homepage.
+assert any("transparent 72%" in f.read_text(encoding="utf-8") for f in (root / "_next/static/css").glob("*.css"))
 assert "/og/face.png" in home.images
 face = (root / "og/face.png").read_bytes()
 assert face[:8] == b"\x89PNG\r\n\x1a\n"

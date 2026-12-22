@@ -256,8 +256,8 @@ describe("homepage terrain and reduced motion", () => {
     assert.doesNotMatch(layout, /import\s+ThreeScene\b/);
     assert.doesNotMatch(layout, /<ThreeScene\b/);
     assert.doesNotMatch(homepage, /<ThreeScene\b/);
-    assert.match(homepage, /import\s+Front\s+from\s+["']@\/components\/personal\/Front["']/);
-    assert.match(homepage, /<Front\s*\/>/);
+    assert.match(homepage, /import\s+Film\s+from\s+["']@\/components\/personal\/Film["']/);
+    assert.match(homepage, /<Film\s*\/>/);
   });
 
   it("mounts the homepage terrain without route state", () => {

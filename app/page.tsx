@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Front from "@/components/personal/Front";
+import Film from "@/components/personal/Film";
 import { JsonLd, homeLd } from "@/components/seo/JsonLd";
 
 const description =
@@ -31,7 +31,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeLd} />
-      <Front />
+      <Film />
     </>
   );
 }

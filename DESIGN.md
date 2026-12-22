@@ -21,6 +21,9 @@ typography:
 
 # Design System: Kumma
 
+
+> **Homepage since 2026-12-22: film and paper.** Black, grey and white only; see HANDOFF.md "Film and paper homepage". The rules below describe the earlier homepage and still govern the inner pages.
+
 ## Overview
 
 The primary replacement site is the rich eight-chapter experience at `/`: paper, ink, and one red line developed through expressive variable type, Chinese typography, brushwork, and a personal narrative. The user chose its richness over the compact experiment. The release preserves this visual grammar while refining its wording around consciousness, self-awareness, embodied understanding, and the limits of interpretation.
