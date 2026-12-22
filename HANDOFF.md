@@ -16,13 +16,13 @@ Last updated 2026-12-22. Read this first, then PRODUCT.md and DESIGN.md. The [pr
 
 ## Film and paper homepage
 
-The owner approved this on 2026-12-22 and asked for it to go live. It replaces the homepage only; Work, Writing, Studies and the essays keep the earlier look. See the project log for release evidence.
+Live since 2026-12-22: merge `34946dd`, [Pages run 51139262334](https://github.com/Comma0101/kumma-portfolio/actions/runs/51139262334). It replaces the homepage only; Work, Writing, Studies and the essays keep the earlier look. See the project log for release evidence.
 
 - **Idea.** Film is the world: haze in halftone dots, moving grain, glow, black bars. Paper is what someone stuck on it: labels, links, the pasted-up quotation, the index. One vertical title per chapter in Traditional (反省 以愛相見 我是誰 知易行難 進三退二 修行 知止 覺知); brush marks and index stay Simplified.
 - **Files.** `Film.tsx` holds every word and is rendered once. `filmRun.ts` is a direct port of the approved prototype's script (`@ts-nocheck`): it sets type and draws in that still document, and returns its own clean-up. `film.css` keeps every rule under `.film` so nothing reaches the inner pages. `film.test.ts` guards those facts and the chapter IDs.
 - **Order.** 省 爱 我 知 行 修, the quotation, 止 觉, then love again before "Write to me". All earlier links (`#name` … `#love`, `#dao`) still land.
 - **Watch.** The CSS minifier misreads `radial-gradient(75% 75%, transparent 72%, …)` and zeroes the stop; write `ellipse … at center`. `audit:export` checks it.
-- **Rollback.** Revert the release merge (`git revert -m 1 <merge>`, named in the project log) and push. `Front.tsx` and its chapters are kept, unused, for that reason.
+- **Rollback.** Revert the release merge (`git revert -m 1 34946dd`) and push. `Front.tsx` and its chapters are kept, unused, for that reason.
 - **Open.** One real moment and photographs (training, trading screen, a marked-up book) are to come from the owner; do not invent them. The bridge line around the quotation is draft wording the owner may edit. The share image and inner pages still use cream and red. Physical iPhone, Safari and real smoothness are unverified.
 
 ## Brush chapters and 澄 Clearing (previous homepage; its colours still serve the inner pages)

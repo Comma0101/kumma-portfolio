@@ -226,3 +226,19 @@ The owner's complaint after the brush-chapter release: the calligraphy felt off 
 **Release.** Merge `a62a06374b297e9ba120265e0fbaadcf41a31c09`. [Pages run 51110574748](https://github.com/Comma0101/kumma-portfolio/actions/runs/51110574748) succeeded. The public domain returned 200 for the home page, Notes, Work and Studies, and serves all eight written marks with their pinyin captions. Chromium against kumma.me with the cache disabled showed 修 and 爱 idle until wholly in view, then written; 爱's caption fading in once written; and the reader's line at the foot of 爱's row.
 
 Physical iPhone and Safari remain unverified.
+
+## 2026-12-22 — A reader who stops partway
+
+`e060428` (live before the release below, [Pages run 51120085749](https://github.com/Comma0101/kumma-portfolio/actions/runs/51120085749)): a character is never left blank when the reader pauses mid-scene.
+
+## 2026-12-22 — The homepage as film and paper released
+
+The owner moved away from the red line and cream paper: first a request for black, grey, white and "from 90's but chinese", then a rejection of Windows-style chrome, then Hong Kong film and photocopied zine combined from four art directions. An art review and a content review followed; their agreed changes were built, and the owner approved the result and asked for it to go live.
+
+**What changed.** The homepage only. Order 省 爱 我 知 行 修, the quotation, 止 觉, love again before the invitation; a vertical Traditional title for each chapter; English names in the index; characters written by scrolling; the "Habit and other people's expectations" sentence kept from the previous site. HANDOFF.md "Film and paper homepage" describes the files.
+
+**Local verification.** 266 tests, typecheck, lint with the known legacy warnings plus two for plain images, build, and `audit:export` (62 pages, 702 internal links, 0 broken). Porting found and fixed: a crash when arriving directly at `/#love`; a minifier fault that greyed the page; 15 px of sideways scroll at 320 px; an overlapping no-JavaScript view.
+
+**Release.** Merge `34946dd`, [Pages run 51139262334](https://github.com/Comma0101/kumma-portfolio/actions/runs/51139262334) succeeded. Chromium against kumma.me: home, Work, Notes, an essay, Map Art and Studies return 200; all nine earlier chapter links land; the index works at 320, 390 and 1440 px without sideways scroll; zero page errors; the inner pages keep their own look after moving to and from the homepage. Rollback: `git revert -m 1 34946dd` and push.
+
+**Known.** In one unbroken scroll on desktop, 修 finishes when its upper part has left the screen. Physical iPhone, Safari and real smoothness remain unverified.
