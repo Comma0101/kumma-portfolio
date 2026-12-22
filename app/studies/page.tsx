@@ -7,14 +7,14 @@ import front from "@/components/personal/Front.module.css";
 import styles from "@/components/personal/Pages.module.css";
 
 const description =
-  "Browser-rendered artwork from kumma.me: bamboo in vermilion, an open circle, 道 in stroke order, and a face traced as one spiral.";
+  "Browser-rendered artwork from kumma.me: bamboo in white, an open circle, 道 in stroke order, and a face traced as one spiral.";
 
 export const metadata: Metadata = {
   title: "Visual studies",
   description,
   alternates: { canonical: "https://kumma.me/studies" },
-  openGraph: { title: "Visual studies | Kumma", description, url: "https://kumma.me/studies", images: ["/og/portrait.png"] },
-  twitter: { card: "summary_large_image", site: "@Comma_9fie", title: "Visual studies | Kumma", description, images: ["/og/portrait.png"] },
+  openGraph: { title: "Visual studies | Kumma", description, url: "https://kumma.me/studies", images: ["/art/film/share.png"] },
+  twitter: { card: "summary_large_image", site: "@Comma_9fie", title: "Visual studies | Kumma", description, images: ["/art/film/share.png"] },
 };
 
 // The website's visual craft: marks rendered in sequence in the browser.
@@ -30,8 +30,8 @@ export default function StudiesPage() {
       <p className={front.workLede}>Artwork made for this site, rendered in the browser.</p>
       <div className={styles.statement}>
         <p>
-          These visual studies are part of the website’s design: a ballpoint line down the margin, a brush-like
-          circle and bamboo, and a face traced as one spiral.
+          These visual studies grew out of the website’s design: bamboo and a circle as a brush would make them,
+          a character written stroke by stroke, and a face traced as one spiral.
         </p>
         <p>
           Each mark appears in sequence. The linework records its own construction, from the first stroke to

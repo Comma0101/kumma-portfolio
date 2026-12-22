@@ -107,13 +107,13 @@
   color: var(--grey);
 }
 
-/* A section break is the pen touching down once: a short red stroke. */
+/* A section break is the pen touching down once: a short stroke. */
 .noteBody hr {
   width: 3.2rem;
   height: 8px;
   margin: 3em 0;
   border: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.2C14 3.6 30 5.8 58 3.4' fill='none' stroke='%23a3121b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.2C14 3.6 30 5.8 58 3.4' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
 
 .noteBody ul,
@@ -158,7 +158,7 @@
   gap: 0.8rem 2.4rem;
   margin-top: 12svh;
   padding-top: 1.4rem;
-  border-top: 1px solid rgba(20, 20, 20, 0.8);
+  border-top: 1px solid var(--ink-clear);
   font-size: 1.05rem;
 }
 
@@ -278,8 +278,12 @@
 
 /* The face: the homepage's canvas, at plate size. */
 .platePortrait {
+  /* A photocopy taped up: black line on white, so the face stays a face. */
+  --red: #000;
   width: min(100%, 30rem);
   margin: 0;
+  padding: 1rem;
+  background: #f0f0f0;
 }
 
 .platePortrait canvas {
@@ -349,28 +353,28 @@
 /* The dark site's tokens, for ink on paper. (--paper there is the text
    colour; here it is ink.) */
 .paperInk {
-  --canvas: #f1ede3;
-  --background: #f1ede3;
+  --canvas: #0a0a0a;
+  --background: #0a0a0a;
   /* Cards are not filled on paper: their surface is the page. */
-  --surface: #f1ede3;
-  --raised: #f1ede3;
-  --surface-raised: #f1ede3;
+  --surface: #0a0a0a;
+  --raised: #0a0a0a;
+  --surface-raised: #0a0a0a;
   --radius-card: 0;
   --radius-control: 0;
-  --paper: #141414;
-  --foreground: #141414;
-  --steel: #4f4b45;
-  --muted: #4f4b45;
-  --faint: #66625b;
+  --paper: #f0f0f0;
+  --foreground: #f0f0f0;
+  --steel: #a8a8a8;
+  --muted: #a8a8a8;
+  --faint: #969696;
   /* Highlight is ink; red is kept for the pen's own marks (var(--red)). */
-  --signal: #141414;
-  --signal-strong: #141414;
+  --signal: #f0f0f0;
+  --signal-strong: #f0f0f0;
   /* The dark site's accent was decoration; on paper, red is only the pen. */
-  --sand: #4f4b45;
-  --accent: #4f4b45;
-  --accent-strong: #141414;
-  --line: rgba(20, 20, 20, 0.16);
-  --line-strong: rgba(20, 20, 20, 0.32);
+  --sand: #a8a8a8;
+  --accent: #a8a8a8;
+  --accent-strong: #f0f0f0;
+  --line: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.36);
   --font-sans: var(--font-text);
   --font-mono: var(--font-text);
   color: var(--paper);
@@ -515,7 +519,7 @@
   align-items: start;
   max-width: 68rem;
   padding: 9svh 0 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.2C14 3.6 30 5.8 58 3.4' fill='none' stroke='%23a3121b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 3.2rem 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.2C14 3.6 30 5.8 58 3.4' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 3.2rem 8px;
   margin-bottom: 6svh;
 }
 

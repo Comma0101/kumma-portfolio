@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     title: "Work | Kumma",
     description,
     url: "https://kumma.me/work",
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
-  twitter: { card: "summary_large_image", site: "@Comma_9fie", title: "Work | Kumma", description, images: ["/og/portrait.png"] },
+  twitter: { card: "summary_large_image", site: "@Comma_9fie", title: "Work | Kumma", description, images: ["/art/film/share.png"] },
 };
 
 export default function WorkPage() {

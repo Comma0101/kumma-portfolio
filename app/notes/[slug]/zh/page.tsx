@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: note.title,
     description: note.excerpt,
     alternates: { canonical: `${url}/zh`, languages: { en: url, "zh-Hans": `${url}/zh` } },
-    openGraph: { title: `${note.title} | Kumma`, description: note.excerpt, url: `${url}/zh`, type: "article", locale: "zh_CN", images: ["/og/portrait.png"] },
-    twitter: { card: "summary_large_image", site: "@Comma_9fie", title: `${note.title} | Kumma`, description: note.excerpt, images: ["/og/portrait.png"] },
+    openGraph: { title: `${note.title} | Kumma`, description: note.excerpt, url: `${url}/zh`, type: "article", locale: "zh_CN", images: ["/art/film/share.png"] },
+    twitter: { card: "summary_large_image", site: "@Comma_9fie", title: `${note.title} | Kumma`, description: note.excerpt, images: ["/art/film/share.png"] },
   };
 }
 

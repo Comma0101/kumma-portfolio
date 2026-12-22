@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     description,
     url: "https://kumma.me/contact",
     type: "website",
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   twitter: {
     card: "summary_large_image",
     site: "@Comma_9fie",
     title: "Write to me | Kumma",
     description,
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   alternates: { canonical: "https://kumma.me/contact" },
 };

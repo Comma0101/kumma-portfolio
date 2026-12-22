@@ -40,7 +40,10 @@
 
 :global(html):has(.workPage),
 :global(body):has(.workPage) {
-  background: #f1ede3;
+  min-width: 0;
+  background: #0a0a0a;
+  color: #f0f0f0;
+  color-scheme: dark;
 }
 
 /* ---------- 澄 Clearing: each chapter's paper, display ink and resting ink ---------- */
@@ -1320,11 +1323,85 @@
 
 /* ---------- Build (the work) ---------- */
 
-/* The inner pages sit at the Practice step: they are the practice. */
+/* The inner pages are the homepage's film, held still so they can be read:
+   black, grey and white, its grain, and its paper labels for navigation.
+   --red keeps its name (every rule follows it) and is white here. */
 .workPage {
-  --paper: #f1ede3;
-  --ink: #1f1e1b;
+  --paper: #0a0a0a;
+  --ink: #f0f0f0;
+  --ink-thick: #d4d4d4;
+  --grey: #a8a8a8;
+  --ink-light: rgb(255 255 255 / 0.12);
+  --ink-clear: #3c3c3c;
+  --red: #ffffff;
+  --label: "Courier New", Courier, monospace;
   min-height: 100svh;
+  background: linear-gradient(rgb(10 10 10 / 0.95), rgb(10 10 10 / 0.95)), url("/art/film/grain.png"), var(--paper);
+  background-size: auto;
+}
+
+.workPage h1 {
+  text-shadow: 0 0 0.35em rgb(255 255 255 / 0.28);
+}
+
+/* Paper strips, as on the homepage. */
+.workPage .workHead a,
+.workPage .headerBar a {
+  min-height: 0;
+  padding: 0.62em 0.8em;
+  background: linear-gradient(#f0f0f0d9, #f0f0f0d9), #f0f0f0 url("/art/film/wear.png") 40px 90px / 300px;
+  clip-path: polygon(0 6%, 1.5% 0, 99% 3%, 100% 92%, 98% 100%, 1% 96%);
+  color: #000;
+  font: 700 0.95rem/1.2 var(--label);
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-decoration: none;
+  transform: rotate(-1deg);
+}
+
+.workPage .workHead .sectionNav a:nth-child(2n),
+.workPage .headerBar a:nth-child(2n) {
+  transform: rotate(1.3deg);
+}
+
+.workPage .workHead a:hover,
+.workPage .headerBar a:hover,
+.workPage .workHead .sectionNav a[aria-current="page"] {
+  background: #000;
+  box-shadow: inset 0 0 0 2px #f0f0f0;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* A clipped strip can't show an outline: focus is drawn inside it. */
+.workPage .workHead a:focus-visible,
+.workPage .headerBar a:focus-visible {
+  clip-path: none;
+  color: #000;
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.workPage .workHead a[aria-current="page"]:focus-visible {
+  color: #fff;
+}
+
+/* The name at one end and the ways in at the other, on one row, as on the
+   homepage. */
+.workPage .workHead {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.workPage .workHead .sectionNav {
+  gap: 0.5rem;
+  width: auto;
+  margin: 0 0 0 auto;
+}
+
+.workPage .headerBar {
+  gap: 0.6rem;
+  background: #000;
 }
 
 .workHead {
@@ -1424,11 +1501,11 @@
   margin: 10svh 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(20, 20, 20, 0.8);
+  border-top: 1px solid var(--ink-clear);
 }
 
 .workList li {
-  border-bottom: 1px solid rgba(20, 20, 20, 0.8);
+  border-bottom: 1px solid var(--ink-clear);
 }
 
 .workItem {
@@ -1470,7 +1547,7 @@
 
 /* Pointing at a system: the pen underlines its name. */
 .workName {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5.6C38 4.2 74 6.6 110 5.1S170 4.4 199 4.9' fill='none' stroke='%23a3121b' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5.6C38 4.2 74 6.6 110 5.1S170 4.4 199 4.9' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 7px;
   padding-bottom: 8px;
   transition: background-size 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }

@@ -71,7 +71,7 @@
   pointer-events: none;
 }
 
-.impression { position: absolute; mix-blend-mode: multiply; }
+.impression { position: absolute; mix-blend-mode: screen; }
 .city { display: block; width: 100%; height: auto; }
 
 .connections {
@@ -89,7 +89,8 @@
   white-space: nowrap;
 }
 
-.redName { color: var(--red); }
+.placeNames { color: var(--grey); }
+.placeNames > .sharedName { color: var(--ink); }
 .placeNames > [data-anchor="end"] { transform: translateX(-100%); }
 .placeNames > [data-anchor="bottom-end"] { transform: translate(-100%, -100%); }
 
@@ -140,7 +141,7 @@
   gap: 1rem clamp(1.5rem, 3vw, 3rem);
   margin-top: clamp(5rem, 10vw, 10rem);
   padding-top: 2rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--ink-clear);
 }
 
 .making > h2 {

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     description,
     url: "https://kumma.me/view/",
     type: "website",
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   twitter: {
     card: "summary_large_image",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     creator: "@Comma_9fie",
     title: "A change of view | Kumma",
     description,
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   robots: { index: false, follow: true },
 };

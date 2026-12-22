@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     url: "https://kumma.me",
     siteName: "Kumma Wu",
     type: "website",
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kumma Wu",
     description:
       "Kumma Wu explores consciousness, self-awareness, and imagination through writing, software, and visual experiments, seeking to live with love.",
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   ...(process.env.NEXT_PUBLIC_GSC_TOKEN
     ? { verification: { google: process.env.NEXT_PUBLIC_GSC_TOKEN } }

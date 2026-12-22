@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: "Writing",
   description,
   alternates: { canonical: "https://kumma.me/notes" },
-  openGraph: { title: "Writing | Kumma", description, url: "https://kumma.me/notes", images: ["/og/portrait.png"] },
-  twitter: { card: "summary_large_image", site: "@Comma_9fie", title: "Writing | Kumma", description, images: ["/og/portrait.png"] },
+  openGraph: { title: "Writing | Kumma", description, url: "https://kumma.me/notes", images: ["/art/film/share.png"] },
+  twitter: { card: "summary_large_image", site: "@Comma_9fie", title: "Writing | Kumma", description, images: ["/art/film/share.png"] },
 };
 
 export default async function NotesPage() {

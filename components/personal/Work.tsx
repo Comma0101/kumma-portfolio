@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import MapArtPrint from "./MapArtPrint";
 import Shell from "./Shell";
 import styles from "./Work.module.css";
 
@@ -63,15 +63,9 @@ export default function Work() {
             <p>Places we have called home, and the histories that overlap through them.</p>
             <span className={styles.artworkAction}>View the two studies</span>
           </div>
-          <Image
-            className={styles.artworkImage}
-            src="/art/map-art/one-life.webp"
-            width={1200}
-            height={1200}
-            alt="Amsterdam and Los Angeles street drawings overlap in red and black ink."
-            sizes="(max-width: 760px) 100vw, 60vw"
-            priority
-          />
+          <div className={styles.artworkImage}>
+            <MapArtPrint study="one-life" />
+          </div>
         </Link>
       </article>
 

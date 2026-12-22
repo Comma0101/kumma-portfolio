@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     site: "@Comma_9fie",
     title: "Voice Agent Stress Suite — draft | Kumma",
     description,
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   alternates: { canonical: "https://kumma.me/benchmark" },
 };

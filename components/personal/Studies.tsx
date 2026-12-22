@@ -204,8 +204,8 @@ type Study = {
 const studies: Study[] = [
   {
     glyph: "竹",
-    title: "Bamboo, in vermilion",
-    note: "Su Shi, the story goes, once painted bamboo in red ink. Someone asked: is there such a thing as red bamboo? He asked back: is there such a thing as black bamboo? Culm, joints, branches, leaves, in the order they are painted; never the same stalk twice.",
+    title: "Bamboo, in white",
+    note: "Su Shi, the story goes, once painted bamboo in red ink. Someone asked: is there such a thing as red bamboo? He asked back: is there such a thing as black bamboo? Here it is white. Culm, joints, branches, leaves, in the order they are painted; never the same stalk twice.",
     again: "Paint another",
     viewBox: `0 0 ${PLATE.width} ${PLATE.height}`,
     make: bambooMarks,

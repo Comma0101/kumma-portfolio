@@ -95,7 +95,7 @@ export default function MapArtPrint({ study }: { study: MapArtStudy }) {
       </svg>
       <div className={styles.placeNames} aria-hidden="true">
         {artwork.labels.map((label) => (
-          <span key={label.name} data-anchor={label.anchor} className={label.red ? styles.redName : undefined} style={{ left: `${100 * label.x / artwork.width}%`, top: `${100 * label.y / artwork.height}%` }}>
+          <span key={label.name} data-anchor={label.anchor} className={label.shared ? styles.sharedName : undefined} style={{ left: `${100 * label.x / artwork.width}%`, top: `${100 * label.y / artwork.height}%` }}>
             {label.name}
           </span>
         ))}
