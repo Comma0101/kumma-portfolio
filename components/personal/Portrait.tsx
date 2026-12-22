@@ -5,7 +5,6 @@ import { portrait } from "./portrait";
 import { decodeTones, spiralPath, timeline } from "./spiral";
 import styles from "./Front.module.css";
 
-const RED = "#a3121b";
 const DURATION = 2800;
 
 // His face as one red line: the margin's pen sets down on the outer ring
@@ -42,8 +41,9 @@ export default function Portrait({ when = "lifted", className }: { when?: "lifte
       // The offset is in device pixels: the centre of the canvas.
       context.setTransform(ratio, 0, 0, ratio, (size * ratio) / 2, (size * ratio) / 2);
       scale = size / (portrait.radius * 2.04);
-      context.strokeStyle = RED;
-      context.fillStyle = RED;
+      const ink = getComputedStyle(canvas).getPropertyValue("--red").trim() || "#a3121b";
+      context.strokeStyle = ink;
+      context.fillStyle = ink;
       context.lineCap = "butt";
     };
     // Thickness is the tone: a hairline in the light, almost meeting the

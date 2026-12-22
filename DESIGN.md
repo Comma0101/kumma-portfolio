@@ -22,7 +22,7 @@ typography:
 # Design System: Kumma
 
 
-> **Homepage since 2026-12-22: film and paper.** Black, grey and white only; see HANDOFF.md "Film and paper homepage". The rules below describe the earlier homepage and still govern the inner pages.
+> **Homepage since 2026-12-22: film and paper.** Black, grey and white only; see HANDOFF.md "Film and paper homepage". The inner pages share its palette (HANDOFF.md "Inner pages on film"). The rules below describe the earlier homepage; their colours are superseded.
 
 ## Overview
 

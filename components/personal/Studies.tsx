@@ -240,7 +240,7 @@ function Plate({ study, index }: { study: Study; index: number }) {
   // The first take is the same on server and client; later ones are new.
   const marks = useMemo(() => study.make?.(take === 0 ? 7 + index : Math.floor(Math.random() * 1e6)) ?? [], [study, take, index]);
   return (
-    <figure className={styles.plate} data-side={index % 2 ? "right" : "left"}>
+    <figure className={styles.plate} data-side={index % 2 ? "right" : "left"} data-vermilion={study.glyph === "竹" ? "" : undefined}>
       <div className={styles.plateArt}>
         {study.portrait ? (
           <Portrait key={take} when="visible" className={styles.platePortrait} />

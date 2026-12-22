@@ -62,7 +62,7 @@ export const PageTransitionProvider = ({
     }
 
     // Between paper pages the old dark wipe never runs: the new page is
-    // revealed by a sheet of paper lifting off it, its edge a red line.
+    // revealed by a black sheet lifting off it, its edge a white line.
     const sheet = sheetRef.current;
     if (isPaperRoute(pathname)) {
       if (overlayRef.current) {
@@ -136,8 +136,8 @@ export const PageTransitionProvider = ({
           position: "fixed",
           inset: 0,
           height: "100dvh",
-          background: "#f2efe8",
-          borderBottom: "2px solid #a3121b",
+          background: "#000",
+          borderBottom: "2px solid #f0f0f0",
           zIndex: 100,
           pointerEvents: "none",
           visibility: "hidden",

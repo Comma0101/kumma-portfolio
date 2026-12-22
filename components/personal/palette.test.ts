@@ -81,7 +81,19 @@ test("the ensō at 觉 is drawn hollow: the circle's form without the ink of the
   assert.match(ring, /stroke:\s*currentColor/);
 });
 
-test("the inner pages sit at the Practice step: they are the practice", () => {
-  assert.equal(tone(chapter("practice"), "--paper"), "#f1ede3");
-  assert.equal(tone(block(css, ".workPage"), "--paper"), "#f1ede3");
+test("the inner pages are film like the homepage: black, grey and white, and they read", () => {
+  const page = block(css, ".workPage");
+  const paper = tone(page, "--paper")!;
+  for (const name of ["--paper", "--ink", "--ink-thick", "--grey", "--ink-clear", "--red"]) {
+    const hex = tone(page, name)!;
+    assert.match(hex, /^#([0-9a-f]{2})\1\1$/, `${name} is a grey`);
+  }
+  assert.ok(contrast(tone(page, "--ink-thick")!, paper) >= 9, "essays");
+  assert.ok(contrast(tone(page, "--grey")!, paper) >= 7, "secondary copy");
+});
+
+test("no cream or red is left in the inner pages' own styles", () => {
+  for (const file of ["Pages.module.css", "Work.module.css", "MapArt.module.css", "WritingIndex.module.css"]) {
+    assert.doesNotMatch(read(file), /a3121b|f1ede3|rgba\(20, 20, 20/, file);
+  }
 });
