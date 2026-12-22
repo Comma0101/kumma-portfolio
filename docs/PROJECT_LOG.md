@@ -242,3 +242,11 @@ The owner moved away from the red line and cream paper: first a request for blac
 **Release.** Merge `34946dd`, [Pages run 51139262334](https://github.com/Comma0101/kumma-portfolio/actions/runs/51139262334) succeeded. Chromium against kumma.me: home, Work, Notes, an essay, Map Art and Studies return 200; all nine earlier chapter links land; the index works at 320, 390 and 1440 px without sideways scroll; zero page errors; the inner pages keep their own look after moving to and from the homepage. Rollback: `git revert -m 1 34946dd` and push.
 
 **Known.** In one unbroken scroll on desktop, 修 finishes when its upper part has left the screen. Physical iPhone, Safari and real smoothness remain unverified.
+
+## 2026-12-22 — The whole site in black, grey and white
+
+The owner found Work's colours off beside the new homepage, then asked for all the old colour to go. Work, Map Art, Writing, the essays, Studies, Contact, the case studies, `/view` and the 404 now share the homepage's film palette and paper-strip navigation. Map Art's drawings and prints were regenerated from the same street data in white and grey. "Bamboo, in vermilion" became "Bamboo, in white", with one sentence added to its note. A new share card shows the homepage's 我是誰 scene; the tab icon kept its droplet and lost its blue. Two older layout faults were fixed: sections without a side margin on narrow screens, and sideways scroll at 320 px.
+
+**Verification.** 267 tests, typecheck, build and `audit:export` (62 pages, 0 broken links). A browser scan of the computed colours on all 62 pages found nothing but black, grey and white, locally and on kumma.me; text contrast is at least 4.5:1 on the ten pages measured.
+
+**Release.** Merge `f120e79`, [Pages run 51152592584](https://github.com/Comma0101/kumma-portfolio/actions/runs/51152592584) succeeded. Rollback: `git revert -m 1 f120e79` and push; the film homepage stays. Physical iPhone and Safari remain unverified.

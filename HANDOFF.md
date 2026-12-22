@@ -27,6 +27,8 @@ Live since 2026-12-22: merge `34946dd`, [Pages run 51139262334](https://github.c
 
 ## Inner pages on film
 
+Live since 2026-12-22: merge `f120e79`, [Pages run 51152592584](https://github.com/Comma0101/kumma-portfolio/actions/runs/51152592584).
+
 Work, Map Art, Writing, the essays, Studies, Contact, the case studies and the 404 use the homepage's black, grey and white, held still for reading. The palette is `.workPage` in `Front.module.css` plus `.paperInk` in `Pages.module.css` (older pages' tokens); `--red` keeps its name and is white there. Navigation is the homepage's paper strips. Map Art's drawings and prints are generated in white and grey (`scripts/generate-map-art.mjs`). The share card is `public/art/film/share.png`, a picture of `scripts/source/share-card.html`; `generate-og.mjs` also copies it to the old `/og/portrait.png` address. `palette.test.ts` keeps the greys grey. Unused earlier homepage chapters keep their colours for rollback only.
 
 ## Brush chapters and 澄 Clearing (previous homepage)
