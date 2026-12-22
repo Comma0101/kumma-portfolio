@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { stepJumps } from "./pen";
-import { nearlyWhole } from "./perform";
+import { readyToWrite } from "./perform";
+import { onRest } from "./rest";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
 import WrittenMark from "./WrittenMark";
@@ -37,23 +38,26 @@ export default function Steps() {
         tl.to(line, { x: at * step, duration: 0.1, ease: "power4.out" });
         tl.to({}, { duration: 0.4 });
       }
-      // A footfall's part is written once the character is nearly whole on
-      // screen, like every character (it stands above the sentence, so the
-      // first steps can come before it has risen; their parts follow).
+      // A footfall's part is written once the character is ready, like every
+      // character (it stands above the sentence, so the first steps can come
+      // before it has risen; their parts follow). A reader who rests before
+      // the walk begins still meets its first part, never a blank.
       const glyph = root.querySelector("[data-written-mark] svg");
-      const inView = () => {
+      const inView = (rested: boolean) => {
         if (!glyph) return true;
         const box = glyph.getBoundingClientRect();
         if (box.bottom <= 0) return true;
-        return nearlyWhole(box.top, box.bottom, window.innerHeight);
+        return readyToWrite({ top: box.top, bottom: box.bottom, viewport: window.innerHeight, rested });
       };
       const footfalls = jumps.length - 1;
       let written = 0;
-      tl.eventCallback("onUpdate", () => {
-        const reached = footfallsReached(tl.progress(), jumps);
-        if (written >= reached || !inView()) return;
+      const follow = (rested = false) => {
+        const reached = Math.max(rested ? 1 : 0, footfallsReached(tl.progress(), jumps));
+        if (written >= reached || !inView(rested)) return;
         for (; written < reached; written += 1) walk.current?.write(written / footfalls, (written + 1) / footfalls, 0.3);
-      });
+      };
+      tl.eventCallback("onUpdate", () => follow());
+      return onRest(() => follow(true));
     },
     { start: "top 55%", end: "bottom 75%", scrub: 0.3 },
   );

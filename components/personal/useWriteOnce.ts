@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 import { finishBrush, markAction, perform, queueWrite, show, writeDecision, type WriteState } from "./perform";
+import { onRest } from "./rest";
 import { PASSED_MARGIN } from "./useBeat";
 
 export type WriteHandle = { write(from?: number, to?: number, duration?: number): void };
@@ -165,8 +166,8 @@ export function useWriteOnce(
       else window.removeEventListener("scroll", onScroll);
     };
 
-    const decide = () => {
-      const action = markAction({ decision: writeDecision({ ...geometry(), state }), trigger, armed });
+    const decide = (rested = false) => {
+      const action = markAction({ decision: writeDecision({ ...geometry(), state, rested }), trigger, armed });
       if (action === "show") written();
       else if (action === "finish") {
         if (playing) playing.finish();
@@ -191,6 +192,8 @@ export function useWriteOnce(
       { rootMargin: PASSED_MARGIN },
     );
     passed.observe(root);
+    // The reader stops with it only partly in view: no blank is left.
+    const unrest = onRest(() => decide(true));
 
     const onReduce = () => {
       if (reduce.matches) written();
@@ -200,6 +203,7 @@ export function useWriteOnce(
     return () => {
       observer.disconnect();
       passed.disconnect();
+      unrest();
       watchScroll(false);
       cancelAnimationFrame(frame);
       reduce.removeEventListener("change", onReduce);

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { markAction, nearlyWhole, queueWrite, writeDecision } from "./perform";
+import { markAction, nearlyWhole, queueWrite, readyToWrite, writeDecision } from "./perform";
 
 const at = (s: Partial<Parameters<typeof writeDecision>[0]>) =>
   writeDecision({ ratio: 0, top: 0, bottom: 0, viewport: 900, state: "idle", ...s });
@@ -97,4 +97,22 @@ test("a character its chapter asks for is written once it is in view, never off 
   assert.equal(markAction({ decision: "show", trigger: "manual", armed: true }), "show");
   assert.equal(markAction({ decision: "finish", trigger: "sight", armed: false }), "finish");
   assert.equal(markAction({ decision: "wait", trigger: "manual", armed: true }), "none");
+});
+
+test("a reader who rests with a good part of a character in view is never left with a blank", () => {
+  // 64% in view, as 行 stood on a 900px screen.
+  const partly = { top: 611, bottom: 1061, viewport: 900 };
+  assert.equal(readyToWrite({ ...partly, rested: false }), false);
+  assert.equal(readyToWrite({ ...partly, rested: true }), true);
+  // Only its top edge showing: it waits to be met.
+  assert.equal(readyToWrite({ top: 800, bottom: 1250, viewport: 900, rested: true }), false);
+  // Small and whole, but low on the screen.
+  assert.equal(readyToWrite({ top: 700, bottom: 800, viewport: 900, rested: true }), true);
+  assert.equal(at({ ...partly, ratio: 0.64, rested: true }), "write");
+});
+
+test("a character leaving over the top will never be more whole, so it is written at once", () => {
+  assert.equal(readyToWrite({ top: -199, bottom: 251, viewport: 900, rested: false }), true);
+  assert.equal(readyToWrite({ top: -440, bottom: 10, viewport: 900, rested: false }), false);
+  assert.equal(at({ top: -199, bottom: 251, ratio: 0.56 }), "write");
 });

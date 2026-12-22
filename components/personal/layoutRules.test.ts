@@ -95,11 +95,11 @@ test("the beats do not load the brush's glyph data (other pages use them)", () =
   assert.doesNotMatch(read("brushMask.ts"), /brushGlyphs|brushStrokes/);
 });
 
-test("行's footfalls wait for the same sight as every character: nearly whole on screen", () => {
+test("行's footfalls use the same readiness as every character, and are asked again when the reader rests", () => {
   const steps = read("Steps.tsx");
-  assert.match(steps, /import \{[^}]*\bnearlyWhole\b[^}]*\} from "\.\/perform"/);
-  assert.match(steps, /nearlyWhole\(box\.top, box\.bottom, window\.innerHeight\)/);
-  assert.doesNotMatch(steps, />= 0\.6;/);
+  assert.match(steps, /readyToWrite\(\{ top: box\.top, bottom: box\.bottom, viewport: window\.innerHeight, rested \}\)/);
+  assert.match(steps, /onRest\(\(\) => follow\(true\)\)/);
+  assert.match(read("useWriteOnce.ts"), /onRest\(\(\) => decide\(true\)\)/);
 });
 
 test("on the ending, the reader's line rests at the foot of 爱's row and well short of it, so the two never read as one word", () => {

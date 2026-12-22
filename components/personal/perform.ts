@@ -23,8 +23,21 @@ export function nearlyWhole(top: number, bottom: number, viewport: number): bool
   return seen >= SIGHT * Math.min(height, viewport);
 }
 
-// A character is written once, on sight: when it is nearly whole on screen
-// and its top is above three quarters of the screen. One the reader has
+// Ready to be written: nearly whole, its top above three quarters of the
+// screen. Two readers would otherwise be left with a blank: one who rests
+// with a good part of it in view, and one it is leaving over the top (it will
+// never be more whole than now).
+const PART = 0.4;
+
+export function readyToWrite(s: { top: number; bottom: number; viewport: number; rested?: boolean }): boolean {
+  if (nearlyWhole(s.top, s.bottom, s.viewport) && s.top < 0.75 * s.viewport) return true;
+  const height = s.bottom - s.top;
+  const seen = Math.max(0, Math.min(s.bottom, s.viewport) - Math.max(s.top, 0));
+  const part = height > 0 && seen >= PART * Math.min(height, s.viewport);
+  return part && (s.top < 0 || !!s.rested);
+}
+
+// A character is written once, on sight, when it is ready. One the reader has
 // already passed is shown written; one that leaves the screen while it is
 // being written finishes at once; a written one never re-arms.
 export function writeDecision(s: {
@@ -33,11 +46,12 @@ export function writeDecision(s: {
   bottom: number;
   viewport: number;
   state: WriteState;
+  rested?: boolean;
 }): "write" | "finish" | "show" | "wait" {
   if (s.state === "written") return "wait";
   if (s.state === "writing") return s.ratio === 0 ? "finish" : "wait";
   if (s.bottom <= 0) return "show";
-  if (nearlyWhole(s.top, s.bottom, s.viewport) && s.top < 0.75 * s.viewport) return "write";
+  if (readyToWrite(s)) return "write";
   return "wait";
 }
 
