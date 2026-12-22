@@ -24,11 +24,15 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "components" / "personal" / "fonts"
 
-# Basic Latin, Latin-1, the macrons in Kumārajīva, and the punctuation set.
+# Basic Latin, Latin-1, the macrons in Kumārajīva, the pinyin tone marks in
+# the chapter glosses (chapters.ts; set in capitals, so both cases), and the
+# punctuation set.
 TEXT = (
     "".join(chr(c) for c in range(0x20, 0x7F))
     + "".join(chr(c) for c in range(0xA0, 0x100))
-    + "āīūĀĪŪ‘’“”—–…→↗·•©"
+    + "āīūĀĪŪ"
+    + "ǎǐǒǔǍǏǑǓ"
+    + "‘’“”—–…→↗·•©"
     # The Greek on Study (texts.ts), with its accents.
     + "".join(sorted({c for c in (ROOT / "components" / "personal" / "texts.ts").read_text(encoding="utf-8") if "\u0370" <= c <= "\u03ff" or "\u1f00" <= c <= "\u1fff"}))
 )

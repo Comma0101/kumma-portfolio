@@ -4,16 +4,22 @@ import { useRef } from "react";
 import { bisect, between } from "./registration";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
-import ChapterTurn from "./ChapterTurn";
+import WrittenMark from "./WrittenMark";
 import ThenNow from "./ThenNow";
+import type { WriteHandle } from "./useWriteOnce";
+import { fillOfWeight, forward } from "./writing";
 import styles from "./Front.module.css";
 
 const lines = ["The body", "catches up."];
 
 // The sentence is understood before it is lived: its outline is already
-// there; the ink grows into it as the reader keeps going.
+// there; the ink grows into it as the reader keeps going. So with the
+// chapter's character: as the hold begins it is written as an outline
+// (understanding arrives first), and its ink fills as the line's does (the
+// body catches up), only ever forward.
 export default function CatchUp() {
   const ref = useRef<HTMLElement>(null);
+  const understanding = useRef<WriteHandle>(null);
   useScrub(
     ref,
     (root, tl) => {
@@ -126,9 +132,35 @@ export default function CatchUp() {
       // while the ink arrives, so the two are never seen out of register.
       tl.fromTo(outline, { opacity: 1 }, { opacity: 0.18, ease: "power2.out", immediateRender: false }, 0);
 
+      const mark = root.querySelector<HTMLElement>("[data-written-mark]");
+      let begun = false;
+      let filled = 0;
+      tl.eventCallback("onUpdate", () => {
+        if (!mark) return;
+        const progress = tl.progress();
+        if (!begun) {
+          if (progress <= 0) return;
+          begun = true;
+          // Already written (the reader arrived below it): it stays filled.
+          if (mark.hasAttribute("data-written")) {
+            filled = 1;
+            return;
+          }
+          mark.style.setProperty("--fill", "0");
+          understanding.current?.write();
+        }
+        // As the type fills (its weight), not as the scroll runs.
+        const next = forward(filled, fillOfWeight(state.weight));
+        if (next === filled) return;
+        filled = next;
+        mark.style.setProperty("--fill", next.toFixed(3));
+      });
+
       return () => {
         disposed = true;
         observer.disconnect();
+        // Reduced motion switched on mid-hold: the character simply filled.
+        mark?.style.removeProperty("--fill");
         window.cancelAnimationFrame(frame);
         cancelCalibration();
         document.fonts?.removeEventListener("loadingdone", fontsChanged);
@@ -156,8 +188,8 @@ export default function CatchUp() {
       <p className={styles.label}>
         <ChapterMark id="catch-up" />
       </p>
-      <ChapterTurn id="catch-up" />
       <div className={styles.catchScene} data-pin>
+      <WrittenMark ref={understanding} id="catch-up" trigger="manual" branch={false} className={styles.catchMark} />
       <p className={styles.first}>Understanding arrives first.</p>
       <h2 id="catch-up" className={styles.catchLine}>
         <span className={styles.outline} aria-hidden="true">

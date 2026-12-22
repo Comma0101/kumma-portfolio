@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Brush from "./Brush";
 import ChapterMark from "./ChapterMark";
-import ChapterTurn from "./ChapterTurn";
 import ContributionMark from "./ContributionMark";
+import WrittenMark from "./WrittenMark";
 import { chapters } from "./chapters";
 import { X_HANDLE, X_URL } from "./links";
 import paper from "./Front.module.css";
@@ -20,11 +20,11 @@ export default function Love() {
       <p className={paper.label}>
         <ChapterMark id="love" />
       </p>
-      {/* The written character stays beside the words while they are read,
-          and stops before the ways to answer, which stay on clear paper. */}
+      {/* The last character, the largest, written in full red below-right of
+          "with love." (on a phone, above the words), before the ways to answer. */}
       <div className={styles.loveStage}>
       <span className={styles.loveAnchor} data-anchor="love" aria-hidden="true" />
-      <ChapterTurn id="love" tone="red" />
+      <WrittenMark id="love" tone="red" scale={1.3} size="large" under="#encounter em" className={styles.loveMark} />
 
       <h2 id="encounter" className={styles.intention} aria-label="I want to meet the world with love.">
         <span className={styles.intentionLead}>I want to meet</span>

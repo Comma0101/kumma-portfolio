@@ -897,7 +897,7 @@
   padding: calc(7svh + 3rem) var(--gutter) 8svh var(--indent);
 }
 
-.practice > ol {
+.practiceBody > ol {
   display: grid;
   gap: 6svh;
   max-width: min(46rem, 58%);
@@ -909,7 +909,7 @@
 
 /* Each practice: the verb large, its meaning, and for Build and Study the
    doors themselves. No numbers: they are not a sequence. */
-.practice > ol > li {
+.practiceBody > ol > li {
   position: relative;
   display: grid;
   gap: 0.9rem;
@@ -1500,7 +1500,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .practice > ol {
+  .practiceBody > ol {
     max-width: none;
   }
 
@@ -1698,16 +1698,14 @@
 
 /* ---------- The brush: the eight chapter characters ---------- */
 
-/* Shares .ink's reveal masks; its own colours and box. The gap is longer
-   than the stroke, so an unwritten stroke leaves no round cap behind. */
-.ink.brush [data-reveal] {
-  stroke-dasharray: 1 2;
+/* Before first paint, a character about to be written starts unwritten: its
+   ink waits for the mask of dabs that writes it (perform.ts), or for being
+   shown written. Without JavaScript or with reduced motion it is written. */
+:global(html[data-front="motion"]) .front .ink.brush:not([data-still]):not([data-masked]):not([data-written]) .brushInk {
+  visibility: hidden;
 }
 
-:global(html[data-front="motion"]) .front .ink.brush:not([data-still]) [data-reveal] {
-  display: none;
-}
-/* Shares .ink's reveal masks; its own colours and box. */
+/* Its own colours and box. */
 .ink.brush {
   position: relative;
   display: block;
@@ -1769,96 +1767,252 @@
   opacity: 1;
 }
 
-/* ---------- Chapter turns: the red line writes the chapter's character ---------- */
+/* ---------- A chapter's character, written in place (WrittenMark) ---------- */
 
-/* The character sits behind its chapter's text. */
-.front section:has(> .turn) {
+/* Beside its key line, never sticky: about half the screen's height, the
+   character's own proportions deciding its width. */
+.mark {
+  --mark-size: clamp(320px, 50vh, 560px);
   position: relative;
-  isolation: isolate;
+  display: block;
+  width: max-content;
+  max-width: 100%;
 }
 
-.turn {
-  min-height: 45vh;
+.mark[data-size="large"] {
+  --mark-size: min(clamp(420px, 80vh, 720px), 80svh);
 }
 
-/* A turn of its own (我, closing the opening): the whole character fits,
-   below clear paper where the opening's red line comes home. */
-.turn:not([data-rest]) {
+.markGlyph {
   position: relative;
-  min-height: min(92vh, 66vw);
-  margin-top: 14vh;
+  display: block;
+  height: var(--mark-size);
 }
 
-.turnHost {
+.markGlyph .ink.brush {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* 止: the character fills the small box it rests in. */
+.mark[data-size="small"] {
+  width: 100%;
+  height: 100%;
+}
+
+.mark[data-size="small"] .markGlyph {
+  height: 100%;
+}
+
+.mark[data-size="small"] .markGlyph .ink.brush {
+  width: 100%;
+}
+
+/* 觉 is written in clear water, and rests pale. */
+.mark[data-tone="clear"] .ink.brush {
+  color: #9aa1a4;
+}
+
+.markBranch {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Columns 7–12, bleeding off the right edge; held behind the chapter. */
-.turnLayer {
-  position: sticky;
-  top: 6vh;
-  width: min(56%, 88vh);
-  height: min(88vh, 62vw);
-  margin-left: auto;
-  margin-right: calc(-1 * var(--gutter));
-}
-
-.turn:not([data-rest]) .turnLayer {
-  position: relative;
-  top: 2vh;
-}
-
-.turnGlyph {
-  position: absolute;
-  inset: 0;
-}
-
-.turnBranch {
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
   transition: opacity 600ms ease;
 }
 
-/* Written, the character rests in light ink: no texture, no branch. */
-.turn[data-written] .turnGlyph .ink.brush,
-:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush {
-  color: var(--ink-light);
-}
-
-.turn[data-written] .turnGlyph .ink.brush > g .brushDry,
-.turn[data-written] .turnGlyph .ink.brush > g .brushBleed,
-:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushDry,
-:global(html:not([data-front="motion"])) .turn .turnGlyph .ink.brush > g .brushBleed {
+.mark[data-written] .markBranch {
   opacity: 0;
 }
 
-.turn[data-written] .turnBranch {
-  opacity: 0;
-}
-
-:global(html:not([data-front="motion"])) .turnBranch {
+:global(html:not([data-front="motion"])) .markBranch {
   display: none;
 }
 
+/* The gloss: a quiet caption, not a dictionary entry. */
+.gloss {
+  display: block;
+  margin: 0.9rem 0 0;
+  font-family: var(--font-text), Georgia, serif;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+  transition: opacity 700ms ease 150ms;
+}
+
+.glossChar {
+  margin-right: 0.35em;
+  font-family: var(--font-marks), serif;
+  letter-spacing: 0;
+}
+
+:global(html[data-front="motion"]) .front .mark:not([data-written]) .gloss {
+  opacity: 0;
+}
+
 @media (max-width: 720px) {
-  .turn {
-    min-height: 40vh;
+  .mark {
+    --mark-size: min(62vw, 300px);
   }
 
-  .turn:not([data-rest]) {
-    min-height: 52vh;
-    margin-top: 10vh;
+  .mark[data-size="large"] {
+    --mark-size: min(80vw, 420px, 80svh);
+  }
+}
+
+/* ---------- Where each character is written ---------- */
+
+/* 我: the opening's signature, under the face, below every line of the
+   opening (the red line comes home just above it). */
+.openingMark {
+  grid-column: 2;
+  grid-row: 4;
+  justify-self: end;
+  margin-top: 5rem;
+}
+
+/* 省: under the right end of "Reacting.", beside what habit does; on a
+   narrower screen, under the hint. */
+.agencyAfter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "hint mark"
+    "rest mark";
+  column-gap: clamp(2rem, 5vw, 6rem);
+}
+
+.agencyAfter > .agencyHint {
+  grid-area: hint;
+}
+
+.agencyMark {
+  grid-area: mark;
+  margin: 2.6rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
+}
+
+.agencyRest {
+  grid-area: rest;
+}
+
+/* 修: right of the verbs, starting below the line that runs along the
+   list's top edge. */
+.practiceBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+.practiceMark {
+  flex: none;
+  margin: 5.5rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
+}
+
+/* 行: above-right of the sentence, which walks toward it. */
+.stepsMark {
+  --mark-size: clamp(260px, 50vh, 560px);
+  margin: 0 clamp(2.5rem, 4vw, 4.5rem) 2rem auto;
+}
+
+/* 知: inside the held scene, above-right, ending just over "The body" (the
+   line fills the column): beside "Understanding arrives first.", small
+   enough to stay whole on screen while the scene is held. It is in the
+   scene's flow (a pinned scene's out-of-flow children count as layout
+   shifts when the pin takes hold), overhanging upward by its own height so
+   the scene keeps its height. */
+.catchScene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "first mark"
+    "line line";
+  /* At rest the overhang has its own room under the chapter's label. */
+  margin-top: calc(clamp(260px, 38vh, 560px) - 4rem);
+}
+
+.catchScene > .first {
+  grid-area: first;
+  align-self: end;
+}
+
+.catchScene > .catchLine {
+  grid-area: line;
+}
+
+.catchScene > .catchMark {
+  --mark-size: clamp(260px, 38vh, 560px);
+  grid-area: mark;
+  align-self: end;
+  margin: calc(-1 * var(--mark-size)) clamp(2.5rem, 4vw, 4.5rem) 0.6rem 0;
+}
+
+/* Written first as an outline (双钩, like the hollow ensō); its ink fills as
+   the line's does (--fill, from the held scene's scrub). At rest, filled. */
+:global(html[data-front="motion"]) .front .catchMark .ink.brush > g .brushBody {
+  fill-opacity: var(--fill, 1);
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+:global(html[data-front="motion"]) .front .catchMark .ink.brush > g .brushDry,
+:global(html[data-front="motion"]) .front .catchMark .ink.brush > g .brushBleed {
+  opacity: var(--fill, 1);
+}
+
+/* Where there is no room beside the line, the character comes above it (or,
+   for 省, just under the hint) and the line keeps the column. */
+@media (max-width: 1100px) {
+  .agencyAfter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "hint"
+      "mark"
+      "rest";
   }
 
-  .turnLayer {
-    top: 4vh;
-    width: 100%;
-    height: 47vh;
+  .agencyMark {
+    justify-self: end;
+    margin: 2rem 0 0;
+  }
+
+  .practiceBody {
+    flex-direction: column;
+  }
+
+  .practiceMark {
+    order: -1;
+    margin: 1rem 0 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .openingMark {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 4rem;
+  }
+
+  .stepsMark {
+    --mark-size: min(62vw, 300px);
     margin-right: 0;
+  }
+
+  .catchScene {
+    display: block;
+    margin-top: 0;
+  }
+
+  .catchScene > .catchMark {
+    --mark-size: min(62vw, 300px);
+    margin: 0 0 1.6rem auto;
   }
 }
 
@@ -1909,21 +2063,10 @@
   left: calc(100% + 3vw);
   /* Resting on the dry line, which runs 14px under the words. */
   bottom: -1.4rem;
-  /* The glyph box (with its padding) is 888 × 531 units. */
-  width: min(24vw, 22rem);
+  /* The glyph box (with its padding) is 888 × 531 units; it stops short of
+     the chapter index at the right edge. */
+  width: min(21vw, 20rem);
   aspect-ratio: 888 / 531;
-}
-
-.bored[data-written] .boredMark .ink.brush,
-:global(html:not([data-front="motion"])) .boredMark .ink.brush {
-  color: var(--ink-light);
-}
-
-.bored[data-written] .boredMark .ink.brush > g .brushDry,
-.bored[data-written] .boredMark .ink.brush > g .brushBleed,
-:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushDry,
-:global(html:not([data-front="motion"])) .boredMark .ink.brush > g .brushBleed {
-  opacity: 0;
 }
 
 @media (max-width: 720px) {
@@ -1954,11 +2097,6 @@
   --grey: #66645e;
   --ink-light: rgb(70 84 92 / 0.07);
   background-image: var(--grain), linear-gradient(#f4f2ec, #f4f2ec);
-}
-
-/* 觉 is written in clear water: pale even while it is written. */
-:global(html[data-front="motion"]) .front section[data-ink] .turn:not([data-written]) .turnGlyph .ink.brush {
-  color: #9aa1a4;
 }
 
 .inkGround {
@@ -1994,38 +2132,11 @@
   transform: translateY(100vh);
 }
 
-/* The last character stays red when written, texture and all. */
-.turn[data-tone="red"][data-written] .turnGlyph .ink.brush,
-:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush {
-  color: var(--red);
-}
-
-.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushDry,
-.turn[data-tone="red"][data-written] .turnGlyph .ink.brush > g .brushBleed,
-:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushDry,
-:global(html:not([data-front="motion"])) .turn[data-tone="red"] .turnGlyph .ink.brush > g .brushBleed {
-  opacity: 1;
-}
-
 .colophonCredit {
   margin: 0;
   color: var(--grey);
   font-size: 0.85rem;
   font-style: italic;
-}
-
-/* On a phone the red character is written above the words, in its own room,
-   never behind them (red under black type does not read). */
-@media (max-width: 720px) {
-  .turn[data-tone="red"] {
-    position: relative;
-    min-height: 50vh;
-  }
-
-  .turn[data-tone="red"] .turnLayer {
-    position: relative;
-    top: 0;
-  }
 }
 
 /* ---------- Navigation: the chapter index and the bar that comes back ---------- */

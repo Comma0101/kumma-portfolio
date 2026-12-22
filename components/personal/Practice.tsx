@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ChapterMark from "./ChapterMark";
-import ChapterTurn from "./ChapterTurn";
+import WrittenMark from "./WrittenMark";
 import PracticeSheet from "./PracticeSheet";
 import { readNote } from "./notes";
 import { buildLinks, studyLinks } from "./practiceLinks";
@@ -34,7 +34,7 @@ export default async function Practice() {
       <h2 id="practice" className={styles.label}>
         <ChapterMark id="practice" />
       </h2>
-      <ChapterTurn id="practice" />
+      <div className={styles.practiceBody}>
       <ol data-anchor="practice-top">
         {practice.map((item, index) => (
           <li key={item.word}>
@@ -66,6 +66,9 @@ export default async function Practice() {
           </li>
         ))}
       </ol>
+      {/* Right of the verbs, the branch under the first of them. */}
+      <WrittenMark id="practice" under='[data-anchor="practice-top"] > li:first-child' className={styles.practiceMark} />
+      </div>
       <PracticeSheet />
       <figure className={styles.practiceExcerpt}>
         <blockquote>

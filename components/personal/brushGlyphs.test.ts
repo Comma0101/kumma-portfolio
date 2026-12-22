@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { BRUSH_CHARS, brushGlyphs } from "./brushGlyphs";
-import { brushStrokes } from "./brushStrokes";
+import { brushOverrides } from "./brushOverrides";
+import { brushRadii, brushStrokes } from "./brushStrokes";
 
 test("the eight chapter characters, in the arc's order", () => {
   assert.equal(BRUSH_CHARS.join(""), "我省知行修止觉爱");
@@ -78,4 +79,31 @@ test("ai: the brush goes back to the junction under the horizontal only once", (
   const junction = piece("爱", 9)[0];
   const returns = brushStrokes["爱"].filter((s) => close(s[0], junction, 30));
   assert.equal(returns.length, 1);
+});
+
+test("every fragment point has a stroke radius", () => {
+  for (const c of BRUSH_CHARS) {
+    const { fragments, radii } = brushGlyphs[c];
+    assert.equal(radii.length, fragments.length, c);
+    fragments.forEach((fragment, i) => {
+      assert.equal(radii[i].length, fragment.length, `${c} fragment ${i}`);
+      for (const r of radii[i]) assert.ok(Number.isInteger(r) && r >= 1 && r <= 160, `${c} fragment ${i}: ${r}`);
+    });
+  }
+});
+
+test("every chapter character has a hand-ordered override, with radii point for point", () => {
+  for (const c of BRUSH_CHARS) {
+    assert.ok(brushOverrides[c], `${c} has no override`);
+    assert.equal(brushRadii[c].length, brushStrokes[c].length, c);
+    brushStrokes[c].forEach((path, k) => assert.equal(brushRadii[c][k].length, path.length, `${c} movement ${k}`));
+  }
+});
+
+test("the strokes load without measuring outlines: a character's radii are measured when first asked for", () => {
+  for (const c of BRUSH_CHARS) {
+    const own = Object.getOwnPropertyDescriptor(brushRadii, c);
+    assert.ok(own && typeof own.get === "function", `${c} radii are measured on demand`);
+    assert.equal(brushRadii[c], brushRadii[c], `${c} measured once`);
+  }
 });

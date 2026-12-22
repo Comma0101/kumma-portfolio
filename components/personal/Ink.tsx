@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { inkStroke, type Emphasis, type Ink as InkShape } from "./ink";
+import { inkStroke, markRegion, type Emphasis, type Ink as InkShape } from "./ink";
 import type { Profile } from "./brush";
 import { chunksOf, type Chunk } from "./thread";
 import type { Point } from "./pen";
@@ -80,7 +80,9 @@ export default function Ink({
   const ref = useRef<SVGSVGElement>(null);
   const mask = `ink-${useId().replace(/:/g, "")}`;
   const [shape, setShape] = useState<
-    (InkShape & Size & { split: number; chunks?: Chunk[]; size: number }) | null
+    | (InkShape &
+        Size & { split: number; chunks?: Chunk[]; size: number; region: { x: number; y: number; width: number; height: number } })
+    | null
   >(null);
 
   useEffect(() => {
@@ -120,6 +122,9 @@ export default function Ink({
         height,
         split: split === undefined ? 1 : lengthTo(points, split) / total,
         chunks: ends ? chunksOf(points, ends) : undefined,
+        // The mask reaches the whole trace (a branch runs from the margin, far
+        // outside its small box), and never less than the box ±100%.
+        region: markRegion([...points, [-width, -height], [2 * width, 2 * height]], px * 4),
       });
     };
     const schedule = () => {
@@ -153,8 +158,13 @@ export default function Ink({
       style={shape ? undefined : { visibility: "hidden" }}
     >
       <defs>
-        {/* The default mask region is the svg ±10%; marks run past their box. */}
-        <mask id={mask} maskUnits="userSpaceOnUse" x="-100%" y="-100%" width="300%" height="300%">
+        {/* The default mask region is the svg ±10%; marks run past their box, so the
+            region is the trace's own reach (at least the box ±100%). */}
+        <mask
+          id={mask}
+          maskUnits="userSpaceOnUse"
+          {...(shape?.region ?? { x: "-100%", y: "-100%", width: "300%", height: "300%" })}
+        >
           <path
             d={shape?.center ?? ""}
             pathLength={1}

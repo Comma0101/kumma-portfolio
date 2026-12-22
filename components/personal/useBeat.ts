@@ -3,6 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { finishBrush } from "./brushMask";
 import { arcAt, timeAt } from "./ink";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,11 +51,36 @@ export function settleInk(root: HTMLElement) {
     path.style.removeProperty("stroke-dashoffset");
     path.style.removeProperty("display");
   });
+  // A brush character mid-write is simply written.
+  root.querySelectorAll<SVGSVGElement>("svg[data-char][data-masked]").forEach(finishBrush);
+}
+
+// A beat plays when the reader meets it from below; one the reader has
+// already passed (first seen above the screen: a chapter link, a reload) or
+// scrolls back up into is simply finished, so the page behind the reader is
+// always complete. A beat plays once.
+// An observer reports only changes. A jump that carries an element from
+// below the screen straight to above it (a chapter link, a fling) changes
+// nothing for an observer of the screen, so a second one watches only the
+// page above the screen (its root ends at the screen's top edge): anything
+// that reaches it unplayed is passed.
+export const PASSED_MARGIN = "100000px 0px -100% 0px";
+
+export function beatOnSight(s: {
+  isIntersecting: boolean;
+  top: number;
+  bottom: number;
+  viewport: number;
+  played: boolean;
+}): "play" | "finish" | "wait" {
+  if (s.played) return "wait";
+  if (!s.isIntersecting) return s.bottom <= 0 ? "finish" : "wait";
+  return s.top < 0 ? "finish" : "play";
 }
 
 // A triggered beat plays once when its line reaches the lower third of the
-// viewport, then holds. Reduced motion never builds it, so the page stays
-// in its finished state.
+// viewport, then holds (or is finished at once, beatOnSight). Reduced motion
+// never builds it, so the page stays in its finished state.
 export function useBeat<T extends HTMLElement>(
   ref: RefObject<T>,
   build: Build<T>,
@@ -70,17 +96,39 @@ export function useBeat<T extends HTMLElement>(
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const release = keepMeasured();
       let observer: IntersectionObserver | undefined;
+      let passed: IntersectionObserver | undefined;
       const tl = gsap.timeline({ paused: true });
       const dispose = build(root, tl);
       if (played) {
         tl.progress(1);
       } else {
+        passed = new IntersectionObserver(
+          ([entry]) => {
+            if (played || !entry.isIntersecting) return;
+            played = true;
+            tl.progress(1);
+            observer?.disconnect();
+            passed?.disconnect();
+          },
+          { rootMargin: PASSED_MARGIN },
+        );
+        passed.observe(root);
         observer = new IntersectionObserver(
           ([entry]) => {
-            if (!entry.isIntersecting) return;
+            const box = entry.boundingClientRect;
+            const sight = beatOnSight({
+              isIntersecting: entry.isIntersecting,
+              top: box.top,
+              bottom: box.bottom,
+              viewport: window.innerHeight,
+              played,
+            });
+            if (sight === "wait") return;
             played = true;
-            tl.play();
+            if (sight === "finish") tl.progress(1);
+            else tl.play();
             observer?.disconnect();
+            passed?.disconnect();
           },
           { rootMargin: `0px 0px ${line} 0px` },
         );
@@ -88,6 +136,7 @@ export function useBeat<T extends HTMLElement>(
       }
       return () => {
         observer?.disconnect();
+        passed?.disconnect();
         if (dispose) dispose();
         settleInk(root);
         release();

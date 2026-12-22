@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (file: string) => readFileSync(join(process.cwd(), "components", "personal", file), "utf8");
@@ -56,4 +56,58 @@ test("the red line's pieces are placed by transform, so the line re-measuring ne
   const thread = readFileSync(join(process.cwd(), "components", "personal", "Thread.tsx"), "utf8");
   assert.match(thread, /transform: `translate\(\$\{piece\.box\.x\}px, \$\{piece\.box\.y\}px\)`/);
   assert.doesNotMatch(thread, /left: piece\.box\.x/);
+});
+
+test("no character is a sticky layer any more", () => {
+  for (const file of ["Front.module.css", "Encounter.module.css"]) {
+    const css = read(file);
+    assert.doesNotMatch(css, /\.turnLayer|\.turnHost/, file);
+    for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/mark/i.test(selector)) assert.doesNotMatch(body, /position:\s*sticky/, `${file}: ${selector.trim()}`);
+  }
+});
+
+test("no chapter mounts the old turn", () => {
+  const dir = join(process.cwd(), "components", "personal");
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".tsx")))
+    assert.doesNotMatch(read(file), /ChapterTurn/, file);
+});
+
+test("the opening line comes home to the written 我", () => {
+  assert.match(read("Thread.tsx"), /\[data-thread="opening"\] \[data-written-mark\]/);
+});
+
+test("知's hollow-then-filled look exists only under the motion flag, so reduced motion shows it filled", () => {
+  const css = read("Front.module.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    if (/var\(--fill/.test(body)) assert.match(selector.trim(), /^:global\(html\[data-front="motion"\]\)/, selector.trim());
+});
+
+test("爱 is never taller than 80% of the screen, even a short one", () => {
+  for (const file of ["Front.module.css", "Encounter.module.css"])
+    for (const [, selector, body] of read(file).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/loveMark|data-size="large"/.test(selector) && /--mark-size/.test(body))
+        assert.match(body, /--mark-size:\s*min\([^;]*80svh/, `${file}: ${selector.trim()}`);
+});
+
+test("the beats do not load the brush's glyph data (other pages use them)", () => {
+  assert.doesNotMatch(read("useBeat.ts"), /from "\.\/perform"/);
+  assert.doesNotMatch(read("brushMask.ts"), /brushGlyphs|brushStrokes/);
+});
+
+test("行's footfalls wait for the same sight as every character: nearly whole on screen", () => {
+  const steps = read("Steps.tsx");
+  assert.match(steps, /import \{[^}]*\bnearlyWhole\b[^}]*\} from "\.\/perform"/);
+  assert.match(steps, /nearlyWhole\(box\.top, box\.bottom, window\.innerHeight\)/);
+  assert.doesNotMatch(steps, />= 0\.6;/);
+});
+
+test("on the ending, the reader's line rests at the foot of 爱's row and well short of it, so the two never read as one word", () => {
+  const css = read("Encounter.module.css");
+  const wide = css.replace(/@media[^{]*\{[\s\S]*?\n\}/g, "");
+  const field = rule(wide, ".loveStage > .sharedField");
+  assert.match(field, /align-self:\s*end/);
+  assert.match(field, /max-width:\s*min\(36rem,\s*78%\)/);
+  // Stacked (below 1100px) the line has the full width again.
+  assert.match(rule(below(css, 1100), ".loveStage > .sharedField"), /max-width:\s*min\(46rem,\s*100%\)/);
 });

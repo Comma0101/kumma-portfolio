@@ -8,8 +8,9 @@ import { crossesOut, penShouldFinish } from "./strike";
 import { createContribution, MAX_CONTRIBUTION_POINTS, type Contribution } from "./contribution";
 import { useContribution } from "./Contribution";
 import ChapterMark from "./ChapterMark";
-import ChapterTurn from "./ChapterTurn";
 import ThenNow from "./ThenNow";
+import WrittenMark from "./WrittenMark";
+import type { WriteHandle } from "./useWriteOnce";
 import styles from "./Front.module.css";
 
 type Stroke = {
@@ -48,6 +49,8 @@ export default function Agency() {
   const done = useRef(false);
   const byPen = useRef(false);
   const settled = useRef(false);
+  // Examining writes the chapter's character: it is written once the strike settles.
+  const examine = useRef<WriteHandle>(null);
 
   const measureWord = useCallback(() => {
     const root = ref.current;
@@ -145,9 +148,15 @@ export default function Agency() {
         gsap.set(targets.word, { opacity: 0.16 });
         gsap.set(targets.source, { visibility: "visible" });
         if (targets.pen) gsap.set(targets.pen, { strokeDashoffset: 0 });
+        examine.current?.write();
         return;
       }
-      const timeline = gsap.timeline({ onComplete: () => { settled.current = true; } });
+      const timeline = gsap.timeline({
+        onComplete: () => {
+          settled.current = true;
+          examine.current?.write();
+        },
+      });
       if (byPen.current && targets.pen) {
         timeline.fromTo(targets.pen, { strokeDashoffset: 1 }, {
           strokeDashoffset: 0,
@@ -307,7 +316,6 @@ export default function Agency() {
       <p className={styles.label}>
         <ChapterMark id="agency" />
       </p>
-      <ChapterTurn id="agency" />
       <p className={styles.first}>I listen to the world and answer for my own choices.</p>
       <h2 id="agency" className={styles.agencyLine} data-interactive={interactive ? "" : undefined}>
         <span aria-hidden="true">
@@ -387,6 +395,7 @@ export default function Agency() {
           </svg>
         );
       })}
+      <div className={styles.agencyAfter}>
       <p
         className={styles.agencyHint}
         data-hint
@@ -399,6 +408,9 @@ export default function Agency() {
           Or let the pen do it
         </button>
       </p>
+      {/* Below the right end of "Reacting.", written when the strike settles. */}
+      <WrittenMark ref={examine} id="agency" trigger="manual" under="#agency" className={styles.agencyMark} />
+      <div className={styles.agencyRest}>
       <p className="sr-only" role="status">{struck ? "Acting. The earlier word and its mark stay on the page." : ""}</p>
       <p className={styles.agencyGloss} data-source>
         <span lang="zh-Hant">主體</span> Agency: to be the subject of your own sentence, not its object.
@@ -407,6 +419,8 @@ export default function Agency() {
         then="Habit and other people’s expectations can move me before I have asked whether I agree."
         now="I want to notice those influences, choose what I will act on, and answer for the consequences."
       />
+      </div>
+      </div>
     </section>
   );
 }

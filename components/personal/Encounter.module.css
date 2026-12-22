@@ -86,12 +86,15 @@
   stroke-dashoffset: 1;
 }
 
+/* The reader's mark, seen again: low inside the ring, under the written
+   character (never across it). */
 .reflectionField .mark {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  padding-bottom: 16%;
 }
 
 .reflectionField .retainedMark {
@@ -447,21 +450,92 @@
   }
 }
 
-/* The reader's line sits under the words, clear of the written character. */
+/* The words across the top; under them the reader's line on the left and,
+   on the right, the last character, the largest on the page (its height
+   held to what the column allows). */
+.loveStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
+  grid-template-areas:
+    "words words"
+    "field mark";
+  column-gap: clamp(2rem, 4vw, 4rem);
+  container-type: inline-size;
+}
+
+.loveStage > .loveAnchor,
+.loveStage > .intention {
+  grid-area: words;
+  align-self: start;
+}
+
+/* The reader's line sits under the words, at the foot of the row and well
+   short of the written character: level with it, the two red marks read as
+   one word (一爱). */
 .loveStage > .sharedField {
-  max-width: min(46rem, 55%);
+  grid-area: field;
+  align-self: end;
+  max-width: min(36rem, 78%);
+}
+
+.outward .loveStage > .loveMark {
+  --mark-size: min(clamp(420px, 80vh, 720px), calc((45cqw - 4rem) / 0.95), 80svh);
+  grid-area: mark;
+  justify-self: end;
+  margin: 2.5rem clamp(2.5rem, 4vw, 4.5rem) 0 0;
+}
+
+/* Narrower: the character comes above the words, in its own room. */
+@media (max-width: 1100px) {
+  .loveStage {
+    display: block;
+  }
+
+  .loveStage > .sharedField {
+    max-width: min(46rem, 100%);
+  }
+
+  .outward .loveStage > .loveMark {
+    --mark-size: min(clamp(420px, 80vh, 720px), 72vw, 80svh);
+    margin: 0 0 2.5rem auto;
+  }
 }
 
 @media (max-width: 720px) {
   .loveStage > .sharedField {
     max-width: none;
   }
+
+  .outward .loveStage > .loveMark {
+    --mark-size: min(80vw, 420px, 80svh);
+  }
 }
 
-.loveStage {
-  position: relative;
-  isolation: isolate;
+/* 觉: in the ensō's field, behind the ring, in clear water, above the
+   reader's mark. */
+.reflectionField > .reflectionMark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 13%;
+  width: auto;
+  max-width: none;
+  --mark-size: 44%;
 }
+
+/* Inside the ring on a phone the caption is tighter, so it clears the stroke. */
+@media (max-width: 720px) {
+  .reflectionField > .reflectionMark > :last-child {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+}
+
 
 /* On a phone "with love." may wrap and scales with the screen, so enlarged
    text is never cut off at the edge. */

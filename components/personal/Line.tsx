@@ -6,8 +6,8 @@ import { inkStroke } from "./ink";
 import { fitPoints } from "./pen";
 import { draw, useBeat, useScrub } from "./useBeat";
 import { tornEdge } from "./edge";
-import ChapterTurn from "./ChapterTurn";
 import ChapterMark from "./ChapterMark";
+import WrittenMark from "./WrittenMark";
 import ContributionMark from "./ContributionMark";
 import paper from "./Front.module.css";
 import styles from "./Encounter.module.css";
@@ -86,7 +86,6 @@ export default function Line() {
       <p className={paper.label} data-anchor="reason">
         <ChapterMark id="reason" />
       </p>
-      <ChapterTurn id="reason" />
 
       <div className={styles.reflectionMain}>
         <h2 ref={questionRef} id="reason" className={styles.question} aria-label="What remains aware when the “I” falls quiet?">
@@ -98,6 +97,8 @@ export default function Line() {
         </h2>
 
         <div className={styles.reflectionField} data-anchor="reflection-field">
+          {/* In clear water, behind the ring; the branch runs under the question. */}
+          <WrittenMark id="reason" tone="clear" under="#reason" className={styles.reflectionMark} />
           <svg
             className={styles.circle}
             viewBox="0 0 1000 1000"

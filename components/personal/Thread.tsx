@@ -64,10 +64,11 @@ const spine = (
   const dot = front.querySelector("[data-landing]")?.getBoundingClientRect();
   points.push([dot ? dot.left + dot.width / 2 - outer.left : name.x - 4, y]);
   to([name.x + name.width + 6, y - 5], 0.6);
-  // Home to the margin above the opening's turn (where Name is written), so
-  // the drag never crosses the character; then down the margin past it.
-  const turn = front.querySelector('[data-thread="opening"] [data-turn]')?.getBoundingClientRect();
-  const home = (turn ? turn.top - front.getBoundingClientRect().top : bottom(opening)) - 10;
+  // Home to the margin above the opening's written character (Name, its
+  // signature under the face), so the drag never crosses it; then down the
+  // margin past it.
+  const signature = front.querySelector('[data-thread="opening"] [data-written-mark]')?.getBoundingClientRect();
+  const home = (signature ? signature.top - front.getBoundingClientRect().top : bottom(opening)) - 10;
   // Down close against the face's right edge — the line holds it — then
   // clear of everything under the horizon (on a phone, the words too).
   const face = front.querySelector('[data-thread="opening"] figure')?.getBoundingClientRect();
