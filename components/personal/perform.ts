@@ -12,7 +12,18 @@ export { finishBrush, revealMove, show } from "./brushMask";
 
 export type WriteState = "idle" | "writing" | "written";
 
-// A character is written once, on sight: when at least 60% of it is in view
+// Nearly whole on screen: 95% of it in view, or 95% of the screen when it is
+// taller than the screen, so the reader watches the whole of it written.
+const SIGHT = 0.95;
+
+export function nearlyWhole(top: number, bottom: number, viewport: number): boolean {
+  const height = bottom - top;
+  if (height <= 0) return false;
+  const seen = Math.max(0, Math.min(bottom, viewport) - Math.max(top, 0));
+  return seen >= SIGHT * Math.min(height, viewport);
+}
+
+// A character is written once, on sight: when it is nearly whole on screen
 // and its top is above three quarters of the screen. One the reader has
 // already passed is shown written; one that leaves the screen while it is
 // being written finishes at once; a written one never re-arms.
@@ -26,7 +37,7 @@ export function writeDecision(s: {
   if (s.state === "written") return "wait";
   if (s.state === "writing") return s.ratio === 0 ? "finish" : "wait";
   if (s.bottom <= 0) return "show";
-  if (s.ratio >= 0.6 && s.top < 0.75 * s.viewport) return "write";
+  if (nearlyWhole(s.top, s.bottom, s.viewport) && s.top < 0.75 * s.viewport) return "write";
   return "wait";
 }
 

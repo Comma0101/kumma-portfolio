@@ -1,14 +1,40 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { markAction, queueWrite, writeDecision } from "./perform";
+import { markAction, nearlyWhole, queueWrite, writeDecision } from "./perform";
 
 const at = (s: Partial<Parameters<typeof writeDecision>[0]>) =>
   writeDecision({ ratio: 0, top: 0, bottom: 0, viewport: 900, state: "idle", ...s });
 
-test("a character is written once 60% of it is in view and its top is above three quarters of the screen", () => {
-  assert.equal(at({ ratio: 0.6, top: 600, bottom: 1000 }), "write");
-  assert.equal(at({ ratio: 0.5, top: 600, bottom: 1000 }), "wait");
-  assert.equal(at({ ratio: 0.9, top: 700, bottom: 1000 }), "wait");
+// A 400-unit character on a 900-unit screen, its ratio what the geometry gives.
+const rising = (top: number) => {
+  const bottom = top + 400;
+  return { top, bottom, ratio: (Math.min(bottom, 900) - Math.max(top, 0)) / 400 };
+};
+
+test("a character is written only once it is nearly whole on screen and its top is above three quarters of it", () => {
+  assert.equal(at(rising(500)), "write");
+  assert.equal(at(rising(520)), "write");
+  assert.equal(at(rising(540)), "wait");
+  assert.equal(at(rising(600)), "wait");
+});
+
+test("a small character wholly in view still waits below three quarters of the screen", () => {
+  assert.equal(at({ top: 700, bottom: 800, ratio: 1 }), "wait");
+  assert.equal(at({ top: 650, bottom: 750, ratio: 1 }), "write");
+});
+
+test("a character taller than the screen is written once it fills nearly all of it", () => {
+  assert.equal(at({ top: -20, bottom: 930, ratio: 900 / 950 }), "write");
+  assert.equal(at({ top: 100, bottom: 1050, ratio: 800 / 950 }), "wait");
+});
+
+test("nearly whole means 95% of it in view, or of the screen when it is taller", () => {
+  assert.equal(nearlyWhole(520, 920, 900), true);
+  assert.equal(nearlyWhole(521, 921, 900), false);
+  assert.equal(nearlyWhole(-30, 370, 900), false);
+  assert.equal(nearlyWhole(-20, 380, 900), true);
+  assert.equal(nearlyWhole(-20, 930, 900), true);
+  assert.equal(nearlyWhole(0, 0, 900), false);
 });
 
 test("a character the reader has already passed is shown written", () => {

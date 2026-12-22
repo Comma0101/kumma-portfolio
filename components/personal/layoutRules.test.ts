@@ -94,3 +94,20 @@ test("the beats do not load the brush's glyph data (other pages use them)", () =
   assert.doesNotMatch(read("useBeat.ts"), /from "\.\/perform"/);
   assert.doesNotMatch(read("brushMask.ts"), /brushGlyphs|brushStrokes/);
 });
+
+test("行's footfalls wait for the same sight as every character: nearly whole on screen", () => {
+  const steps = read("Steps.tsx");
+  assert.match(steps, /import \{[^}]*\bnearlyWhole\b[^}]*\} from "\.\/perform"/);
+  assert.match(steps, /nearlyWhole\(box\.top, box\.bottom, window\.innerHeight\)/);
+  assert.doesNotMatch(steps, />= 0\.6;/);
+});
+
+test("on the ending, the reader's line rests at the foot of 爱's row and well short of it, so the two never read as one word", () => {
+  const css = read("Encounter.module.css");
+  const wide = css.replace(/@media[^{]*\{[\s\S]*?\n\}/g, "");
+  const field = rule(wide, ".loveStage > .sharedField");
+  assert.match(field, /align-self:\s*end/);
+  assert.match(field, /max-width:\s*min\(36rem,\s*78%\)/);
+  // Stacked (below 1100px) the line has the full width again.
+  assert.match(rule(below(css, 1100), ".loveStage > .sharedField"), /max-width:\s*min\(46rem,\s*100%\)/);
+});

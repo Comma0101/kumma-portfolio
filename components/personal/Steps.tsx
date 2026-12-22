@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { stepJumps } from "./pen";
+import { nearlyWhole } from "./perform";
 import { useScrub } from "./useBeat";
 import ChapterMark from "./ChapterMark";
 import WrittenMark from "./WrittenMark";
@@ -36,15 +37,15 @@ export default function Steps() {
         tl.to(line, { x: at * step, duration: 0.1, ease: "power4.out" });
         tl.to({}, { duration: 0.4 });
       }
-      // A footfall's part is written once the character is well in view (it
-      // stands above the sentence, so the first step can come before it
-      // has risen onto the screen).
+      // A footfall's part is written once the character is nearly whole on
+      // screen, like every character (it stands above the sentence, so the
+      // first steps can come before it has risen; their parts follow).
       const glyph = root.querySelector("[data-written-mark] svg");
       const inView = () => {
         if (!glyph) return true;
         const box = glyph.getBoundingClientRect();
         if (box.bottom <= 0) return true;
-        return (Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0)) / box.height >= 0.6;
+        return nearlyWhole(box.top, box.bottom, window.innerHeight);
       };
       const footfalls = jumps.length - 1;
       let written = 0;

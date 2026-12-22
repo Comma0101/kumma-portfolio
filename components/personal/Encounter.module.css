@@ -471,10 +471,13 @@
   align-self: start;
 }
 
-/* The reader's line sits under the words, clear of the written character. */
+/* The reader's line sits under the words, at the foot of the row and well
+   short of the written character: level with it, the two red marks read as
+   one word (一爱). */
 .loveStage > .sharedField {
   grid-area: field;
-  max-width: min(46rem, 100%);
+  align-self: end;
+  max-width: min(36rem, 78%);
 }
 
 .outward .loveStage > .loveMark {
@@ -488,6 +491,10 @@
 @media (max-width: 1100px) {
   .loveStage {
     display: block;
+  }
+
+  .loveStage > .sharedField {
+    max-width: min(46rem, 100%);
   }
 
   .outward .loveStage > .loveMark {
