@@ -25,6 +25,10 @@ Live since 2026-12-22: merge `34946dd`, [Pages run 51139262334](https://github.c
 - **Rollback.** Revert the release merge (`git revert -m 1 34946dd`) and push. `Front.tsx` and its chapters are kept, unused, for that reason.
 - **Open.** One real moment and photographs (training, trading screen, a marked-up book) are to come from the owner; do not invent them. The bridge line around the quotation is draft wording the owner may edit. Physical iPhone, Safari and real smoothness are unverified.
 
+### The verse sidebar
+
+The owner chose the verse (2026-12-22): 以觉成我 · 以我行爱 · 以身历情 · 守静观复. `#index` in `Film.tsx` is those four phrases, not eight characters. `phrase` in `filmRun.ts` maps the eight scenes to them (省 | 爱 我 | 知 行 修 | 止 觉). The whole verse stands once in `#verse` before the invitation, in Traditional; the sidebar gains the class `whole` while it is on screen. All old chapter ids still land. The self is necessary in the owner's view: do not write 无我. New characters need both `NotoSerifSC-marks` (sidebar) and `NotoSerifHK-titles` (verse) re-subset; `film.test.ts` checks coverage. `scripts/subset-cjk.py --noto-sc-marks` reads only `chapters.ts` and would drop the verse's characters.
+
 ## Inner pages on film
 
 Live since 2026-12-22: merge `f120e79`, [Pages run 51152592584](https://github.com/Comma0101/kumma-portfolio/actions/runs/51152592584).
