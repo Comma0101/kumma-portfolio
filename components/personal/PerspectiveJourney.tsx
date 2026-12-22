@@ -7,7 +7,7 @@ import styles from "./PerspectiveJourney.module.css";
 
 export default function PerspectiveJourney() {
   return (
-    <div className={`${front.front} ${typeClasses} ${styles.journey}`} data-paper>
+    <div className={`${front.front} ${front.workPage} ${typeClasses} ${styles.journey}`} data-paper>
       <PerspectiveOpening>
         <div className={styles.intro}>
           <p className={styles.byline}>Kumma Wu · Los Angeles</p>

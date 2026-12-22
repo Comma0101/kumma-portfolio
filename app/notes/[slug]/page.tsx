@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: url,
       languages: note.zh ? { en: url, "zh-Hans": `${url}/zh` } : undefined,
     },
-    openGraph: { title: `${note.title} | Kumma`, description: note.excerpt, url, type: "article", images: ["/og/portrait.png"] },
-    twitter: { card: "summary_large_image", site: "@Comma_9fie", title: `${note.title} | Kumma`, description: note.excerpt, images: ["/og/portrait.png"] },
+    openGraph: { title: `${note.title} | Kumma`, description: note.excerpt, url, type: "article", images: ["/art/film/share.png"] },
+    twitter: { card: "summary_large_image", site: "@Comma_9fie", title: `${note.title} | Kumma`, description: note.excerpt, images: ["/art/film/share.png"] },
   };
 }
 

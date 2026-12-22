@@ -1,6 +1,6 @@
 /*
 THESIS: The same ink becomes a different experience as the view changes.
-OWN-WORLD: Existing warm paper, vermilion, Junicode and Sprat; no new imagery.
+OWN-WORLD: The site's film with the face on photocopied paper, Junicode and Sprat; no new imagery.
 STORY: Encounter a curve, discover the face, then meet the person and his work.
 FIRST VIEWPORT: An edge-to-edge ink study, quiet navigation above it, and a
 native view control below. Kumma's small signature arrives with the face.
@@ -123,7 +123,7 @@ export default function PerspectiveOpening({ children }: { children?: ReactNode 
       context.translate(width / 2 + (targetX - width / 2) * settle, height / 2 + (targetY - height / 2) * settle);
       context.scale(scale, scale);
       context.translate(-FOCUS.x * center, -FOCUS.y * center);
-      context.fillStyle = getComputedStyle(root).getPropertyValue("--red").trim();
+      context.fillStyle = getComputedStyle(canvas).getPropertyValue("--red").trim();
       context.fill(ribbon);
       context.beginPath();
       context.arc(0, 0, 1.8, 0, Math.PI * 2);
@@ -244,7 +244,7 @@ export default function PerspectiveOpening({ children }: { children?: ReactNode 
   return (
     <article
       ref={rootRef}
-      className={`${front.front} ${typeClasses} ${styles.opening}`}
+      className={`${front.front} ${front.workPage} ${typeClasses} ${styles.opening}`}
       data-paper
       data-ready={ready ? "true" : undefined}
       data-journey={hasJourney ? "true" : undefined}

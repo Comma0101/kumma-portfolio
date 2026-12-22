@@ -5,11 +5,6 @@ import { useEffect, useRef } from "react";
 import { mapArtStudies, type MapArtStudy } from "./mapArt";
 import styles from "./MapArt.module.css";
 
-// The downloadable prints are red and black ink; on the page the same
-// drawings are white and grey light.
-const onFilm = (text: string) =>
-  text.replace("red and black ink", "white and grey").replace("red street impression overlaps black drawings", "white street impression overlaps grey drawings");
-
 // Only the small arrival choreography runs in the client. The four images are
 // committed renders of the source project's real street/handwriting geometry.
 export default function MapArtPrint({ study }: { study: MapArtStudy }) {
@@ -66,7 +61,7 @@ export default function MapArtPrint({ study }: { study: MapArtStudy }) {
       className={styles.print}
       style={{ aspectRatio: `${artwork.width} / ${artwork.height}` }}
       role="img"
-      aria-label={onFilm(artwork.description)}
+      aria-label={artwork.description}
       data-map-study={study}
     >
       <div className={styles.impressions} aria-hidden="true">
@@ -74,7 +69,6 @@ export default function MapArtPrint({ study }: { study: MapArtStudy }) {
           <div
             key={layer.city}
             className={styles.impression}
-            data-city={layer.city}
             style={{
               left: `${100 * layer.x / artwork.width}%`,
               top: `${100 * layer.y / artwork.height}%`,
@@ -101,7 +95,7 @@ export default function MapArtPrint({ study }: { study: MapArtStudy }) {
       </svg>
       <div className={styles.placeNames} aria-hidden="true">
         {artwork.labels.map((label) => (
-          <span key={label.name} data-anchor={label.anchor} className={label.red ? styles.redName : undefined} style={{ left: `${100 * label.x / artwork.width}%`, top: `${100 * label.y / artwork.height}%` }}>
+          <span key={label.name} data-anchor={label.anchor} className={label.shared ? styles.sharedName : undefined} style={{ left: `${100 * label.x / artwork.width}%`, top: `${100 * label.y / artwork.height}%` }}>
             {label.name}
           </span>
         ))}

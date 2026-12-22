@@ -271,11 +271,6 @@
   overflow: visible;
 }
 
-/* The one colour on the inner pages: this bamboo is about being red. */
-.plate[data-vermilion] .plateArt .art {
-  color: #d2402f;
-}
-
 .art g > path {
   fill: currentColor;
   fill-opacity: 0.9;

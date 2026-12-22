@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: "https://kumma.me",
     siteName: "Kumma Wu",
     type: "profile",
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
   twitter: {
     card: "summary_large_image",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     creator: "@Comma_9fie",
     title: "Kumma Wu",
     description,
-    images: ["/og/portrait.png"],
+    images: ["/art/film/share.png"],
   },
 };
 

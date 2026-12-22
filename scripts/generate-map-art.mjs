@@ -93,15 +93,16 @@ function streetSymbol(id, city) {
   return `<g id="${id}"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" opacity="0.34">${marks}</g><g fill="currentColor" opacity="0.78">${handwriting}</g></g>`;
 }
 
-const ink = "#141414";
-const red = "#a3121b";
-const paper = "#f2efe8";
+// Light on film: the shared city is white, the others grey.
+const ink = "#a8a8a8";
+const shared = "#ffffff";
+const paper = "#0a0a0a";
 const provenance = "Illustrative histories. Real OpenStreetMap street geometry, independently fitted. Authored connecting gestures. Data © OpenStreetMap contributors, ODbL 1.0. Artwork by Kumma Wu.";
 const font = { fontFiles: [path.resolve("scripts/fonts/Junicode-Regular.ttf")], defaultFontFamily: "Junicode", loadSystemFonts: false };
 
 const symbols = Object.fromEntries(Object.entries(areas).map(([id, city]) => [id, streetSymbol(id, city)]));
 for (const [id, symbol] of Object.entries(symbols)) {
-  const color = id === "amsterdam" ? red : ink;
+  const color = id === "amsterdam" ? shared : ink;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" style="color:${color}">${symbol.replace(`id="${id}"`, "")}</svg>`;
   fs.writeFileSync(path.join(output, `${id}.png`), new Resvg(svg, { font }).render().asPng());
 }
@@ -116,10 +117,10 @@ for (const [id, study] of Object.entries(mapArtStudies)) {
   const { title, description, width, height, layers, labels, threads } = study;
   const definitions = layers.map((layer) => symbols[layer.city]).join("");
   const impressions = layers.map((layer) => (
-    `<g transform="translate(${layer.x} ${layer.y}) scale(${layer.size / 1000})" style="color:${layer.city === "amsterdam" ? red : ink}" opacity="${layer.opacity}"><use href="#${layer.city}"/></g>`
+    `<g transform="translate(${layer.x} ${layer.y}) scale(${layer.size / 1000})" style="color:${layer.city === "amsterdam" ? shared : ink}" opacity="${layer.opacity}"><use href="#${layer.city}"/></g>`
   )).join("");
-  const connections = `<g fill="none" stroke="${red}" stroke-width="2" stroke-linecap="round">${threads.map((d) => `<path d="${d}"/>`).join("")}</g>`;
-  const names = `<g font-family="Junicode,Georgia,serif" font-size="35">${labels.map((label) => `<text x="${label.x}" y="${label.y}" text-anchor="${label.anchor === "start" ? "start" : "end"}" dominant-baseline="${label.anchor === "bottom-end" ? "auto" : "hanging"}" fill="${label.red ? red : ink}">${label.name}</text>`).join("")}</g>`;
+  const connections = `<g fill="none" stroke="${shared}" stroke-width="2" stroke-linecap="round">${threads.map((d) => `<path d="${d}"/>`).join("")}</g>`;
+  const names = `<g font-family="Junicode,Georgia,serif" font-size="35">${labels.map((label) => `<text x="${label.x}" y="${label.y}" text-anchor="${label.anchor === "start" ? "start" : "end"}" dominant-baseline="${label.anchor === "bottom-end" ? "auto" : "hanging"}" fill="${label.shared ? shared : ink}">${label.name}</text>`).join("")}</g>`;
   const footer = `<g font-family="Junicode,Georgia,serif" font-size="17" fill="${ink}"><a href="https://www.openstreetmap.org/copyright"><text x="36" y="${height + 25}">Map data from OpenStreetMap contributors · ODbL 1.0</text></a><text x="36" y="${height + 47}">Illustrative histories · Independently fitted places · Kumma Wu</text></g>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height + 64}" viewBox="0 0 ${width} ${height + 64}" role="img" aria-labelledby="${id}-title ${id}-description"><title id="${id}-title">${title}</title><desc id="${id}-description">${description}</desc><metadata>${provenance}</metadata><rect width="100%" height="100%" fill="${paper}"/><defs>${definitions}</defs>${impressions}${connections}${names}${footer}</svg>`;
   plates[id] = svg;
@@ -132,7 +133,7 @@ for (const [id, study] of Object.entries(mapArtStudies)) {
 
 // A real artwork crop supplies the page's share image.
 const shareArtwork = plates["one-life"].replace(/<g font-family="Junicode,Georgia,serif" font-size="35">.*?<\/g>/, "");
-const shareSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="${paper}"/><g transform="translate(420 -80) scale(0.65)">${shareArtwork}</g><g fill="${ink}" font-family="Junicode,Georgia,serif"><text x="75" y="260" font-size="85">Map Art</text><text x="80" y="330" font-size="29">Places we have called home.</text><text x="80" y="550" font-size="24">Kumma Wu · kumma.me</text></g></svg>`;
+const shareSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="${paper}"/><g transform="translate(420 -80) scale(0.65)">${shareArtwork}</g><g fill="${shared}" font-family="Junicode,Georgia,serif"><text x="75" y="260" font-size="85">Map Art</text><text x="80" y="330" font-size="29">Places we have called home.</text><text x="80" y="550" font-size="24">Kumma Wu · kumma.me</text></g></svg>`;
 fs.writeFileSync(path.join(output, "share.png"), new Resvg(shareSvg, { font }).render().asPng());
 
 // Pillow is an authoring dependency only. Lossless WebP keeps thin map marks

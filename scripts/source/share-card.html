@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- The share card: the homepage's 我是誰 scene, still. Serve the repository
+     root, open this file at 1200 by 630, and save the picture as
+     public/art/film/share.png. share-face.png is the homepage's printed-dot
+     portrait (its #face canvas). -->
+<html lang="en"><meta charset="utf-8"><title>Share card</title>
+<style>
+@font-face{font-family:Sprat;src:url(../../components/personal/fonts/Sprat-subset.woff2);font-weight:10 200;font-stretch:100% 200%}
+@font-face{font-family:Poster;src:url(../../components/personal/fonts/NotoSerifHK-titles.woff2);font-weight:900}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:1200px;height:630px;overflow:hidden;background:#000;color:#fff}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 74% 40%,#3a3a3a,transparent 100%)}
+body::after{content:"";position:absolute;inset:0;background:url(../../public/art/film/grain.png);opacity:.14}
+.face{position:absolute;right:44px;top:16px;width:450px;height:450px;image-rendering:pixelated}
+.title{position:absolute;left:544px;top:44px;font:900 124px/1.04 Poster;writing-mode:vertical-rl;text-shadow:0 0 26px #fff6}
+.name{position:absolute;left:44px;bottom:22px;font:normal 200 151px/.95 Sprat;font-stretch:200%;letter-spacing:-.03em;text-shadow:0 0 34px #fff6;white-space:nowrap}
+.strip{position:absolute;left:58px;padding:.34em .8em;background:linear-gradient(#f0f0f0d9,#f0f0f0d9),#f0f0f0 url(../../public/art/film/wear.png) 40px 90px/300px;color:#000;font:700 28px/1.3 "Courier New",Courier,"Liberation Mono",monospace;clip-path:polygon(0 6%,1.5% 0,99% 3%,100% 92%,98% 100%,1% 96%)}
+</style>
+<p class="strip" style="top:66px;transform:rotate(-1.4deg)">Writing, software, and</p>
+<p class="strip" style="top:122px;transform:rotate(.9deg)">living with love.</p>
+<p class="title" lang="zh-Hant">我是誰</p>
+<img class="face" src="share-face.png" alt="">
+<h1 class="name">Kumma</h1>
+</html>

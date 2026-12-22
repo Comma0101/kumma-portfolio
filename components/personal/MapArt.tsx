@@ -1,5 +1,5 @@
 /* THESIS. Belonging appears through overlapping street impressions.
- * OWN-WORLD. Incumbent paper, black/red ink, Sprat and Junicode, actual maps.
+ * OWN-WORLD. The site's film, white and grey light, Sprat and Junicode, actual maps.
  * STORY. One history crosses places. Several histories share a place.
  * FIRST VIEWPORT. A large two-city print beside the title and personal motive.
  * FORM. Two approved visual studies within Work, followed by provenance.

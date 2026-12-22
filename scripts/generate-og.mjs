@@ -28,24 +28,24 @@ async function card(key, title, kicker, sub) {
       flexDirection: "column",
       justifyContent: "space-between",
       padding: 80,
-      backgroundColor: "#0a0a0b",
-      color: "#f0ede8",
+      backgroundColor: "#0a0a0a",
+      color: "#f0f0f0",
       fontFamily: "Space Grotesk",
     },
     [
       el(
         "div",
-        { color: "#3f9d7f", fontSize: 28, letterSpacing: 4, textTransform: "uppercase" },
+        { color: "#a8a8a8", fontSize: 28, letterSpacing: 4, textTransform: "uppercase" },
         kicker,
       ),
       el("div", { fontSize: 72, lineHeight: 1.05, maxWidth: 1040 }, title),
       el("div", { display: "flex", flexDirection: "column" }, [
         el(
           "div",
-          { color: "#a3b5a8", fontSize: 34, maxWidth: 1040, marginBottom: 14 },
+          { color: "#c0c0c0", fontSize: 34, maxWidth: 1040, marginBottom: 14 },
           sub || "",
         ),
-        el("div", { color: "#a4a09a", fontSize: 28 }, "kumma.me"),
+        el("div", { color: "#a8a8a8", fontSize: 28 }, "kumma.me"),
       ]),
     ],
   );
@@ -57,11 +57,6 @@ async function card(key, title, kicker, sub) {
   const png = new Resvg(svg).render().asPng();
   fs.writeFileSync(path.join(OUT, `${key}.png`), png);
 }
-
-// The share image carries the same name, spiral face, and red horizon as the page.
-// The page's own type, as static files (OFL; see scripts/fonts/*-OFL.txt).
-const wide = fs.readFileSync(path.join("scripts", "fonts", "Sprat-ExtendedBlack.otf"));
-const regular = fs.readFileSync(path.join("scripts", "fonts", "Junicode-Regular.ttf"));
 
 // These two fixed source modules export only portrait data and pure geometry.
 // Transpilation removes their type-only imports so Node 18 can reuse them.
@@ -95,90 +90,13 @@ async function portraitFallback() {
     const width = 0.35 + (0.92 * pitch - 0.35) * tone / 15;
     return `<path d="${segments.join("")}" stroke-width="${width}"/>`;
   }).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="${-half} ${-half} ${half * 2} ${half * 2}"><g fill="none" stroke="#a3121b" stroke-linecap="butt">${marks}</g><circle r="1.8" fill="#a3121b"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="${-half} ${-half} ${half * 2} ${half * 2}"><g fill="none" stroke="#000" stroke-linecap="butt">${marks}</g><circle r="1.8" fill="#000"/></svg>`;
   fs.writeFileSync(path.join(OUT, "face.png"), new Resvg(svg).render().asPng());
 }
 
-async function portraitCard() {
-  const red = "#a3121b";
-  const ink = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><path d="M86 304C274 306 481 300 724 303" fill="none" stroke="${red}" stroke-width="4.5" stroke-linecap="round"/></svg>`;
-  const face = fs.readFileSync(path.join(OUT, "face.png"));
-  const node = el(
-    "div",
-    {
-      width: 1200,
-      height: 630,
-      display: "flex",
-      position: "relative",
-      backgroundColor: "#f2efe8",
-      color: "#141414",
-    },
-    [
-      {
-        type: "img",
-        props: {
-          src: `data:image/svg+xml;base64,${Buffer.from(ink).toString("base64")}`,
-          width: 1200,
-          height: 630,
-          style: { position: "absolute", left: 0, top: 0 },
-        },
-      },
-      {
-        type: "img",
-        props: {
-          src: `data:image/png;base64,${face.toString("base64")}`,
-          width: 360,
-          height: 360,
-          style: { position: "absolute", left: 790, top: 128 },
-        },
-      },
-      el(
-        "div",
-        {
-          position: "absolute",
-          left: 80,
-          top: 172,
-          fontFamily: "Sprat",
-          fontSize: 100,
-          letterSpacing: -3,
-          lineHeight: 1,
-        },
-        "Kumma",
-      ),
-      el(
-        "div",
-        {
-          position: "absolute",
-          left: 86,
-          top: 350,
-          display: "flex",
-          flexDirection: "column",
-          fontFamily: "Junicode",
-          fontSize: 21,
-          color: "#6b6760",
-        },
-        [
-          el("div", {}, "Consciousness, self-awareness, and imagination."),
-          el("div", { marginTop: 6 }, "Writing, software, and living with love."),
-        ],
-      ),
-      el(
-        "div",
-        { position: "absolute", left: 86, bottom: 56, fontFamily: "Junicode", fontSize: 18, letterSpacing: 2.5, color: "#6b6760" },
-        "@COMMA_9FIE · KUMMA.ME",
-      ),
-    ],
-  );
-  const svg = await satori(node, {
-    width: 1200,
-    height: 630,
-    fonts: [
-      { name: "Sprat", data: wide, weight: 800, style: "normal" },
-      { name: "Junicode", data: regular, weight: 400, style: "normal" },
-    ],
-  });
-  fs.writeFileSync(path.join(OUT, "portrait.png"), new Resvg(svg).render().asPng());
-}
+// The site's share card, public/art/film/share.png, is a picture of
+// scripts/source/share-card.html at 1200 by 630. Links shared before it still
+// ask for the old address, so it answers there too.
 
 const projects = [
   { slug: "kota", title: "KOTA", sub: "Voice agent for restaurant operations" },
@@ -187,7 +105,7 @@ const projects = [
 
 async function run() {
   await portraitFallback();
-  await portraitCard();
+  fs.copyFileSync(path.join("public", "art", "film", "share.png"), path.join(OUT, "portrait.png"));
   await card("default", "Consciousness and imagination.", "Kumma Wu", "Writing, software, and questions about living with love");
   await card("home", "Consciousness and imagination.", "Kumma Wu", "Writing, software, and questions about living with love");
   for (const p of projects) {

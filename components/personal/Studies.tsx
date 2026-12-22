@@ -204,8 +204,8 @@ type Study = {
 const studies: Study[] = [
   {
     glyph: "竹",
-    title: "Bamboo, in vermilion",
-    note: "Su Shi, the story goes, once painted bamboo in red ink. Someone asked: is there such a thing as red bamboo? He asked back: is there such a thing as black bamboo? Culm, joints, branches, leaves, in the order they are painted; never the same stalk twice.",
+    title: "Bamboo, in white",
+    note: "Su Shi, the story goes, once painted bamboo in red ink. Someone asked: is there such a thing as red bamboo? He asked back: is there such a thing as black bamboo? Here it is white. Culm, joints, branches, leaves, in the order they are painted; never the same stalk twice.",
     again: "Paint another",
     viewBox: `0 0 ${PLATE.width} ${PLATE.height}`,
     make: bambooMarks,
@@ -240,7 +240,7 @@ function Plate({ study, index }: { study: Study; index: number }) {
   // The first take is the same on server and client; later ones are new.
   const marks = useMemo(() => study.make?.(take === 0 ? 7 + index : Math.floor(Math.random() * 1e6)) ?? [], [study, take, index]);
   return (
-    <figure className={styles.plate} data-side={index % 2 ? "right" : "left"} data-vermilion={study.glyph === "竹" ? "" : undefined}>
+    <figure className={styles.plate} data-side={index % 2 ? "right" : "left"}>
       <div className={styles.plateArt}>
         {study.portrait ? (
           <Portrait key={take} when="visible" className={styles.platePortrait} />

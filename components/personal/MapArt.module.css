@@ -72,10 +72,6 @@
 }
 
 .impression { position: absolute; mix-blend-mode: screen; }
-/* The committed drawings are red and black ink; on film the same lines are
-   light: the shared city white, the others grey. */
-.impression { filter: brightness(0) invert(0.62); }
-.impression[data-city="amsterdam"] { filter: brightness(0) invert(1); }
 .city { display: block; width: 100%; height: auto; }
 
 .connections {
@@ -93,7 +89,8 @@
   white-space: nowrap;
 }
 
-.redName { color: var(--red); }
+.placeNames { color: var(--grey); }
+.placeNames > .sharedName { color: var(--ink); }
 .placeNames > [data-anchor="end"] { transform: translateX(-100%); }
 .placeNames > [data-anchor="bottom-end"] { transform: translate(-100%, -100%); }
 

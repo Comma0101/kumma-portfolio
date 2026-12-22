@@ -162,7 +162,7 @@ body:has([data-paper]) [data-chrome="old"] {
 body:has([data-paper]) .skip-link {
   border-radius: 0;
   background: #141414;
-  color: #f2efe8;
+  color: #f0f0f0;
   font-family: Georgia, serif;
   letter-spacing: 0.04em;
 }

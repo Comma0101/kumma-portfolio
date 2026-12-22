@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "Map Art | Kumma",
     description,
     url: "https://kumma.me/work/map-art",
-    images: [{ url: "/art/map-art/share.png", width: 1200, height: 630, alt: "Map Art by Kumma Wu. Amsterdam and Los Angeles street drawings overlap in red and black ink." }],
+    images: [{ url: "/art/map-art/share.png", width: 1200, height: 630, alt: "Map Art by Kumma Wu. Amsterdam and Los Angeles street drawings overlap in white and grey." }],
   },
   twitter: {
     card: "summary_large_image",

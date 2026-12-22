@@ -23,11 +23,11 @@ Live since 2026-12-22: merge `34946dd`, [Pages run 51139262334](https://github.c
 - **Order.** 省 爱 我 知 行 修, the quotation, 止 觉, then love again before "Write to me". All earlier links (`#name` … `#love`, `#dao`) still land.
 - **Watch.** The CSS minifier misreads `radial-gradient(75% 75%, transparent 72%, …)` and zeroes the stop; write `ellipse … at center`. `audit:export` checks it.
 - **Rollback.** Revert the release merge (`git revert -m 1 34946dd`) and push. `Front.tsx` and its chapters are kept, unused, for that reason.
-- **Open.** One real moment and photographs (training, trading screen, a marked-up book) are to come from the owner; do not invent them. The bridge line around the quotation is draft wording the owner may edit. The share image still uses cream and red. Physical iPhone, Safari and real smoothness are unverified.
+- **Open.** One real moment and photographs (training, trading screen, a marked-up book) are to come from the owner; do not invent them. The bridge line around the quotation is draft wording the owner may edit. Physical iPhone, Safari and real smoothness are unverified.
 
 ## Inner pages on film
 
-Work, Map Art, Writing, the essays, Studies, Contact, the case studies and the 404 use the homepage's black, grey and white, held still for reading. The palette is `.workPage` in `Front.module.css` plus `.paperInk` in `Pages.module.css` (older pages' tokens); `--red` keeps its name and is white there. Navigation is the homepage's paper strips. Map Art's committed drawings are recoloured with CSS filters; the downloadable prints keep red and black ink. The one colour left is the bamboo study, whose subject is vermilion. `palette.test.ts` keeps the greys grey. The share image and `/view` (an unlinked older experiment) are unchanged.
+Work, Map Art, Writing, the essays, Studies, Contact, the case studies and the 404 use the homepage's black, grey and white, held still for reading. The palette is `.workPage` in `Front.module.css` plus `.paperInk` in `Pages.module.css` (older pages' tokens); `--red` keeps its name and is white there. Navigation is the homepage's paper strips. Map Art's drawings and prints are generated in white and grey (`scripts/generate-map-art.mjs`). The share card is `public/art/film/share.png`, a picture of `scripts/source/share-card.html`; `generate-og.mjs` also copies it to the old `/og/portrait.png` address. `palette.test.ts` keeps the greys grey. Unused earlier homepage chapters keep their colours for rollback only.
 
 ## Brush chapters and 澄 Clearing (previous homepage)
 

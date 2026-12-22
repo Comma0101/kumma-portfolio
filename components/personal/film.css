@@ -7,7 +7,7 @@
 /* Titles in Traditional, Noto Serif CJK HK Black: only the characters in NotoSerifHK-titles.txt */
 @font-face{font-family:"Film Poster";src:url("./fonts/NotoSerifHK-titles.woff2") format("woff2");font-weight:900;font-display:swap}
 html:has(.film){scroll-behavior:auto;min-width:0}
-body:has(.film){overflow:visible;min-width:0;background:#000}
+body:has(.film){overflow:visible;min-width:0;background:#000;color:#fff}
 .film{position:relative;isolation:isolate;overflow-x:clip}
 .film a{text-decoration:underline}
 .film .row{font-size:14.6vw;margin-top:-7.3vw;padding-left:2vw}
