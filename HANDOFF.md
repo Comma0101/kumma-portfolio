@@ -14,7 +14,18 @@ Last updated 2026-12-22. Read this first, then PRODUCT.md and DESIGN.md. The [pr
 - The brush chapters in 澄 Clearing are live (2026-12-20): merge `33db922f08cdf9de3ad2df4a41b67ea0a188de52` of `feature/brush-chapters` (head `39f963901791347c48ae553f70d08434805b3068`). [Pages run 50664535547](https://github.com/Comma0101/kumma-portfolio/actions/runs/50664535547) passed build and deployment. The public domain serves the eight written chapters and the Clearing palette; the project log records the public checks.
 - Calligraphy in place is live (2026-12-22): merge `a62a06374b297e9ba120265e0fbaadcf41a31c09` of `feature/calligraphy-in-place` (head `aa8a4dd`). [Pages run 51110574748](https://github.com/Comma0101/kumma-portfolio/actions/runs/51110574748) passed build and deployment. The public domain serves the eight characters written in place with their captions; the project log records the public checks.
 
-## Brush chapters and 澄 Clearing (live)
+## Film and paper homepage
+
+The owner approved this on 2026-12-22 and asked for it to go live. It replaces the homepage only; Work, Writing, Studies and the essays keep the earlier look. See the project log for release evidence.
+
+- **Idea.** Film is the world: haze in halftone dots, moving grain, glow, black bars. Paper is what someone stuck on it: labels, links, the pasted-up quotation, the index. One vertical title per chapter in Traditional (反省 以愛相見 我是誰 知易行難 進三退二 修行 知止 覺知); brush marks and index stay Simplified.
+- **Files.** `Film.tsx` holds every word and is rendered once. `filmRun.ts` is a direct port of the approved prototype's script (`@ts-nocheck`): it sets type and draws in that still document, and returns its own clean-up. `film.css` keeps every rule under `.film` so nothing reaches the inner pages. `film.test.ts` guards those facts and the chapter IDs.
+- **Order.** 省 爱 我 知 行 修, the quotation, 止 觉, then love again before "Write to me". All earlier links (`#name` … `#love`, `#dao`) still land.
+- **Watch.** The CSS minifier misreads `radial-gradient(75% 75%, transparent 72%, …)` and zeroes the stop; write `ellipse … at center`. `audit:export` checks it.
+- **Rollback.** Revert the release merge (`git revert -m 1 <merge>`, named in the project log) and push. `Front.tsx` and its chapters are kept, unused, for that reason.
+- **Open.** One real moment and photographs (training, trading screen, a marked-up book) are to come from the owner; do not invent them. The bridge line around the quotation is draft wording the owner may edit. The share image and inner pages still use cream and red. Physical iPhone, Safari and real smoothness are unverified.
+
+## Brush chapters and 澄 Clearing (previous homepage; its colours still serve the inner pages)
 
 Design: `docs/superpowers/specs/2026-12-19-brush-chapters-design.md` (built from `docs/superpowers/plans/2026-12-19-brush-chapters.md`), colour `docs/design/2026-12-20-colour-review/`, summary in DESIGN.md "Brush Chapters". Rollback of the whole release: `git revert -m 1 33db922` and push.
 
@@ -49,7 +60,7 @@ The outer `/home/comma/Documents/kumma-portfolio` checkout is an older `feature/
 
 ## Settled design and editorial decisions
 
-The user chose the eight-part paper-and-ink site over a shorter `/view` experiment. Preserve the red spine, large variable type, spiral portrait, participatory edit, practice marks, vertical Chinese text, and brush-written ending. Do not restart the rejected reduction to a portrait, a question, and a single excerpt.
+(Homepage visuals below are superseded by "Film and paper homepage"; the editorial decisions stand.) The user chose the eight-part paper-and-ink site over a shorter `/view` experiment. Preserve the red spine, large variable type, spiral portrait, participatory edit, practice marks, vertical Chinese text, and brush-written ending. Do not restart the rejected reduction to a portrait, a question, and a single excerpt.
 
 Both consciousness and self-awareness matter, including experience/self/reality questions and attention to thoughts, emotions, habits, and choices. The user has since affirmed personal beliefs about imagination participating in reality and awareness observing the mental “I”, with an observer remaining. He describes humans as witnesses and participants. Finding his true self, cultivating himself, and engaging with the world with love give this inquiry its practical direction. PRODUCT records these as personal convictions, aspirations, and continuing questions. The user is learning to draw. Existing essays are dated positions whose present significance requires his account.
 

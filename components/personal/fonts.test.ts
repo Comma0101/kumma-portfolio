@@ -9,12 +9,20 @@ const cjk = /[　-〿㐀-鿿＀-￯]/g;
 test("every Chinese character on the page is in the subset font", () => {
   const covered = new Set(readFileSync(join(dir, "fonts", "NotoSerifTC-subset.txt"), "utf8").trim());
   const missing = new Set<string>();
-  for (const file of [...readdirSync(dir).filter((name) => name.endsWith(".tsx")), "texts.ts"]) {
+  for (const file of [...readdirSync(dir).filter((name) => name.endsWith(".tsx") && name !== "Film.tsx"), "texts.ts"]) {
     for (const char of readFileSync(join(dir, file), "utf8").match(cjk) ?? []) {
       if (!covered.has(char)) missing.add(char);
     }
   }
   assert.deepEqual([...missing], [], "run scripts/subset-cjk.py to re-subset the font");
+});
+
+// The homepage sets its titles in the poster face and its marks in the marks face.
+test("every Chinese character on the homepage is in one of its two fonts", () => {
+  const covered = new Set(["NotoSerifHK-titles.txt", "NotoSerifSC-marks.txt"].flatMap((name) => [...readFileSync(join(dir, "fonts", name), "utf8").trim()]));
+  const used = readFileSync(join(dir, "Film.tsx"), "utf8").match(/[㐀-鿿]/g) ?? [];
+  assert.ok(used.length > 30);
+  assert.deepEqual([...new Set(used)].filter((char) => !covered.has(char)), []);
 });
 
 test("every chapter character is in the chapter-marks font", () => {

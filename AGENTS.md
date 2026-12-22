@@ -4,8 +4,8 @@ Read [HANDOFF.md](HANDOFF.md) before changing the project. It describes the curr
 
 ## Current product
 
-- The live site is [kumma.me](https://kumma.me/). The canonical homepage is the rich eight-chapter paper-and-ink experience in `app/page.tsx` → `components/personal/Front.tsx`.
-- The user explicitly prefers its continuous red line, variable typography, Chinese text, brushwork, and participatory interactions. Refine that design in place unless a different direction is explicitly requested.
+- The live site is [kumma.me](https://kumma.me/). Since 2026-12-22 the homepage is "film and paper", black, grey and white, in `app/page.tsx` → `components/personal/Film.tsx` (words), `film.css` (look) and `filmRun.ts` (motion). The inner pages keep the earlier paper-and-ink look.
+- The user chose this direction over the red line and the cream paper: 1990s Hong Kong film plus photocopied zine, no colour, no Windows-style chrome. They value variable typography, Chinese text, and smooth brushwork tied to the meaning of each chapter. Refine it in place unless they ask for something else.
 - Consciousness and self-awareness are both central. Use [PRODUCT.md](PRODUCT.md) for personal truths and [DESIGN.md](DESIGN.md) for visual conventions. Do not invent beliefs, biographical events, credentials, spiritual attainment, or a theory of consciousness.
 - The user is learning to draw; do not describe drawing as an established practice or professional identity.
 - Projects belong under `/work`; writing belongs under `/notes`. Keep direct Work, Writing, and Email access. `/view` is a retained noindex comparison, not the chosen homepage.
