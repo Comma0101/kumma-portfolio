@@ -205,3 +205,24 @@ Before release the owner asked for three things. Each was done and checked.
 - Work on `#f1ede3`.
 
 Physical iPhone and Safari remain unverified.
+
+## 2026-12-22 — Calligraphy in place released
+
+The owner's complaint after the brush-chapter release: the calligraphy felt off the meaning while scrolling, the strokes appeared choppy rather than smooth, and scrolling back showed only grey type. They delegated the design ("you should figure it out") and approved it and the plan.
+
+**What changed.**
+- **Meaning.** Each character is written beside its own key line and stays there in ink, with a caption: character, pinyin and meaning (for example "省 xǐng · to examine oneself"). The sticky watermarks and empty turns are gone. 我 signs the opening; 省 is written by the strike on "Re"; 知 is drawn as an outline that fills with "The body catches up."; 行 is written one part per footfall; 爱, the largest, is red beside "with love."
+- **Smoothness.** The brush writes on its own clock (about two seconds a character, a press, a sweep and a 110 ms lift between movements), revealed by dabs along a re-centred centreline with corner presses, so no stroke uncovers its neighbours. Measured per 60 fps frame by what is drawn: 止 3.37%, 知 2.95%, 行 2.84% as footfalls, the rest 2.42% or less.
+- **Scrolling back.** Everything already passed is finished, including after chapter links (`/#practice`, `/#love`) and reloads mid-page.
+- **Owner's calls on 2026-12-22.** Keep 觉 in the ensō's upper ring above the reader's mark. Start writing once a character is nearly whole on screen (95%, was 60%; 行's parts wait for the same). On wide screens the reader's line on the ending rests at the foot of 爱's row and well short of it, so the two red marks no longer read as one word (一爱).
+
+**Local verification.**
+- 258 tests, typecheck, and lint with the five documented legacy warnings.
+- Build and `audit:export`: 62 pages, 714 internal links, 0 broken.
+- A fresh whole-branch review found no critical issues; its six important findings were fixed with tests first.
+- Merged master: identical tree to the tested branch head; 258 tests pass.
+- Chromium: layout shift 0 on desktop, phone, and desktop after phone; shown ink stays within 6 units of the brush at every 10% of every character with no detached islands; no-JavaScript and reduced motion show all eight written; with a fresh build each character was wholly in view when writing began at 1440 × 900; the ending's line sits at 80–90% of 爱's height and 150–380 px clear of it from 1120 to 1920 px wide, with the phone layout unchanged.
+
+**Release.** Merge `a62a06374b297e9ba120265e0fbaadcf41a31c09`. [Pages run 51110574748](https://github.com/Comma0101/kumma-portfolio/actions/runs/51110574748) succeeded. The public domain returned 200 for the home page, Notes, Work and Studies, and serves all eight written marks with their pinyin captions. Chromium against kumma.me with the cache disabled showed 修 and 爱 idle until wholly in view, then written; 爱's caption fading in once written; and the reader's line at the foot of 爱's row.
+
+Physical iPhone and Safari remain unverified.
